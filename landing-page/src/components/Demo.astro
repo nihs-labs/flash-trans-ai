@@ -1,0 +1,57 @@
+---
+// Scroll-driven demo (AC-016-22) + static storyboard for reduced motion / no JS (AC-016-24).
+import Scene from "./Scene.astro";
+import { fill, ui } from "../i18n/ui";
+import { product } from "../data/product";
+import type { Lang } from "../i18n/langs";
+import "../styles/demo.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = ui(lang).demo;
+const hotkey = product.hotkey.mac;
+const keys = Array.from(hotkey);
+const captions = d.captions.map(([a, b]) => [fill(a, { hotkey }), fill(b, { hotkey })]);
+const frames = ["keys", "select", "scan", "result"] as const;
+const config = { captions, target: d.target };
+---
+
+<section class="demo" id="demo" aria-labelledby="demo-title">
+  <div class="storyboard wrap">
+    <h2 id="demo-title">{d.title}</h2>
+    <ol>
+      {
+        d.storyboard.map(([title, text], i) => (
+          <li class="frame">
+            <Scene demo={d} hotkeyKeys={keys} frame={frames[i]} />
+            <b>{fill(title, { hotkey })}</b>
+            <span class="d">{text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+  <div class="wrap demo-sticky" aria-hidden="true">
+    <div class="demo-head">
+      <p class="kicker">{d.title}</p>
+      <p class="cap" id="d-cap"><b>{captions[0][0]}</b><span>{captions[0][1]}</span></p>
+    </div>
+    <div class="stage" id="d-stage">
+      <Scene demo={d} hotkeyKeys={keys} live />
+      <div class="dprog"><i id="d-prog"></i></div>
+    </div>
+  </div>
+  <script
+    is:inline
+    type="application/json"
+    id="d-config"
+    set:html={JSON.stringify(config).replace(/</g, "\\u003c")}
+  />
+</section>
+
+<script>
+  import { startDemo } from "../scripts/demo";
+  startDemo();
+</script>

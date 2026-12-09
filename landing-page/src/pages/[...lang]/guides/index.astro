@@ -1,0 +1,44 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import { guidesFor, langPaths, splitId } from "../../../lib/pages";
+import { localePath, type Lang } from "../../../i18n/langs";
+import { PAGE_PATHS, formatDate, ui } from "../../../i18n/ui";
+import { product } from "../../../data/product";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.guides;
+const guides = await guidesFor(lang);
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.guides}
+  title={m.title}
+  description={m.description}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.guides }]}
+>
+  <PageHead lang={lang} h1={m.h1} lead={t.guidesPage.lead} crumbs={[{ name: m.h1 }]} />
+  <section class="block">
+    <div class="wrap list-cards">
+      {
+        guides.map((g) => (
+          <a href={localePath(lang, `${PAGE_PATHS.guides}${splitId(g.id).slug}/`)}>
+            <article class="card lift">
+              <h2>{g.data.title}</h2>
+              <p>{g.data.description}</p>
+              <p class="updated">
+                {t.common.updated}: <time datetime={g.data.updated}>{formatDate(g.data.updated, lang)}</time>
+              </p>
+            </article>
+          </a>
+        ))
+      }
+    </div>
+    <div class="wrap">
+      <p class="latency-note">{product.latencyNote[lang]}</p>
+    </div>
+  </section>
+</Base>

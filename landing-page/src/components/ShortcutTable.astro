@@ -1,0 +1,53 @@
+---
+// Default shortcuts table (SPEC-023 AC-023-51): generated from data/shortcuts.json, never typed by hand.
+import { shortcuts } from "../data/shortcuts";
+import { fill, ui } from "../i18n/ui";
+import type { Lang } from "../i18n/langs";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui(lang).helpPage.shortcuts;
+const OS = ["macos", "windows", "linux"] as const;
+
+function status(d: Record<(typeof OS)[number], boolean>): string {
+  const on = OS.filter((o) => d[o]).map((o) => t.os[o]);
+  const off = OS.filter((o) => !d[o]).map((o) => t.os[o]);
+  return off.length === 0 ? t.onAll : fill(t.onSome, { on: on.join(" / "), off: off.join(" / ") });
+}
+const pinned = shortcuts.find((s) => s.id === "pinned_regions");
+const offSomewhere = pinned ? Object.values(pinned.default).some((v) => !v) : false;
+---
+
+<h2 id="shortcut-table">{t.title}</h2>
+<p>{t.lead}</p>
+<div class="table-wrap">
+  <table data-shortcuts>
+    <thead>
+      <tr>
+        <th scope="col">{t.action}</th>
+        <th scope="col">{t.mac}</th>
+        <th scope="col">{t.other}</th>
+        <th scope="col">{t.status}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        shortcuts.map((s) => (
+          <tr data-shortcut={s.id}>
+            <th scope="row">{t.names[s.id]}</th>
+            <td>
+              <kbd>{s.mac}</kbd>
+            </td>
+            <td>
+              <kbd>{s.other}</kbd>
+            </td>
+            <td>{status(s.default)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+{pinned && offSomewhere && <p data-pinned-note>{fill(t.pinnedNote, { keys: pinned.other })}</p>}

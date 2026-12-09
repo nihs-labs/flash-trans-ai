@@ -1,0 +1,114 @@
+---
+// Download CTA with OS icon (AC-016-21). Server-rendered for macOS (Apple Silicon) with
+// links to every other OS (works without JS, AC-016-14); the browser then switches the
+// primary button to the visitor's OS and architecture.
+import OsIcon from "./OsIcon.astro";
+import { OS_LIST, OS_NAME, archLabel, builds, primaryBuild, type Os } from "../data/downloads";
+import { localePath, type Lang } from "../i18n/langs";
+import { PAGE_PATHS, fill, ui } from "../i18n/ui";
+import { requirements } from "../data/product";
+
+interface Props {
+  lang: Lang;
+  /** "hero": pill + "also for" line; "row": three buttons; "page": installer links. */
+  variant: "hero" | "row" | "page";
+  /** Show a secondary link (e.g. "Watch the demo"). */
+  secondary?: { href: string; label: string };
+}
+const { lang, variant, secondary } = Astro.props;
+const t = ui(lang);
+const downloadPage = localePath(lang, PAGE_PATHS.download);
+const forOs = (os: Os) => `${t.dl.for} ${OS_NAME[os]}`;
+
+// One target per build (macOS has Apple Silicon + Intel; Linux the AppImage first).
+const targets = builds.map((b) => ({
+  os: b.os,
+  arch: b.arch,
+  url: b.url,
+  label: forOs(b.os),
+  arch_label: archLabel(b),
+}));
+const def = primaryBuild("macos");
+const page = variant === "page" ? undefined : downloadPage;
+const others = OS_LIST.map((os) => ({ os, build: primaryBuild(os) }));
+---
+
+<div class={`dl dl-${variant}`} data-dl data-targets={JSON.stringify(targets)}>
+  {
+    variant === "hero" && (
+      <>
+        <div class="cta">
+          <a class="pill primary" href={page} data-dl-primary data-page={page}>
+            {OS_LIST.map((os) => (
+              <OsIcon os={os} class={`os ${os === "macos" ? "" : "os-alt"}`} />
+            ))}
+            <span data-dl-label>{forOs("macos")}</span>
+            <small data-dl-arch>{archLabel(def)}</small>
+          </a>
+          {secondary && (
+            <a class="pill ghost" href={secondary.href}>
+              {secondary.label}
+            </a>
+          )}
+        </div>
+        <p class="also">
+          {t.dl.alsoFor}
+          {others.map(({ os }) => (
+            <a href={downloadPage} data-dl-os={os} hidden={os === "macos"} aria-label={forOs(os)}>
+              <OsIcon os={os} />
+              {OS_NAME[os]}
+            </a>
+          ))}
+          {t.dl.perks.map((p) => (
+            <span>· {fill(p, { ram: requirements.minimum.ramGb })}</span>
+          ))}
+        </p>
+      </>
+    )
+  }
+  {
+    variant === "row" && (
+      <div class="os-row">
+        <a class="btn primary" href={page} data-dl-primary data-page={page}>
+          {OS_LIST.map((os) => (
+            <OsIcon os={os} class={`os ${os === "macos" ? "" : "os-alt"}`} />
+          ))}
+          <span data-dl-label>{forOs("macos")}</span>
+          <small data-dl-arch>{archLabel(def)}</small>
+        </a>
+        {others.map(({ os }) => (
+          <a class="btn" href={downloadPage} data-dl-os={os} hidden={os === "macos"}>
+            <OsIcon os={os} />
+            {OS_NAME[os]}
+          </a>
+        ))}
+      </div>
+    )
+  }
+  {
+    variant === "page" && (
+      <div class="dl-main">
+        <a class="pill primary" href={def.url} data-dl-primary>
+          {OS_LIST.map((os) => (
+            <OsIcon os={os} class={`os ${os === "macos" ? "" : "os-alt"}`} />
+          ))}
+          <span data-dl-label>{forOs("macos")}</span>
+          <small data-dl-arch>{archLabel(def)}</small>
+        </a>
+        {others.map(({ os, build }) => (
+          <a class="btn" href={build.url} data-dl-os={os} hidden={os === "macos"}>
+            <OsIcon os={os} />
+            {OS_NAME[os]}
+            <small>{archLabel(build)}</small>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style is:global>
+  .os-alt {
+    display: none;
+  }
+</style>

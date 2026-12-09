@@ -1,0 +1,41 @@
+---
+// Header of inner pages: breadcrumbs, the single <h1>, lead and optional date.
+import { localePath, type Lang } from "../i18n/langs";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  h1: string;
+  lead?: string;
+  crumbs?: { name: string; path?: string }[];
+  updated?: string;
+}
+const { lang, h1, lead, crumbs = [], updated } = Astro.props;
+const t = ui(lang);
+---
+
+<section class="page-head">
+  <div class="curtain" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href={localePath(lang, "/")}>{t.nav.home}</a></li>
+        {
+          crumbs.map((c) => (
+            <li>
+              {c.path ? (
+                <a href={localePath(lang, c.path)}>{c.name}</a>
+              ) : (
+                <span aria-current="page">{c.name}</span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <h1>{h1}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    {updated && <p class="updated">{updated}</p>}
+    <slot />
+  </div>
+</section>

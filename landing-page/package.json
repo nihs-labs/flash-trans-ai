@@ -1,0 +1,42 @@
+{
+  "name": "flashtrans-landing-page",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "description": "FlashTransAI landing page (SPEC-016): Astro, vi/en/ja, SEO + GEO",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:all": "pnpm build && pnpm lint && pnpm test"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "astro": "^6.4.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource/noto-sans-jp": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^3.2.1",
+    "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^0.14.1",
+    "satori": "^0.63.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.1.1"
+  },
+  "packageManager": "pnpm@10.34.9"
+}

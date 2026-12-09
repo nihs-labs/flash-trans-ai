@@ -1,0 +1,48 @@
+---
+import { withBase } from "../lib/base";
+import Logo from "./Logo.astro";
+import { LANGS, LANG_NAMES, HREFLANG, localePath, type Lang } from "../i18n/langs";
+import { PAGE_PATHS, fill, formatDate, ui } from "../i18n/ui";
+import { latestRelease } from "../data/releases";
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const t = ui(lang);
+const release = await latestRelease();
+const L = (p: string) => localePath(lang, p);
+---
+
+<footer class="site">
+  <div class="wrap">
+    <div class="who">
+      <span class="brand"><Logo size={24} /></span>
+      <span>{t.footer.tagline}</span>
+      <a href={L(PAGE_PATHS.whatsNew)}
+        >{fill(t.footer.version, { version: release.version, date: formatDate(release.date, lang) })}</a
+      >
+    </div>
+    <nav aria-label={t.footer.legal}>
+      <a href={L(PAGE_PATHS.download)}>{t.meta.download.h1}</a>
+      <a href={L(PAGE_PATHS.guides)}>{t.meta.guides.h1}</a>
+      <a href={L(PAGE_PATHS.help)}>{t.meta.help.h1}</a>
+      <a href={L(PAGE_PATHS.faq)}>{t.meta.faq.h1}</a>
+      <a href={L(PAGE_PATHS.facts)}>{t.meta.facts.h1}</a>
+      <a href={L(PAGE_PATHS.privacy)}>{t.meta.privacy.h1}</a>
+      <a href={L(PAGE_PATHS.terms)}>{t.meta.terms.h1}</a>
+      <a href={L(PAGE_PATHS.licenses)}>{t.meta.licenses.h1}</a>
+      <a href={withBase("/llms.txt")}>{t.footer.llms}</a>
+    </nav>
+    <nav aria-label={t.nav.language}>
+      {
+        LANGS.map((l) => (
+          <a href={localePath(l, path)} hreflang={HREFLANG[l]} lang={HREFLANG[l]}>
+            {LANG_NAMES[l]}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>

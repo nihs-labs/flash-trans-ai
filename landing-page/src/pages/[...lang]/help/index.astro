@@ -1,0 +1,41 @@
+---
+// Help index (SPEC-023 AC-023-44): the 6 reference pages, in menu order.
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import { helpFor, langPaths, splitId } from "../../../lib/pages";
+import { localePath, type Lang } from "../../../i18n/langs";
+import { PAGE_PATHS, formatDate, ui } from "../../../i18n/ui";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.help;
+const pages = await helpFor(lang);
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.help}
+  title={m.title}
+  description={m.description}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.help }]}
+>
+  <PageHead lang={lang} h1={m.h1} lead={t.helpPage.lead} crumbs={[{ name: m.h1 }]} />
+  <section class="block">
+    <div class="wrap list-cards">
+      {
+        pages.map((p) => (
+          <a href={localePath(lang, `${PAGE_PATHS.help}${splitId(p.id).slug}/`)}>
+            <article class="card lift">
+              <h2>{p.data.title}</h2>
+              <p>{p.data.description}</p>
+              <p class="updated">
+                {t.common.updated}: <time datetime={p.data.updated}>{formatDate(p.data.updated, lang)}</time>
+              </p>
+            </article>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

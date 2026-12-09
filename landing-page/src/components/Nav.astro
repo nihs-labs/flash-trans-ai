@@ -1,0 +1,75 @@
+---
+import Logo from "./Logo.astro";
+import Flag from "./Flag.astro";
+import Icon from "./Icon.astro";
+import { LANGS, LANG_NAMES, HREFLANG, localePath, type Lang } from "../i18n/langs";
+import { PAGE_PATHS, ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  path: string;
+  solid?: boolean;
+}
+const { lang, path, solid = false } = Astro.props;
+const t = ui(lang);
+const L = (p: string) => localePath(lang, p);
+const links = [
+  { href: L("/") + "#features", label: t.nav.features, page: "" },
+  { href: L(PAGE_PATHS.guides), label: t.nav.guides, page: PAGE_PATHS.guides },
+  { href: L(PAGE_PATHS.help), label: t.nav.help, page: PAGE_PATHS.help },
+  { href: L(PAGE_PATHS.whatsNew), label: t.nav.whatsNew, page: PAGE_PATHS.whatsNew },
+  { href: L(PAGE_PATHS.faq), label: t.nav.faq, page: PAGE_PATHS.faq },
+];
+---
+
+<header class:list={["nav", { solid }]}>
+  <div class="wrap">
+    <a class="brand" href={L("/")}>
+      <Logo />
+    </a>
+    <nav class="links" aria-label={t.nav.main}>
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            aria-current={
+              !l.page ? undefined : path === l.page ? "page" : path.startsWith(l.page) ? "true" : undefined
+            }
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="lang" role="group" aria-label={t.nav.language}>
+      {
+        LANGS.map((l) => (
+          <a
+            href={localePath(l, path)}
+            hreflang={HREFLANG[l]}
+            lang={HREFLANG[l]}
+            aria-label={LANG_NAMES[l]}
+            title={LANG_NAMES[l]}
+            aria-current={l === lang ? "page" : undefined}
+            data-lang-switch={l}
+          >
+            <Flag lang={l} />
+          </a>
+        ))
+      }
+    </div>
+    <button
+      class="theme"
+      id="theme-toggle"
+      type="button"
+      aria-label={t.nav.toDark}
+      title={t.nav.toDark}
+      data-to-dark={t.nav.toDark}
+      data-to-light={t.nav.toLight}
+    >
+      <Icon name="sun" size={18} class="i-sun" />
+      <Icon name="moon" size={18} class="i-moon" />
+    </button>
+    <a class="pill light nav-cta" href={L(PAGE_PATHS.download)}>{t.nav.download}</a>
+  </div>
+</header>

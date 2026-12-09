@@ -1,0 +1,53 @@
+---
+// Help page (SPEC-023): hand-written Markdown + generated tables for shortcuts and models.
+import { getCollection, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import ShortcutTable from "../../../components/ShortcutTable.astro";
+import ModelTable from "../../../components/ModelTable.astro";
+import { splitId } from "../../../lib/pages";
+import type { Lang } from "../../../i18n/langs";
+import { PAGE_PATHS, formatDate, ui } from "../../../i18n/ui";
+import { langParam } from "../../../i18n/langs";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("help");
+  return pages.map((h) => {
+    const { lang, slug } = splitId(h.id);
+    return { params: { lang: langParam(lang), slug }, props: { lang, entry: h } };
+  });
+}
+
+const { lang, entry } = Astro.props as {
+  lang: Lang;
+  entry: Awaited<ReturnType<typeof getCollection<"help">>>[number];
+};
+const t = ui(lang);
+const slug = splitId(entry.id).slug;
+const path = `${PAGE_PATHS.help}${slug}/`;
+const { Content } = await render(entry);
+const d = entry.data;
+const crumbs = [{ name: t.meta.help.h1, path: PAGE_PATHS.help }];
+---
+
+<Base
+  lang={lang}
+  path={path}
+  title={d.title}
+  description={d.description}
+  crumbs={[...crumbs, { name: d.title, path }]}
+>
+  <PageHead
+    lang={lang}
+    h1={d.title}
+    crumbs={[...crumbs, { name: d.title }]}
+    updated={`${t.common.updated}: ${formatDate(d.updated, lang)}`}
+  />
+  <section class="block">
+    <article class="wrap prose help" data-help={slug}>
+      {slug === "shortcuts" && <ShortcutTable lang={lang} />}
+      {slug === "choose-model" && <ModelTable lang={lang} />}
+      <Content />
+    </article>
+  </section>
+</Base>

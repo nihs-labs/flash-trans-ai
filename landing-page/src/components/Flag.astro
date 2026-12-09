@@ -1,0 +1,41 @@
+---
+// Language flags drawn as SVG (AC-016-20) — emoji flags do not render on Windows.
+// A flag only illustrates the language; the accessible name is the language name.
+import type { Lang } from "../i18n/langs";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+{
+  lang === "vi" && (
+    <svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+      <rect class="flag-vn-red" width="30" height="20" />
+      <path
+        class="flag-vn-star"
+        d="M15 4.2l1.35 4.15h4.37l-3.53 2.57 1.35 4.15L15 12.5l-3.54 2.57 1.35-4.15-3.53-2.57h4.37z"
+      />
+    </svg>
+  )
+}
+{
+  lang === "en" && (
+    <svg class="flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+      <rect class="flag-gb-blue" width="60" height="40" />
+      <path class="flag-gb-white-s" d="M0 0l60 40M60 0L0 40" stroke-width="8" />
+      <path class="flag-gb-red-s" d="M0 0l60 40M60 0L0 40" stroke-width="3" />
+      <path class="flag-gb-white-s" d="M30 0v40M0 20h60" stroke-width="12" />
+      <path class="flag-gb-red-s" d="M30 0v40M0 20h60" stroke-width="7" />
+    </svg>
+  )
+}
+{
+  lang === "ja" && (
+    <svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+      <rect class="flag-white" width="30" height="20" />
+      <circle class="flag-jp-red" cx="15" cy="10" r="6" />
+    </svg>
+  )
+}

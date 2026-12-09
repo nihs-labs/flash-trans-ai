@@ -1,0 +1,39 @@
+---
+// App icon set, imported from the app (SPEC-011) — never copied (SPEC-016 §6).
+import { ICONS, type IconName } from "../shared/icons/paths";
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+}
+const { name, size = 22, class: cls, strokeWidth = 1.75 } = Astro.props;
+const parts = ICONS[name];
+---
+
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    parts.map((p) =>
+      p.tag === "path" ? (
+        <path d={p.d} fill={p.fill ? "currentColor" : undefined} />
+      ) : p.tag === "circle" ? (
+        <circle cx={p.cx} cy={p.cy} r={p.r} />
+      ) : (
+        <rect x={p.x} y={p.y} width={p.width} height={p.height} rx={p.rx} />
+      ),
+    )
+  }
+</svg>

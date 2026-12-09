@@ -1,0 +1,35 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { langPaths } from "../../lib/pages";
+import type { Lang } from "../../i18n/langs";
+import { PAGE_PATHS, formatDate, ui } from "../../i18n/ui";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.terms;
+const entry = (await getEntry("legal", `${lang}/terms`))!;
+const { Content } = await render(entry);
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.terms}
+  title={m.title}
+  description={m.description}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.terms }]}
+>
+  <PageHead
+    lang={lang}
+    h1={m.h1}
+    crumbs={[{ name: m.h1 }]}
+    updated={`${t.common.updated}: ${formatDate(entry.data.updated, lang)}`}
+  />
+  <section class="block">
+    <article class="wrap prose">
+      <Content />
+    </article>
+  </section>
+</Base>

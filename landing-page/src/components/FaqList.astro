@@ -1,0 +1,23 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  items: CollectionEntry<"faq">[];
+  /** Heading level used for questions when shown expanded (FAQ page). */
+  openFirst?: boolean;
+  reveal?: boolean;
+}
+const { items, openFirst = true, reveal = true } = Astro.props;
+const rendered = await Promise.all(items.map(async (f) => ({ f, Content: (await render(f)).Content })));
+---
+
+{
+  rendered.map(({ f, Content }, i) => (
+    <details class:list={{ reveal }} open={openFirst && i === 0} id={f.id.split("/")[1]}>
+      <summary>{f.data.question}</summary>
+      <div class="answer">
+        <Content />
+      </div>
+    </details>
+  ))
+}

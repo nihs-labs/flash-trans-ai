@@ -1,0 +1,111 @@
+/* FlashTransAI design tokens (SPEC-011). The ONLY place where raw colours live:
+   components must use these variables (AC-011-07). */
+
+:root {
+  /* Brand v2 (2026-11-20): warm neutrals + orange accent, same family as the
+     landing page. Token names are unchanged; `--amber*` is the accent. */
+  --paper: #f7f3ec;
+  --surface: #fffdf9;
+  --surface-2: #fbf6ef;
+  --line: #ebe2d5;
+  --line-2: #dccfbd;
+  --ink: #1a1410;
+  --ink-2: #5a4f45;
+  --muted: #736759;
+  --on-ink: #f7f3ec;
+
+  --side: #14100d;
+  --side-ink: #c4b8ab;
+  --side-ink-strong: #ffffff;
+  --side-hover: #221a15;
+  --side-line: #30261f;
+
+  --amber: #f27a1e;
+  --amber-soft: #fde8d4;
+  --amber-ink: #8a3a05;
+  --on-amber: #1a0d03;
+  /* "AI" badge of the FlashTransAI wordmark (same in light and dark) */
+  --brand-ai: #f07a1f;
+  --on-brand-ai: #ffffff;
+  --teal: #1f9e89;
+  --teal-soft: #dff3ee;
+  --teal-ink: #0b5c4f;
+  --rose: #c8413c;
+  --rose-soft: #fbe7e6;
+  --rose-ink: #8c2522;
+  /* Semantic tokens SPEC-036: region frame colour, overlay / floating window
+     background and text. Components use only these; the user's choice
+     (Settings > Giao diện) overrides them on :root of each window. */
+  --frame-color: var(--amber);
+  /* Black or white, whichever contrasts with the frame colour (`haloFor`, AC-036-71);
+     set per window by `applyUserColors`. */
+  --frame-halo: #000000;
+  --overlay-bg: var(--ink);
+  --overlay-fg: var(--on-ink);
+
+  --scrim: rgb(12 8 5 / 50%);
+  --dim: rgb(12 8 5 / 45%);
+
+  /* Part-of-speech underline in the dictionary's sentence analysis (SPEC-014). */
+  --pos-noun: #5b82cf;
+  --pos-verb: var(--teal);
+  --pos-adj: #b673c9;
+  --pos-adv: var(--amber);
+  --pos-particle: var(--line-2);
+
+  /* Primary buttons: orange like the landing page; dark text keeps WCAG AA
+     (white on this orange is only 2.8:1). */
+  --primary-bg: var(--amber);
+  --primary-fg: var(--on-amber);
+
+  --shadow: 0 1px 2px rgb(40 24 10 / 6%), 0 6px 20px rgb(40 24 10 / 7%);
+  --shadow-lg: 0 30px 60px -20px rgb(0 0 0 / 35%);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --focus: 0 0 0 3px color-mix(in srgb, var(--amber) 55%, transparent);
+
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Latin + Vietnamese glyphs come from a system font that has them all; kana / kanji
+     fall through to the Japanese fonts. Japanese fonts first made Vietnamese text
+     (placeholders, mixed lines) borrow ế / ậ / ụ from another font, so they looked broken. */
+  --font-jp:
+    -apple-system, "Segoe UI", "Noto Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI",
+    "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --paper: #0c0a09;
+  --surface: #16120f;
+  --surface-2: #1c1714;
+  --line: #2a221d;
+  --line-2: #3a2f28;
+  --ink: #f5efe7;
+  --ink-2: #c3b9ad;
+  --muted: #948a80;
+  --on-ink: #0c0a09;
+
+  --side: #080605;
+  --side-ink: #a89c90;
+  --side-ink-strong: #ffffff;
+  --side-hover: #18120f;
+  --side-line: #261e19;
+
+  --amber: #ff8a2b;
+  --amber-soft: #2e1807;
+  --amber-ink: #ffc08a;
+  --teal: #3cc2aa;
+  --teal-soft: #10302c;
+  --teal-ink: #9ee8d9;
+  --rose: #f07a74;
+  --rose-soft: #3a1a1c;
+  --rose-ink: #ffc2bf;
+  --scrim: rgb(0 0 0 / 60%);
+  --pos-noun: #86a8ec;
+  --pos-adj: #d49be4;
+
+  --primary-bg: var(--amber);
+  --primary-fg: var(--on-amber);
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 8px 24px rgb(0 0 0 / 30%);
+}

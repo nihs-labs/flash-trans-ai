@@ -1,0 +1,126 @@
+---
+// Page shell: SEO head (AC-016-02..06), theme (AC-016-19, AC-016-27), nav + footer.
+import appTokens from "../shared/tokens.css?raw";
+import webTokens from "../styles/web-tokens.css?raw";
+import "../styles/fonts.css";
+// Preload the hero fonts so the headline does not shift when they arrive (CLS, AC-016-25).
+import bvpLatin from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url";
+import bvpVi from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url";
+import pfLatin from "@fontsource/playfair-display/files/playfair-display-latin-500-italic.woff2?url";
+import pfVi from "@fontsource/playfair-display/files/playfair-display-vietnamese-500-italic.woff2?url";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { withBase } from "../lib/base";
+import seo from "../../seo.config";
+import { HREFLANG, OG_LOCALE, LANGS, localePath, type Lang } from "../i18n/langs";
+import { absolute, alternates, ogImagePath } from "../lib/seo";
+import { breadcrumbs as breadcrumbLd, graph, organization } from "../lib/jsonld";
+import { compactCss, PREPAINT_SCRIPT, themeCss } from "../lib/theme";
+import { product } from "../data/product";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  /** Page path without language prefix, e.g. `/download/`. */
+  path: string;
+  title: string;
+  description: string;
+  /** Extra JSON-LD nodes for this page. */
+  jsonld?: Record<string, unknown>[];
+  /** Breadcrumb trail after "Home" (omit on the home page). */
+  crumbs?: { name: string; path: string }[];
+  /** Solid nav bar from the start (pages without a dark hero). */
+  solidNav?: boolean;
+}
+
+const { lang, path, title, description, jsonld = [], crumbs, solidNav = false } = Astro.props;
+const t = ui(lang);
+const canonical = absolute(localePath(lang, path));
+const og = absolute(ogImagePath(lang, path));
+const css = compactCss(themeCss(appTokens, webTokens));
+
+const nodes: Record<string, unknown>[] = [organization(), ...jsonld];
+if (crumbs?.length) {
+  nodes.push(
+    breadcrumbLd([
+      { name: t.nav.home, url: absolute(localePath(lang, "/")) },
+      ...crumbs.map((c) => ({ name: c.name, url: absolute(localePath(lang, c.path)) })),
+    ]),
+  );
+}
+const analytics = seo.analytics;
+const preloads = [
+  bvpLatin,
+  ...(lang === "vi" ? [bvpVi] : []),
+  ...(path === "/" && lang !== "ja" ? [pfLatin] : []),
+  ...(path === "/" && lang === "vi" ? [pfVi] : []),
+];
+---
+
+<!doctype html>
+<html lang={HREFLANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates(path).map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <meta name="color-scheme" content="only light" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    {preloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <meta
+      property="og:type"
+      content={path.startsWith("/guides/") && path !== "/guides/" ? "article" : "website"}
+    />
+    <meta property="og:site_name" content={product.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {
+      LANGS.filter((l) => l !== lang).map((l) => (
+        <meta property="og:locale:alternate" content={OG_LOCALE[l]} />
+      ))
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <link rel="alternate" type="text/plain" href={withBase("/llms.txt")} title="llms.txt" />
+    <script is:inline set:html={PREPAINT_SCRIPT} />
+    <style is:inline set:html={css}></style>
+    <script type="application/ld+json" set:html={graph(nodes)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.nav.skip}</a>
+    <Nav lang={lang} path={path} solid={solidNav} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
+    <script>
+      import "../scripts/site";
+    </script>
+    {
+      analytics.provider === "cloudflare" && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analytics.token })}
+        />
+      )
+    }
+    {
+      analytics.provider === "plausible" && (
+        <script is:inline defer data-domain={analytics.domain} src="https://plausible.io/js/script.js" />
+      )
+    }
+  </body>
+</html>

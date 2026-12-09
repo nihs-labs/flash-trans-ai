@@ -1,0 +1,10 @@
+dist
+.astro
+.lighthouseci
+node_modules
+pnpm-lock.yaml
+*.md
+src/shared
+src/data/model-catalog.json
+src/data/releases
+src/content/legal

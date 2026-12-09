@@ -1,0 +1,10 @@
+#!/bin/sh
+# Checks authors and messages of every commit about to be pushed.
+root="$(git rev-parse --show-toplevel)"
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ]; then range="$local_sha"; else range="$remote_sha..$local_sha"; fi
+  node "$root/scripts/public-guard/guard.mjs" commits "$range" || exit 1
+done
+node "$root/scripts/public-guard/guard.mjs" files || exit 1

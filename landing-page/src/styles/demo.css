@@ -1,0 +1,485 @@
+/* Scroll-driven demo (AC-016-22) and its static storyboard (AC-016-24).
+   Without JavaScript or with reduced motion only the storyboard is shown. */
+
+.demo {
+  position: relative;
+  margin-top: -40px;
+}
+.demo-sticky {
+  display: none;
+}
+.storyboard {
+  padding-top: 56px;
+  padding-bottom: 24px;
+}
+.storyboard ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.storyboard h2,
+.demo-head .kicker {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--glow-text);
+  margin: 0 0 16px;
+}
+.frame {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 10px 14px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.frame .scene {
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.frame b {
+  display: block;
+  color: var(--ink);
+  margin: 0 4px;
+}
+.frame span.d {
+  display: block;
+  margin: 2px 4px 0;
+}
+
+.js .demo {
+  height: 460vh;
+}
+/* With JS the storyboard stays available to screen readers only. */
+.js .demo .storyboard {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.js .demo-sticky {
+  position: sticky;
+  top: 72px;
+  height: calc(100vh - 72px);
+  height: calc(100svh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  max-width: 1040px;
+}
+.demo-head {
+  text-align: center;
+  min-height: 92px;
+}
+.demo-head .kicker {
+  margin-bottom: 8px;
+}
+.cap {
+  margin: 0;
+}
+.cap b {
+  display: block;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.cap span {
+  display: block;
+  color: var(--ink-2);
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.stage {
+  position: relative;
+  border-radius: 28px;
+  padding: 8px;
+  transform-origin: 50% 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--glow) 70%, var(--stage-rim)) 0%,
+    color-mix(in srgb, var(--glow) 55%, var(--side)) 10%,
+    color-mix(in srgb, var(--glow) 18%, var(--side)) 30%,
+    var(--side) 55%
+  );
+  box-shadow:
+    0 -30px 90px -24px color-mix(in srgb, var(--glow) 95%, transparent),
+    0 -2px 18px -4px color-mix(in srgb, var(--glow) 80%, transparent),
+    0 50px 100px -40px var(--stage-shadow);
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--stage-edge), transparent);
+  opacity: 0.9;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -80px -80px auto;
+  height: 60%;
+  z-index: -1;
+  background: radial-gradient(
+    55% 60% at 50% 0%,
+    color-mix(in srgb, var(--glow) 45%, transparent),
+    transparent 70%
+  );
+  filter: blur(30px);
+  opacity: calc(0.45 + var(--gk, 0) * 0.55);
+}
+.stage .scene {
+  border-radius: 22px;
+}
+/* Keep the whole stage visible on any screen height (16:10 scene + caption). */
+.js .demo-sticky {
+  max-width: min(1040px, calc((100vh - 72px - 170px) * 1.6 + 56px));
+  max-width: min(1040px, calc((100svh - 72px - 170px) * 1.6 + 56px));
+}
+
+/* The illustrated design-document window on a desktop */
+.scene {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--scene-1) 0%,
+    var(--scene-2) 45%,
+    var(--scene-3) 78%,
+    var(--scene-4) 100%
+  );
+  container-type: inline-size;
+}
+.scene .docwin {
+  position: absolute;
+  inset: 7% 6% 5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--doc-bg);
+  border-radius: 8px;
+  box-shadow: 0 14px 40px -12px var(--scene-text-shadow);
+}
+.scene .dbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 0.5em 0.8em;
+  background: var(--doc-bar);
+  color: var(--doc-muted);
+  font-size: clamp(7px, 1.5cqi, 11px);
+}
+.scene .dbar i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--doc-bar-dot);
+}
+.scene .dbar span {
+  margin-left: 0.6em;
+}
+.scene .dbody {
+  flex: 1;
+  display: grid;
+  grid-auto-rows: 1fr;
+  height: 150%;
+  border-top: 1px solid var(--doc-line);
+}
+.scene .drow {
+  display: grid;
+  grid-template-columns: 1fr 2fr 3fr;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid var(--doc-line);
+}
+.scene .drow span {
+  height: 28%;
+  margin: 0 12%;
+  border-radius: 99px;
+  background: var(--doc-line);
+}
+.scene .drow.dhead {
+  background: var(--doc-head);
+}
+.scene .drow.dhead span {
+  background: var(--doc-muted);
+}
+.dline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 30%;
+  color: var(--doc-ink);
+  background: var(--doc-hl);
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: clamp(9px, 3.2cqi, 24px);
+  white-space: nowrap;
+  padding: 0.3em 0.7em;
+}
+/* Both lines share one grid cell, so the highlight (and the selection frame measured from it)
+   is as wide as the LONGER line; the second line used to be absolute and spilled out. */
+.dline {
+  display: grid;
+  justify-items: center;
+}
+.dline .line1,
+.dline .line2 {
+  grid-area: 1 / 1;
+}
+.dline .line2 {
+  opacity: 0;
+}
+.dim {
+  position: absolute;
+  inset: 0;
+  background: var(--scene-dim);
+  opacity: 0;
+}
+.selbox {
+  position: absolute;
+  left: 22%;
+  top: 59%;
+  width: 56%;
+  height: 12%;
+  border: 2px solid var(--amber);
+  border-radius: 4px;
+  opacity: 0;
+}
+.selbox::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 5px;
+  box-shadow: 0 0 18px 2px var(--scene-halo);
+  opacity: var(--halo, 0);
+}
+.selsize {
+  position: absolute;
+  left: -2px;
+  top: calc(100% + 6px);
+  background: var(--amber);
+  color: var(--on-amber);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+}
+.cursor path {
+  fill: var(--cursor-fill);
+  stroke: var(--cursor-stroke);
+}
+.scan {
+  position: absolute;
+  left: 0;
+  top: 59%;
+  height: 12%;
+  width: 3px;
+  background: var(--amber);
+  box-shadow: 0 0 16px 4px var(--scene-halo);
+  opacity: 0;
+}
+.keys {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%) scale(0.8);
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+}
+.keys kbd {
+  font: inherit;
+  font-size: clamp(12px, 3.4cqi, 26px);
+  font-weight: 700;
+  color: var(--kbd-ink);
+  background: var(--kbd-bg);
+  border-radius: 10px;
+  padding: 0.3em 0.55em;
+  box-shadow: 0 4px 0 var(--kbd-edge);
+}
+.fres {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: 64%;
+  transform: translate(-50%, 140%);
+  background: var(--fres-bg);
+  border: 1px solid var(--fres-line);
+  border-radius: 12px;
+  padding: 8px 12px 10px;
+  color: var(--fres-ink);
+  text-align: center;
+}
+.fres .g {
+  font-size: clamp(8px, 1.4cqi, 11px);
+  color: var(--fres-label);
+  text-align: left;
+  margin-bottom: 2px;
+}
+.fres .t {
+  font-size: clamp(10px, 2.6cqi, 19px);
+  font-weight: 600;
+  min-height: 1.4em;
+}
+.fres .t i {
+  display: inline-block;
+  width: 0.35em;
+  height: 1em;
+  background: var(--amber);
+  vertical-align: -2px;
+  margin-left: 2px;
+}
+.fres .ai {
+  display: block;
+  font-size: clamp(7px, 1.3cqi, 10px);
+  color: var(--fres-ai);
+  margin-top: 4px;
+}
+.ctxp {
+  position: absolute;
+  top: 6%;
+  right: 3%;
+  width: 38%;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 0.7em 0.9em;
+  font-size: clamp(8px, 1.6cqi, 13px);
+  transform: translateX(130%);
+  box-shadow: var(--shadow-lg);
+}
+.ctxp b {
+  display: block;
+  font-size: 1.05em;
+  margin-bottom: 4px;
+}
+.chip {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.9em;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.dprog {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--track);
+  margin: 8px 14px;
+  overflow: hidden;
+}
+.dprog i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--glow), var(--glow-2));
+}
+
+/* Static frames for the storyboard */
+.scene.f-keys .dim {
+  opacity: 1;
+}
+.scene.f-keys .keys {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.scene.f-select .selbox,
+.scene.f-scan .selbox,
+.scene.f-result .selbox {
+  opacity: 1;
+}
+.scene.f-select .dim {
+  opacity: 1;
+}
+.scene.f-result .selbox {
+  --halo: 1;
+}
+.scene.f-scan .scan {
+  opacity: 1;
+  transform: translateX(calc(22cqi + 30cqi));
+}
+.scene.f-result .fres {
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 860px) {
+  .storyboard ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .demo-head {
+    min-height: 116px;
+  }
+  .cap span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .storyboard ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion: static storyboard, no sticky animation (AC-016-24). */
+@media (prefers-reduced-motion: reduce) {
+  .js .demo {
+    height: auto;
+  }
+  .js .demo .storyboard {
+    position: static;
+    width: auto;
+    height: auto;
+    padding-top: 56px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .js .demo-sticky {
+    display: none;
+  }
+}
+
+/* Small frames (phones): lift the document line so the result window never covers it. */
+@container (max-width: 520px) {
+  .dline {
+    bottom: 46%;
+  }
+  .fres {
+    width: 88%;
+    bottom: 4%;
+    padding: 4px 8px 6px;
+  }
+  .ctxp {
+    width: 52%;
+  }
+}
+.demo {
+  overflow-x: clip;
+}

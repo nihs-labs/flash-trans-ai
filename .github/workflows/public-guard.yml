@@ -1,0 +1,36 @@
+name: public-guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Files
+        env:
+          PUBLIC_GUARD_DENYLIST: ${{ secrets.PUBLIC_GUARD_DENYLIST }}
+        run: node scripts/public-guard/guard.mjs files
+      - name: Commits
+        env:
+          PUBLIC_GUARD_DENYLIST: ${{ secrets.PUBLIC_GUARD_DENYLIST }}
+          PUBLIC_GUARD_AUTHORS: ${{ vars.PUBLIC_GUARD_AUTHORS }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BASE_SHA" 2>/dev/null; then
+            node scripts/public-guard/guard.mjs commits "$BASE_SHA..HEAD"
+          else
+            node scripts/public-guard/guard.mjs commits HEAD
+          fi

@@ -1,0 +1,45 @@
+---
+// Not-found page (served by the host for unknown URLs; never indexed).
+import "../styles/fonts.css";
+import "../styles/global.css";
+import appTokens from "../shared/tokens.css?raw";
+import webTokens from "../styles/web-tokens.css?raw";
+import { withBase } from "../lib/base";
+import Logo from "../components/Logo.astro";
+import { compactCss, PREPAINT_SCRIPT, themeCss } from "../lib/theme";
+import { LANGS, LANG_NAMES, localePath } from "../i18n/langs";
+
+const css = compactCss(themeCss(appTokens, webTokens));
+const text = {
+  vi: "Không tìm thấy trang này.",
+  en: "This page could not be found.",
+  ja: "ページが見つかりません。",
+};
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="robots" content="noindex" />
+    <title>404 — FlashTransAI</title>
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <script is:inline set:html={PREPAINT_SCRIPT} />
+    <style is:inline set:html={css}></style>
+  </head>
+  <body>
+    <main class="wrap" style="padding:96px 20px;text-align:center">
+      <p class="brand" style="justify-content:center"><Logo /></p>
+      <h1 class="sec-title">404</h1>
+      {
+        LANGS.map((l) => (
+          <p lang={l}>
+            {text[l]} <a href={localePath(l, "/")}>{LANG_NAMES[l]} →</a>
+          </p>
+        ))
+      }
+    </main>
+  </body>
+</html>

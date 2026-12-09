@@ -1,0 +1,31 @@
+---
+// App logo + wordmark "FlashTrans" with the orange "AI" badge (AC-016-13, SPEC-011).
+import { product } from "../data/product";
+
+interface Props {
+  size?: number;
+  wordmark?: boolean;
+}
+const { size = 32, wordmark = true } = Astro.props;
+const wordmarkHtml = `${product.wordmark.text}<span class="ai">${product.wordmark.badge}</span>`;
+---
+
+<svg class="logo" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+  <rect class="logo-bg" width="40" height="40" rx="10"></rect>
+  <path
+    class="logo-frame"
+    d="M8 15V10a2 2 0 0 1 2-2h5M25 8h5a2 2 0 0 1 2 2v5M32 25v5a2 2 0 0 1-2 2h-5M15 32h-5a2 2 0 0 1-2-2v-5"
+    stroke-width="2.6"
+    stroke-linecap="round"></path>
+  <path
+    class="logo-letter"
+    d="M12.5 26.5l4-11 4 11M13.9 22.6h5.2"
+    stroke-width="2.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+  <text class="logo-kana" x="27.2" y="22.4" text-anchor="middle" font-size="9.5" font-weight="700">あ</text>
+</svg>
+{
+  /* One text run without whitespace, so the name reads "FlashTransAI" (constants only). */
+  wordmark && <span class="wordmark" data-wordmark set:html={wordmarkHtml} />
+}

@@ -1,0 +1,42 @@
+---
+// Translation models table (SPEC-023 AC-023-54): generated from the app's model-catalog.json.
+import { downloadMb, gb, translationModels } from "../data/product";
+import { ui } from "../i18n/ui";
+import type { Lang } from "../i18n/langs";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui(lang).helpPage.models;
+---
+
+<h2 id="model-table">{t.title}</h2>
+<p>{t.lead}</p>
+<div class="table-wrap">
+  <table data-models>
+    <thead>
+      <tr>
+        <th scope="col">{t.model}</th>
+        <th scope="col">{t.ram}</th>
+        <th scope="col">{t.download}</th>
+        <th scope="col">{t.plan}</th>
+        <th scope="col">{t.fit}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        translationModels.map((m) => (
+          <tr data-model={m.id}>
+            <th scope="row">{m.name}</th>
+            <td data-ram>{gb(m.ram_required_mb, lang)}</td>
+            <td data-download>{gb(downloadMb(m), lang)}</td>
+            <td>{m.requires === "pro" ? t.pro : t.free}</td>
+            <td>{t.use[m.id] ?? ""}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p>{t.note}</p>

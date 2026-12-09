@@ -1,0 +1,121 @@
+/* Web-only design tokens of the landing page (SPEC-016 AC-016-19). Shared brand colours
+   come from the app (client/src/lib/design/tokens.css, bản sao ở src/shared/tokens.css); this file only adds what the
+   website needs on top: hero light, decorations, flags, OS icons and the demo scene.
+   Together with the app file, this is the ONLY place raw colours may appear. */
+
+:root {
+  /* hero "light curtain" + orange glow */
+  --glow: #ff7a1a;
+  --glow-2: #ff4f6d;
+  --glow-3: #8b5cf6;
+  --glow-strength: 0.7;
+  --hero-top: #fbf6ee;
+  --hero-mid: #fde9d3;
+  --curtain-a: rgb(255 150 60 / 9%);
+  --curtain-b: rgb(255 255 255 / 40%);
+  --glow-text: #a8430a;
+
+  /* pill buttons: orange gradient with dark text (white on orange fails WCAG AA) */
+  --pill-a: #ff9b45;
+  --pill-b: #f27a1e;
+  --pill-shadow: rgb(255 122 26 / 70%);
+  --ghost-a: #fffaf3;
+  --ghost-b: #e9e1d6;
+  --ghost-ink: #17120e;
+  --ghost-hi: #ffffff;
+  --shine: rgb(255 255 255 / 30%);
+  --card-shadow: rgb(20 33 61 / 45%);
+
+  /* dark privacy panel (same in both themes) */
+  --panel: #0d0a0f;
+  --panel-line: #2a2230;
+  --panel-ink: #b8aea6;
+  --panel-ink-strong: #ffffff;
+
+  /* decorative stars / cone */
+  --deco-star-1: #ffb36b;
+  --deco-star-2: #ff5d6c;
+  --deco-star-3: #c2410c;
+  --deco-cone-1: #7c5cff;
+  --deco-cone-2: #ff4f9a;
+  --deco-cone-3: #ff9a3c;
+  --deco-shadow: rgb(255 90 60 / 35%);
+
+  /* app logo */
+  --logo-bg: #14100d;
+  --logo-frame: #f27a1e;
+  --logo-letter: #ffffff;
+
+  /* flags (AC-016-20) and OS icons (AC-016-21) */
+  --flag-vn-red: #da251d;
+  --flag-vn-star: #ffdd00;
+  --flag-gb-blue: #012169;
+  --flag-gb-red: #c8102e;
+  --flag-white: #ffffff;
+  --flag-jp-red: #bc002d;
+  --flag-edge: rgb(0 0 0 / 12%);
+  --tux-belly: #ffffff;
+  --tux-eye: #111111;
+  --tux-feet: #f27a1e;
+
+  /* scroll demo scene (illustration of a Japanese design document on a desktop) */
+  --scene-1: #f4e6d2;
+  --scene-2: #eedcc5;
+  --scene-3: #f0dfca;
+  --scene-4: #ecd9c1;
+  --doc-bg: #fbfaf7;
+  --doc-bar: #e6e2da;
+  --doc-bar-dot: #c9c3b6;
+  --doc-head: #dfe7f3;
+  --doc-line: #cfd6e2;
+  --doc-ink: #1d2433;
+  --doc-muted: #5b6478;
+  --doc-hl: #fff1d6;
+  --scene-text: #ffffff;
+  --scene-text-shadow: #000000;
+  --scene-dim: rgb(8 12 20 / 55%);
+  --scene-mask: rgb(8 12 20 / 50%);
+  --scene-halo: rgb(242 169 59 / 55%);
+  --kbd-bg: #ffffff;
+  --kbd-ink: #14213d;
+  --kbd-edge: #b9c0cf;
+  --fres-bg: rgb(13 21 36 / 82%);
+  --fres-line: rgb(255 255 255 / 10%);
+  --fres-ink: #ffffff;
+  --fres-label: #9fb0cf;
+  --fres-ai: #f6c879;
+  --cursor-fill: #ffffff;
+  --cursor-stroke: #111111;
+  --stage-rim: #ffd9b0;
+  --stage-edge: #ffe2bf;
+  --stage-shadow: rgb(0 0 0 / 70%);
+  --track: rgb(255 255 255 / 10%);
+
+  /* section backgrounds below the hero: tinted bands, soft glows, faint dot grid */
+  --band: #efe1cd;
+  --band-edge: #e8dac6;
+  --sec-glow: rgb(255 138 46 / 24%);
+  --sec-glow-2: rgb(255 92 120 / 14%);
+  --dot: rgb(140 90 40 / 18%);
+  --card-sheen: rgb(255 170 90 / 10%);
+}
+
+:root[data-theme="dark"] {
+  --glow-strength: 1;
+  --hero-top: #050406;
+  --hero-mid: #1a0d05;
+  --curtain-a: rgb(255 140 50 / 7%);
+  --curtain-b: rgb(0 0 0 / 35%);
+  --glow-text: #ffa968;
+  --card-shadow: rgb(0 0 0 / 60%);
+  --scene-1: #1b2b4a;
+  --scene-2: #31476e;
+  --scene-3: #3b4f78;
+  --scene-4: #2a3350;
+  --band: #17110c;
+  --band-edge: #241a13;
+  --sec-glow: rgb(255 122 26 / 18%);
+  --sec-glow-2: rgb(255 79 109 / 7%);
+  --dot: rgb(255 170 100 / 13%);
+  --card-sheen: rgb(255 140 50 / 7%);
+}

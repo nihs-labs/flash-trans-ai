@@ -1,0 +1,80 @@
+---
+// "System requirements" (AC-016-26): values from data/product.ts (RAM per model from the app catalog).
+import { gb, requirements } from "../data/product";
+import { fill, ui } from "../i18n/ui";
+import type { Lang } from "../i18n/langs";
+
+interface Props {
+  lang: Lang;
+  /** Heading level of the section title. */
+  level?: 2 | 3;
+  reveal?: boolean;
+}
+const { lang, level = 2, reveal = true } = Astro.props;
+const t = ui(lang).req;
+const { minimum: min, recommended: rec } = requirements;
+const H = `h${level}` as "h2" | "h3";
+const Sub = `h${level + 1}` as "h3" | "h4";
+const rv = reveal ? "reveal" : "";
+const tiers = [
+  {
+    key: "minimum",
+    name: t.minimum,
+    tag: undefined as string | undefined,
+    for: fill(t.forMin, { model: min.model.name }),
+    rows: [
+      [t.labels.os, min.os[lang]],
+      [t.labels.cpu, min.cpu[lang]],
+      [t.labels.ram, fill(t.ram, { ram: min.ramGb, model: gb(min.model.ram_required_mb, lang) })],
+      [t.labels.disk, fill(t.diskMin, { disk: min.diskGb })],
+      [t.labels.gpu, t.gpu],
+      [t.labels.net, t.net],
+    ],
+  },
+  {
+    key: "recommended",
+    name: t.recommended,
+    tag: t.best,
+    for: fill(t.forRec, { model: rec.model.name.replace(/ Instruct.*$/, ""), alt: rec.altModel.name }),
+    rows: [
+      [t.labels.os, rec.os[lang]],
+      [t.labels.cpu, rec.cpu[lang]],
+      [t.labels.ram, fill(t.ram, { ram: rec.ramGb, model: gb(rec.model.ram_required_mb, lang) })],
+      [t.labels.disk, fill(t.diskRec, { disk: rec.diskGb })],
+      [t.labels.gpu, t.gpu],
+      [t.labels.net, t.net],
+    ],
+  },
+];
+---
+
+<div class="requirements" id="requirements">
+  <H class:list={["sec-title", rv]}>{t.title}</H>
+  <p class:list={["sec-sub", rv]}>{t.sub}</p>
+  <div class="specs">
+    {
+      tiers.map((tier, i) => (
+        <article
+          class:list={["spec", rv, { rec: tier.key === "recommended" }]}
+          style={`--d:${i * 60}ms`}
+          data-tier={tier.key}
+        >
+          <Sub>
+            {tier.name}
+            {tier.tag && <span class="tag">{tier.tag}</span>}
+          </Sub>
+          <p class="for">{tier.for}</p>
+          <dl>
+            {tier.rows.map(([k, v]) => (
+              <>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </>
+            ))}
+          </dl>
+        </article>
+      ))
+    }
+  </div>
+  <p class:list={["spec-note", rv]}>{t.note}</p>
+</div>

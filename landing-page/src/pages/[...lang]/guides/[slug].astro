@@ -1,0 +1,76 @@
+---
+// Guide article (AC-016-06 HowTo, AC-016-11 direct answer first + updated date).
+import { getCollection, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import { splitId } from "../../../lib/pages";
+import { langParam, localePath, type Lang } from "../../../i18n/langs";
+import { PAGE_PATHS, formatDate, ui } from "../../../i18n/ui";
+import { howTo } from "../../../lib/jsonld";
+import { absolute } from "../../../lib/seo";
+import { product } from "../../../data/product";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  return guides.map((g) => {
+    const { lang, slug } = splitId(g.id);
+    return { params: { lang: langParam(lang), slug }, props: { lang, entry: g } };
+  });
+}
+
+const { lang, entry } = Astro.props as {
+  lang: Lang;
+  entry: Awaited<ReturnType<typeof getCollection<"guides">>>[number];
+};
+const t = ui(lang);
+const slug = splitId(entry.id).slug;
+const path = `${PAGE_PATHS.guides}${slug}/`;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base
+  lang={lang}
+  path={path}
+  title={d.title}
+  description={d.description}
+  jsonld={[
+    howTo({
+      name: d.title,
+      description: d.description,
+      url: absolute(localePath(lang, path)),
+      steps: d.steps,
+      dateModified: d.updated,
+      lang,
+    }),
+  ]}
+  crumbs={[
+    { name: t.meta.guides.h1, path: PAGE_PATHS.guides },
+    { name: d.title, path },
+  ]}
+>
+  <PageHead
+    lang={lang}
+    h1={d.title}
+    crumbs={[{ name: t.meta.guides.h1, path: PAGE_PATHS.guides }, { name: d.title }]}
+    updated={`${t.common.updated}: ${formatDate(d.updated, lang)}`}
+  />
+  <section class="block">
+    <article class="wrap prose">
+      <p class="answer-first" data-answer>{d.answer}</p>
+      {d.latencyNote && <p class="latency-note">{product.latencyNote[lang]}</p>}
+      <h2>{t.common.steps}</h2>
+      <ol class="howto">
+        {
+          d.steps.map((s, i) => (
+            <li id={`step-${i + 1}`}>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <Content />
+    </article>
+  </section>
+</Base>

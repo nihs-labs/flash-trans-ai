@@ -1,0 +1,49 @@
+---
+// "What is FlashTransAI — facts" (AC-016-10, AC-016-26).
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Requirements from "../../components/Requirements.astro";
+import { langPaths } from "../../lib/pages";
+import type { Lang } from "../../i18n/langs";
+import { PAGE_PATHS, formatDate, ui } from "../../i18n/ui";
+import { latestRelease } from "../../data/releases";
+import { product } from "../../data/product";
+import { softwareApplication } from "../../lib/jsonld";
+import { factSentences } from "../../lib/facts";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.facts;
+const release = await latestRelease();
+const facts = factSentences(lang, release);
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.facts}
+  title={m.title}
+  description={m.description}
+  jsonld={[softwareApplication(lang, release)]}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.facts }]}
+>
+  <PageHead
+    lang={lang}
+    h1={m.h1}
+    lead={t.facts.lead}
+    crumbs={[{ name: m.h1 }]}
+    updated={`${t.common.updated}: ${formatDate(product.updated, lang)}`}
+  />
+  <section class="block">
+    <div class="wrap">
+      <ul class="facts-list" data-facts data-version={release.version} data-release-date={release.date}>
+        {facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="block tight">
+    <div class="wrap">
+      <Requirements lang={lang} reveal={false} />
+    </div>
+  </section>
+</Base>

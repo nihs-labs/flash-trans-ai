@@ -1,0 +1,65 @@
+# Landing page (SPEC-016): Lighthouse budgets and link check on every change to landing-page/.
+#  - AC-016-07 / AC-016-25: Lighthouse CI (mobile) — Performance ≥ 90, SEO = 100,
+#    Accessibility ≥ 95, Best Practices ≥ 95, LCP ≤ 2.5 s, CLS ≤ 0.1 (landing-page/lighthouserc.json).
+#  - AC-016-08: no broken internal or external links (lychee; internal links are also
+#    checked offline by landing-page/src/test/seo.test.ts).
+#  - NFR-016-02: the build must finish within 60 s.
+name: Landing page
+
+on:
+  pull_request:
+    paths: ["landing-page/**", ".github/workflows/landing.yml"]
+  push:
+    branches: [main]
+    paths: ["landing-page/**", ".github/workflows/landing.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: landing-page
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: landing-page
+          sparse-checkout-cone-mode: true
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: landing-page/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: landing-page/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      # OG images are cached by content hash; a cold build is still well under 60 s.
+      - uses: actions/cache@v4
+        with:
+          path: landing-page/node_modules/.cache/og
+          key: landing-og-${{ hashFiles('landing-page/src/i18n/ui.ts', 'landing-page/src/content/guides/**', 'landing-page/src/content/help/**', 'landing-page/src/lib/og.ts', 'landing-page/src/shared/tokens.css', 'landing-page/src/styles/web-tokens.css') }}
+      - name: Build (NFR-016-02 ≤ 60 s)
+        run: |
+          start=$(date +%s)
+          pnpm build
+          took=$(( $(date +%s) - start ))
+          echo "landing build took ${took}s"
+          test "$took" -le 60
+      # test:all = build → lint → test (the build already ran above; AC-024-17)
+      - run: pnpm lint
+      - run: pnpm test
+      - name: Lighthouse CI (AC-016-07, AC-016-25)
+        run: npx --yes @lhci/cli@0.15.1 autorun
+      - name: Link check (AC-016-08)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --root-dir ${{ github.workspace }}/landing-page/dist
+            --exclude "^https://flashtrans\.app" --exclude "^https://dl\.flashtrans\.app"
+            "landing-page/dist/**/*.html"
+          fail: true

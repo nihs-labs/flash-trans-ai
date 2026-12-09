@@ -1,0 +1,70 @@
+---
+// "Data sources & licenses" (AC-016-18) — matches docs/legal/third-party-data-licenses.md.
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { langPaths } from "../../lib/pages";
+import type { Lang } from "../../i18n/langs";
+import { PAGE_PATHS, ui } from "../../i18n/ui";
+import { dictionarySources, modelSources, softwareSources, type Source } from "../../data/licenses";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.licenses;
+const p = t.licensesPage;
+const groups: { title: string; note?: string; items: Source[] }[] = [
+  { title: p.dataTitle, note: p.dataNote, items: dictionarySources },
+  { title: p.modelsTitle, note: p.modelsNote, items: [...modelSources, ...softwareSources] },
+];
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.licenses}
+  title={m.title}
+  description={m.description}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.licenses }]}
+>
+  <PageHead lang={lang} h1={m.h1} lead={p.lead} crumbs={[{ name: m.h1 }]} />
+  {
+    groups.map((g) => (
+      <section class="block tight" style="padding-top:48px">
+        <div class="wrap">
+          <h2 class="sec-title">{g.title}</h2>
+          {g.note && <p class="sec-sub">{g.note}</p>}
+          <div class="table-wrap">
+            <table data-sources>
+              <thead>
+                <tr>
+                  {p.head.map((h) => (
+                    <th scope="col">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {g.items.map((s) => (
+                  <tr>
+                    <th scope="row">{s.name}</th>
+                    <td>{s.use[lang]}</td>
+                    <td>{s.license}</td>
+                    <td>
+                      <a href={s.url} rel="noopener">
+                        {s.author}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  <section class="block">
+    <div class="wrap prose">
+      <h2>{p.excludedTitle}</h2>
+      <p>{p.excluded}</p>
+    </div>
+  </section>
+</Base>

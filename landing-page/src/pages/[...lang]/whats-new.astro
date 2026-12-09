@@ -1,0 +1,50 @@
+---
+// "What's new": release notes from the SPEC-012 API at build time (AC-016-15).
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { langPaths } from "../../lib/pages";
+import type { Lang } from "../../i18n/langs";
+import { PAGE_PATHS, fill, formatDate, ui } from "../../i18n/ui";
+import { getReleases, pick } from "../../data/releases";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.whatsNew;
+const { releases } = await getReleases();
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.whatsNew}
+  title={m.title}
+  description={m.description}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.whatsNew }]}
+>
+  <PageHead lang={lang} h1={m.h1} lead={t.whatsNew.lead} crumbs={[{ name: m.h1 }]} />
+  <section class="block">
+    <div class="wrap">
+      {
+        releases.map((r) => (
+          <article class="release" id={`v${r.version}`} data-version={r.version}>
+            <h2>{r.version}</h2>
+            <p class="date">
+              <time datetime={r.date}>{fill(t.whatsNew.released, { date: formatDate(r.date, lang) })}</time>
+            </p>
+            <p>{pick(r.summary, lang)}</p>
+            {r.items.length > 0 && (
+              <ul>
+                {r.items.map((it) => (
+                  <li>
+                    <span class={`kind ${it.type}`}>{t.whatsNew.kinds[it.type] ?? it.type}</span>
+                    {pick(it.text, lang)}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>

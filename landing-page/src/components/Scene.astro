@@ -1,0 +1,69 @@
+---
+// Illustrated design-document window used by the demo (SPEC-016 §3, AC-016-33). `frame` renders one static state for the
+// storyboard (AC-016-24); without it, the frame is animated by scripts/demo.ts.
+import type { UI } from "../i18n/ui";
+
+interface Props {
+  demo: UI["demo"];
+  hotkeyKeys: string[];
+  frame?: "keys" | "select" | "scan" | "result";
+  live?: boolean;
+}
+const { demo, hotkeyKeys, frame, live = false } = Astro.props;
+const id = (name: string) => (live ? { id: `d-${name}` } : {});
+---
+
+<div class:list={["scene", frame && `f-${frame}`]} data-kind="doc" {...id("scene")} aria-hidden="true">
+  <div class="docwin">
+    <div class="dbar"><i></i><i></i><i></i><span>detailed-design.xlsx</span></div>
+    <div class="dbody" {...id("doc")}>
+      {
+        Array.from({ length: 9 }, (_, r) => (
+          <div class:list={["drow", r === 0 && "dhead"]}>
+            <span />
+            <span />
+            <span />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class:list={["dline", demo.sourceClass]} {...id("ssub")}>
+    <span class="line1" {...id("l1")}>{demo.source[0]}</span><span class="line2" {...id("l2")}
+      >{demo.source[1]}</span
+    >
+  </div>
+  <div class="dim" {...id("dim")}></div>
+  <div class="keys" {...id("keys")}>{hotkeyKeys.map((k) => <kbd>{k}</kbd>)}</div>
+  <div class="selbox" {...id("selbox")}>
+    {
+      live && (
+        <span class="selsize" id="d-selsize">
+          0 × 0
+        </span>
+      )
+    }
+  </div>
+  {
+    live && (
+      <svg class="cursor" id="d-cursor" viewBox="0 0 24 24">
+        <path d="M5 3l14 8.2-6.2 1.4L9.7 19z" stroke-width="1.4" stroke-linejoin="round" />
+      </svg>
+    )
+  }
+  <div class="scan" {...id("scan")}></div>
+  <div class="fres" {...id("fres")}>
+    <div class="g">⋮⋮ FlashTransAI · {demo.pair}</div>
+    <div class="t"><span {...id("ftext")}>{frame === "result" ? demo.target[0] : ""}</span><i></i></div>
+    <span class="ai">{demo.aiNote}</span>
+  </div>
+  {
+    live && (
+      <div class="ctxp" id="d-ctxp">
+        <b>{demo.ctxTitle}</b>
+        {demo.ctxText}
+        <span class="chip">{demo.ctxChip}</span>
+      </div>
+    )
+  }
+</div>

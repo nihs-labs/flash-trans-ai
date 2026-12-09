@@ -1,0 +1,8 @@
+# Cloudflare Pages headers (SPEC-016). No cookies are ever set (AC-016-17).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: interest-cohort=(), browsing-topics=()
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

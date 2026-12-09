@@ -1,0 +1,206 @@
+---
+// Home page (SPEC-016 §3). Approved design: docs/design/landing-mockup.html.
+import Base from "../../layouts/Base.astro";
+import DownloadButtons from "../../components/DownloadButtons.astro";
+import Demo from "../../components/Demo.astro";
+import Icon from "../../components/Icon.astro";
+import Requirements from "../../components/Requirements.astro";
+import FaqList from "../../components/FaqList.astro";
+import { langPaths, faqFor, plainText } from "../../lib/pages";
+import { audienceItems } from "../../lib/audience";
+import { localePath, type Lang } from "../../i18n/langs";
+import { PAGE_PATHS, fill, ui } from "../../i18n/ui";
+import { product } from "../../data/product";
+import { latestRelease } from "../../data/releases";
+import { faqPage, softwareApplication } from "../../lib/jsonld";
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const release = await latestRelease();
+const faqs = (await faqFor(lang)).filter((f) => f.data.home);
+const hotkey = `${product.hotkey.mac} / ${product.hotkey.other}`;
+const L = (p: string) => localePath(lang, p);
+const jsonld = [
+  softwareApplication(lang, release),
+  faqPage(faqs.map((f) => ({ question: f.data.question, answer: plainText(f.body ?? "") }))),
+];
+---
+
+<Base lang={lang} path="/" title={t.meta.home.title} description={t.meta.home.description} jsonld={jsonld}>
+  <section class="hero-x">
+    <div class="curtain" aria-hidden="true"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-star" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" class="stop-star-1"></stop><stop offset=".45" class="stop-star-2"></stop><stop
+            offset="1"
+            class="stop-star-3"></stop>
+        </linearGradient>
+        <linearGradient id="g-cone" x1=".5" y1="0" x2=".5" y2="1">
+          <stop offset="0" class="stop-cone-1"></stop><stop offset=".55" class="stop-cone-2"></stop><stop
+            offset="1"
+            class="stop-cone-3"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="deco star-a" viewBox="0 0 100 100" aria-hidden="true"
+      ><path
+        d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"
+        fill="url(#g-star)"></path></svg
+    >
+    <svg class="deco star-b" viewBox="0 0 100 100" aria-hidden="true"
+      ><path
+        d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"
+        fill="url(#g-star)"></path></svg
+    >
+    <svg class="deco cone" viewBox="0 0 100 100" aria-hidden="true"
+      ><path d="M50 4C56 42 72 70 98 92 66 80 34 80 2 92 28 70 44 42 50 4Z" fill="url(#g-cone)"></path></svg
+    >
+    <div class="wrap hero">
+      <a class="badge" href={L(PAGE_PATHS.whatsNew)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path
+            d="M12 2c.8 5.2 2.8 7.2 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.8 7.2-2.8 8-8z"
+            fill="currentColor"></path></svg
+        >
+        {fill(t.hero.badge, { version: release.version })} — {t.hero.badgeLink}
+      </a>
+      <h1>{t.hero.titleA} <em>{t.hero.titleEm}</em></h1>
+      <p class="lead">{t.hero.lead}</p>
+      <DownloadButtons lang={lang} variant="hero" secondary={{ href: "#demo", label: t.hero.demo }} />
+    </div>
+  </section>
+
+  <Demo lang={lang} />
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2 class="sec-title reveal">{t.steps.title}</h2>
+      <p class="sec-sub reveal">{t.steps.sub}</p>
+      <ol class="grid3" style="list-style:none;padding:0;margin:0">
+        {
+          t.steps.items.map(([title, text], i) => (
+            <li class="card lift reveal" style={`--d:${i * 60}ms`}>
+              <span class="num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{title}</h3>
+              <p>{fill(text, { hotkey })}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="block tight" id="features">
+    <div class="wrap">
+      <h2 class="sec-title reveal">{t.features.title}</h2>
+      <p class="sec-sub reveal">{t.features.sub}</p>
+      <div class="grid3">
+        {
+          t.features.items.map((f, i) => (
+            <article class="card lift reveal" style={`--d:${(i % 3) * 60}ms`}>
+              <div class="ic">
+                <Icon name={f.icon as "region"} />
+              </div>
+              <h3>
+                {f.title}
+                {"soon" in f && f.soon && <span class="soon">{t.features.soon}</span>}
+              </h3>
+              <p>{f.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight" id="who">
+    <div class="wrap">
+      <h2 class="sec-title reveal">{t.audience.title}</h2>
+      <p class="sec-sub reveal">{t.audience.sub}</p>
+      <div class="grid4">
+        {
+          audienceItems(lang).map(([title, text], i) => (
+            <article class="card lift reveal" style={`--d:${i * 60}ms`}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight" id="privacy">
+    <div class="wrap">
+      <div class="privacy reveal">
+        <div>
+          <h2 class="sec-title">{t.privacy.title}</h2>
+          <p>{t.privacy.text}</p>
+          <a href={L(PAGE_PATHS.privacy)}>{t.privacy.more}</a>
+        </div>
+        <ul>
+          {
+            t.privacy.points.map((p) => (
+              <li>
+                <Icon name="check" size={18} strokeWidth={2.2} />
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight" id="compare">
+    <div class="wrap">
+      <h2 class="sec-title reveal">{t.compare.title}</h2>
+      <p class="sec-sub reveal">{t.compare.sub}</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>{t.compare.head.map((h, i) => (i === 0 ? <td /> : <th scope="col">{h}</th>))}</tr>
+          </thead>
+          <tbody>
+            {
+              t.compare.rows.map(([k, a, b]) => (
+                <tr>
+                  <th scope="row">{k}</th>
+                  <td class="yes">{a}</td>
+                  <td>{b}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap">
+      <Requirements lang={lang} />
+    </div>
+  </section>
+
+  <section class="block tight faq" id="faq">
+    <div class="wrap">
+      <h2 class="sec-title reveal">{t.faqSection.title}</h2>
+      <FaqList items={faqs} />
+      <a class="more-link" href={L(PAGE_PATHS.faq)}>{t.faqSection.all} →</a>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2 class="sec-title reveal">{t.final.title}</h2>
+      <p class="sec-sub reveal">{t.final.sub}</p>
+      <DownloadButtons lang={lang} variant="row" />
+    </div>
+  </section>
+</Base>

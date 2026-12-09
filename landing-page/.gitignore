@@ -1,0 +1,4 @@
+dist/
+.astro/
+.lighthouseci/
+node_modules

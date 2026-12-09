@@ -1,0 +1,42 @@
+---
+// FAQ page (AC-016-06 FAQPage, AC-016-11 direct answer first + updated date).
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import FaqList from "../../components/FaqList.astro";
+import { faqFor, langPaths, plainText } from "../../lib/pages";
+import type { Lang } from "../../i18n/langs";
+import { PAGE_PATHS, formatDate, ui } from "../../i18n/ui";
+import { faqPage } from "../../lib/jsonld";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.faq;
+const items = await faqFor(lang);
+const updated = items
+  .map((f) => f.data.updated)
+  .sort()
+  .at(-1)!;
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.faq}
+  title={m.title}
+  description={m.description}
+  jsonld={[faqPage(items.map((f) => ({ question: f.data.question, answer: plainText(f.body ?? "") })))]}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.faq }]}
+>
+  <PageHead
+    lang={lang}
+    h1={m.h1}
+    lead={t.faqPage.lead}
+    crumbs={[{ name: m.h1 }]}
+    updated={`${t.common.updated}: ${formatDate(updated, lang)}`}
+  />
+  <section class="block faq">
+    <div class="wrap" style="max-width:860px">
+      <FaqList items={items} openFirst={false} reveal={false} />
+    </div>
+  </section>
+</Base>

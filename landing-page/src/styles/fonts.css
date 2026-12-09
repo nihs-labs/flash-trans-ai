@@ -1,0 +1,12 @@
+/* Self-hosted fonts (SPEC-016 §6): Be Vietnam Pro like the app, Playfair Display italic
+   for the hero accent. Latin + Vietnamese subsets only; Japanese uses system fonts. */
+@import "@fontsource/be-vietnam-pro/latin-300.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-300.css";
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/latin-500.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+@import "@fontsource/be-vietnam-pro/latin-700.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+@import "@fontsource/playfair-display/latin-500-italic.css";
+@import "@fontsource/playfair-display/vietnamese-500-italic.css";
