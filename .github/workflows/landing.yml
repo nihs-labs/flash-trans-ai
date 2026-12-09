@@ -26,9 +26,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: landing-page
-          sparse-checkout-cone-mode: true
       - uses: pnpm/action-setup@v4
         with:
           package_json_file: landing-page/package.json
