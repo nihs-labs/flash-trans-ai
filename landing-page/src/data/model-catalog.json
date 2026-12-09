@@ -1,0 +1,520 @@
+{
+  "schema": 2,
+  "catalog_version": 1,
+  "allowed_hosts": [
+    "huggingface.co",
+    "hf.co",
+    "models.flashtrans.app"
+  ],
+  "mirror_hosts": [
+    "models.flashtrans.app"
+  ],
+  "hardware_policy": {
+    "tier_max_ram_mb": {
+      "tiny": 4096,
+      "lite": 8192,
+      "standard": 16384,
+      "plus": 32768
+    },
+    "ram_headroom_mb": 1024,
+    "slow_ram_ratio": 0.6,
+    "slow_min_physical_cores": 4,
+    "required_cpu_features": {
+      "x86_64": [
+        "sse4.2"
+      ],
+      "aarch64": [
+        "neon"
+      ]
+    },
+    "slow_without_cpu_features": {
+      "x86_64": [
+        "avx2"
+      ]
+    },
+    "disk_margin_ratio": 1.1,
+    "disk_margin_mb": 200
+  },
+  "models": [
+    {
+      "id": "paddleocr-ja-en",
+      "version": "1",
+      "name": "PaddleOCR — Nhật / Anh",
+      "kind": "ocr",
+      "runtime": "onnx",
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "ram_required_mb": 600,
+      "recommended_for": [
+        "lite",
+        "standard"
+      ],
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Nhận diện chữ Nhật (kanji, kana) và Latin. PP-OCR detection v3 + recognition v5 (ONNX). Không hỗ trợ dấu tiếng Việt — tiếng Việt dùng OCR có sẵn của hệ điều hành.",
+      "files": [
+        {
+          "path": "det.onnx",
+          "urls": [
+            "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/detection/v3/det.onnx"
+          ],
+          "size": 2429873,
+          "sha256": "ee40e80071ba3a320d4efda75f3e22047a7d049e9bf7bcaaf9daea23fc21b935"
+        },
+        {
+          "path": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/chinese/rec.onnx"
+          ],
+          "size": 84468836,
+          "sha256": "26fa4f47060f58e25962b9af6beaee05c8182b90e026c4ecc6db165d9dfdc38a"
+        },
+        {
+          "path": "dict.txt",
+          "urls": [
+            "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/chinese/dict.txt"
+          ],
+          "size": 74012,
+          "sha256": "d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b"
+        }
+      ]
+    },
+    {
+      "id": "paddleocr-en",
+      "version": "1",
+      "name": "PaddleOCR — Anh (siêu nhẹ)",
+      "kind": "ocr",
+      "runtime": "onnx",
+      "languages": [
+        "en"
+      ],
+      "ram_required_mb": 300,
+      "recommended_for": [],
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Chỉ nhận diện chữ tiếng Anh, rất nhẹ (~10MB). Phù hợp khi chỉ dịch từ tiếng Anh trên máy rất yếu.",
+      "files": [
+        {
+          "path": "det.onnx",
+          "urls": [
+            "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/detection/v3/det.onnx"
+          ],
+          "size": 2429873,
+          "sha256": "ee40e80071ba3a320d4efda75f3e22047a7d049e9bf7bcaaf9daea23fc21b935"
+        },
+        {
+          "path": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/english/rec.onnx"
+          ],
+          "size": 7830888,
+          "sha256": "4e16deb22c4da6468bdca539b2cd3c8687825538b67109177c47d359ab994cd7"
+        },
+        {
+          "path": "dict.txt",
+          "urls": [
+            "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/english/dict.txt"
+          ],
+          "size": 1416,
+          "sha256": "e025a66d31f327ba0c232e03f407ae8d105e1e709e7ccb3f408aa778c24e70d6"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-1.7b-q4km",
+      "version": "1",
+      "name": "Qwen3 1.7B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 2600,
+      "recommended_for": [],
+      "tiers": [
+        "tiny",
+        "lite"
+      ],
+      "recommended_tiers": [],
+      "evaluated": true,
+      "capabilities": [
+        "translate",
+        "explain"
+      ],
+      "explain_recommended_tiers": [
+        "tiny",
+        "lite"
+      ],
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "LLM đa ngôn ngữ nhỏ gọn, lượng tử hoá Q4_K_M. Nhanh nhất trên CPU (~2.6GB RAM), chất lượng khá; dịch sang tiếng Nhật còn yếu. Dùng làm Model giải thích của Từ điển trên máy ≤ 8GB RAM (SPEC-045).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf"
+          ],
+          "size": 1107409472,
+          "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b-2507-q4km",
+      "version": "1",
+      "requires": "pro",
+      "name": "Qwen3 4B Instruct 2507",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 3500,
+      "recommended_for": [
+        "standard"
+      ],
+      "tiers": [
+        "standard",
+        "plus",
+        "max"
+      ],
+      "recommended_tiers": [
+        "standard",
+        "plus",
+        "max"
+      ],
+      "evaluated": true,
+      "capabilities": [
+        "translate",
+        "explain"
+      ],
+      "explain_recommended_tiers": [
+        "standard",
+        "plus",
+        "max"
+      ],
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "LLM đa ngôn ngữ 4B, lượng tử hoá Q4_K_M. Bản dịch tự nhiên hơn, hỗ trợ ngữ cảnh và thuật ngữ, ~3.2GB RAM. Đề xuất cho máy > 8GB RAM (ADR-002).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+          ],
+          "size": 2497281120,
+          "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+        }
+      ]
+    },
+    {
+      "id": "translategemma-4b-q4km",
+      "version": "1",
+      "requires": "pro",
+      "name": "TranslateGemma 4B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 5200,
+      "recommended_for": [],
+      "tiers": [
+        "standard"
+      ],
+      "recommended_tiers": [],
+      "evaluated": true,
+      "capabilities": [
+        "translate"
+      ],
+      "license": "Gemma Terms of Use",
+      "commercial_use": true,
+      "description": "Model chuyên dịch thuật của Google (Gemma 3), lượng tử hoá Q4_K_M. Dịch sang tiếng Nhật tốt nhất nhóm, nhưng cần ~5GB RAM và không dùng ngữ cảnh / thuật ngữ (ADR-002).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/mradermacher/translategemma-4b-it-GGUF/resolve/d37868f759d2f817a43d28dd80cf9f982ffa62fd/translategemma-4b-it.Q4_K_M.gguf"
+          ],
+          "size": 2489909760,
+          "sha256": "81200d03e843d2ec1ece6eeafe7d13cb6e5211e1fcd336ade55790b683a08330"
+        }
+      ]
+    },
+    {
+      "id": "hy-mt2-1.8b-q4km",
+      "version": "1",
+      "name": "Hy-MT2 1.8B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 1800,
+      "recommended_for": [
+        "lite"
+      ],
+      "tiers": [
+        "tiny",
+        "lite"
+      ],
+      "recommended_tiers": [
+        "tiny",
+        "lite"
+      ],
+      "evaluated": true,
+      "capabilities": [
+        "translate"
+      ],
+      "prompt_family": "hy_mt",
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Model dịch chuyên dụng của Tencent, nhỏ gọn (~1.8GB RAM), lượng tử hoá Q4_K_M. Hỗ trợ ngữ cảnh và thuật ngữ. Đề xuất cho máy ≤ 8GB RAM (ADR-017). Chỉ dịch, không giải thích: Từ điển dùng thêm Model giải thích. Đã đo trên máy tham chiếu (ADR-017): dịch tốt hơn Qwen3 1.7B ở cả 6 chiều, RAM đo ~1.5GB.",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/resolve/a0c709d9fac510f2c807aa3af52872340dc37a4a/Hy-MT2-1.8B-Q4_K_M.gguf"
+          ],
+          "size": 1133080448,
+          "sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699"
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-e2b-q4km",
+      "version": "1",
+      "name": "Gemma 4 E2B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 4100,
+      "recommended_for": [],
+      "tiers": [
+        "lite"
+      ],
+      "recommended_tiers": [],
+      "evaluated": false,
+      "capabilities": [
+        "translate",
+        "explain"
+      ],
+      "prompt_family": "chat_system",
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Gemma 4 cỡ E2B của Google, lượng tử hoá Q4_K_M, cần ~4.1GB RAM. Hỗ trợ ngữ cảnh và thuật ngữ. Dành cho máy 8GB RAM. Chưa đo trên máy tham chiếu: chưa được đề xuất tự động (ADR-008).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf"
+          ],
+          "size": 3106738272,
+          "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8"
+        }
+      ]
+    },
+    {
+      "id": "hy-mt2-7b-q4km",
+      "version": "1",
+      "requires": "pro",
+      "name": "Hy-MT2 7B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 6300,
+      "recommended_for": [],
+      "tiers": [
+        "standard",
+        "plus"
+      ],
+      "recommended_tiers": [],
+      "evaluated": false,
+      "capabilities": [
+        "translate"
+      ],
+      "prompt_family": "hy_mt",
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Model dịch chuyên dụng của Tencent, cỡ 7B (~6.3GB RAM), lượng tử hoá Q4_K_M. Hỗ trợ ngữ cảnh và thuật ngữ. Dành cho máy 16GB RAM trở lên. Chưa đo trên máy tham chiếu: chưa được đề xuất tự động (ADR-008).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/tencent/Hy-MT2-7B-GGUF/resolve/ab8472660ac61fac25f1af43fac2599d52a8a775/Hy-MT2-7B-Q4_K_M.gguf"
+          ],
+          "size": 4624648896,
+          "sha256": "9f96256500f3fc1ab4d64336b58f52a949a95ad7516b0c229476eef782f9f77b"
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-12b-q4km",
+      "version": "1",
+      "requires": "pro",
+      "name": "Gemma 4 12B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 9800,
+      "recommended_for": [],
+      "tiers": [
+        "plus"
+      ],
+      "recommended_tiers": [],
+      "evaluated": false,
+      "capabilities": [
+        "translate",
+        "explain"
+      ],
+      "prompt_family": "chat_system",
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Gemma 4 cỡ 12B của Google, lượng tử hoá Q4_K_M, cần ~9.8GB RAM. Hỗ trợ ngữ cảnh và thuật ngữ. Dành cho máy 16–32GB RAM. Chưa đo trên máy tham chiếu: chưa được đề xuất tự động (ADR-008).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF/resolve/fc034cfff751157913579611efad8462ac1be606/gemma-4-12b-it-Q4_K_M.gguf"
+          ],
+          "size": 7121861440,
+          "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42"
+        }
+      ]
+    },
+    {
+      "id": "translategemma-12b-q4km",
+      "version": "1",
+      "requires": "pro",
+      "name": "TranslateGemma 12B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 10100,
+      "recommended_for": [],
+      "tiers": [
+        "plus"
+      ],
+      "recommended_tiers": [],
+      "evaluated": false,
+      "capabilities": [
+        "translate"
+      ],
+      "prompt_family": "translategemma",
+      "license": "Gemma Terms of Use",
+      "commercial_use": true,
+      "description": "Model chuyên dịch thuật của Google (Gemma 3) cỡ 12B, lượng tử hoá Q4_K_M, cần ~10GB RAM. Dịch sang tiếng Nhật tốt, nhưng không dùng ngữ cảnh / thuật ngữ. Dành cho máy 16–32GB RAM. Chưa đo trên máy tham chiếu: chưa được đề xuất tự động (ADR-008).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/mradermacher/translategemma-12b-it-GGUF/resolve/41d7c8aa650b26791225ad9d0597e674e680da96/translategemma-12b-it.Q4_K_M.gguf"
+          ],
+          "size": 7300794112,
+          "sha256": "b7aac4b4be7ab0c49b6556c29c4467e74313df7f1e95d9f9676bb2adf0afa528"
+        }
+      ]
+    },
+    {
+      "id": "hy-mt2-30b-a3b-q4km",
+      "version": "1",
+      "requires": "pro",
+      "name": "Hy-MT2 30B-A3B",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 22700,
+      "recommended_for": [],
+      "tiers": [
+        "max"
+      ],
+      "recommended_tiers": [],
+      "evaluated": false,
+      "capabilities": [
+        "translate"
+      ],
+      "prompt_family": "hy_mt",
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Model dịch chuyên dụng của Tencent, kiến trúc MoE 30B (3B hoạt động), lượng tử hoá Q4_K_M, cần ~22.7GB RAM và ~17GB ổ đĩa. Hỗ trợ ngữ cảnh và thuật ngữ. Dành cho máy trên 32GB RAM. Chưa đo trên máy tham chiếu: chưa được đề xuất tự động (ADR-008).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/tencent/Hy-MT2-30B-A3B-GGUF/resolve/fd3dcbb6b31e9e03923ef4f9f42500f74c3851c3/Hy-MT2-30B-A3B-Q4_K_M.gguf"
+          ],
+          "size": 18236702880,
+          "sha256": "bb44b11bb0f7cd3d1321645b41e911cd3de2e473731227fc6bf37aa18b543f88"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-30b-a3b-2507-q4km",
+      "version": "1",
+      "requires": "pro",
+      "name": "Qwen3 30B-A3B Instruct 2507",
+      "kind": "translate",
+      "runtime": "llama.cpp",
+      "languages": [
+        "vi",
+        "en",
+        "ja"
+      ],
+      "ram_required_mb": 23000,
+      "recommended_for": [],
+      "tiers": [
+        "max"
+      ],
+      "recommended_tiers": [],
+      "evaluated": false,
+      "capabilities": [
+        "translate",
+        "explain"
+      ],
+      "prompt_family": "chat_system",
+      "license": "Apache-2.0",
+      "commercial_use": true,
+      "description": "Qwen3 kiến trúc MoE 30B (3B hoạt động), bản Instruct 2507, lượng tử hoá Q4_K_M, cần ~23GB RAM và ~17GB ổ đĩa. Hỗ trợ ngữ cảnh và thuật ngữ. Dành cho máy trên 32GB RAM. Chưa đo trên máy tham chiếu: chưa được đề xuất tự động (ADR-008).",
+      "files": [
+        {
+          "path": "model.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/resolve/eea7b2be5805a5f151f8847ede8e5f9a9284bf77/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf"
+          ],
+          "size": 18556686752,
+          "sha256": "6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0"
+        }
+      ]
+    }
+  ]
+}

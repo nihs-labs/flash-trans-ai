@@ -9,7 +9,7 @@ CLAUDE.md
 AGENTS.local.md
 .claude/
 .mcp.json
-data/
+/data/
 tests/manual/
 .env
 .env.*

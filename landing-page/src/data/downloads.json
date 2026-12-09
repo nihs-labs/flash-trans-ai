@@ -1,0 +1,30 @@
+{
+  "$comment": "Installers of the latest release (SPEC-016 AC-016-14). The release script fills size (bytes) and sha256; null = not published yet.",
+  "version": "0.1.0",
+  "baseUrl": "https://dl.flashtrans.app/releases",
+  "files": [
+    {
+      "os": "macos",
+      "arch": "aarch64",
+      "file": "FlashTransAI_0.1.0_aarch64.dmg",
+      "size": null,
+      "sha256": null
+    },
+    { "os": "macos", "arch": "x86_64", "file": "FlashTransAI_0.1.0_x64.dmg", "size": null, "sha256": null },
+    {
+      "os": "windows",
+      "arch": "x86_64",
+      "file": "FlashTransAI_0.1.0_x64-setup.exe",
+      "size": null,
+      "sha256": null
+    },
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "file": "FlashTransAI_0.1.0_amd64.AppImage",
+      "size": null,
+      "sha256": null
+    },
+    { "os": "linux", "arch": "x86_64", "file": "FlashTransAI_0.1.0_amd64.deb", "size": null, "sha256": null }
+  ]
+}
