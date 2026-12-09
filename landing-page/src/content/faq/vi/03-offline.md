@@ -7,4 +7,4 @@ home: true
 
 Không, sau khi tải model, đọc chữ và dịch đều chạy offline trên máy bạn.
 
-FlashTransAI chỉ dùng mạng để tải app, tải model, kiểm tra bản cập nhật và kích hoạt license key (nếu bạn dùng key). Xem [chi tiết](/help/privacy/).
+FlashTransAI chỉ dùng mạng để tải model từ Hugging Face và kiểm tra bản cập nhật, danh mục model, gói từ điển từ GitHub Releases. Xem [chi tiết](/help/privacy/).

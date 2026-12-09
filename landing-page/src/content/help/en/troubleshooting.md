@@ -41,7 +41,6 @@ Common messages and what to do:
 - **"Not enough disk space: … short"**: free up the amount of space the message names, or pick a smaller model.
 - **"The download source isn't allowed"**: the app only downloads from servers on an allow-list; update the app to the latest version.
 - **"Update the app before downloading models"**: update the app and try again, see [update failed](#update-failed).
-- **"This model is part of the Pro plan"**: you need to activate a license, see [license](#license-activation).
 
 <h2 id="checksum-mismatch">"The downloaded file is damaged (checksum mismatch: …)"</h2>
 
@@ -77,17 +76,3 @@ In overlay mode the app has to keep the translation out of the screenshot, other
 - An app installed from the `.deb` package on Linux does not update in place; it opens the download page so you can fetch the new package.
 
 The app only installs updates with a valid signature. For how the update check uses the network, see [app updates](/en/help/privacy/#app-update).
-
-<h2 id="license-activation">License activation does not work</h2>
-
-Enter the key in Settings → "License" and click "Activate". Common messages:
-
-- **"The key format is wrong"**: a key looks like `FTAI-` followed by groups of characters; paste the whole key you received.
-- **"The key has a mistyped character"**: re-check each group of characters.
-- **"This key wasn't found"**: check the key you bought.
-- **"The key is already activated on the maximum number of devices"**: the app opens the device list; remove a device you no longer use and activate again.
-- **"You removed devices more than 5 times in 30 days"**: wait a few days and try again.
-- **"The license server isn't responding right now"** or a network error: try again later; activation and renewal need the network.
-- **"This key has been revoked"** or **"The plan for this key has expired"**: contact the place where you bought the key.
-
-After activation the app works offline for several days; the temporary license renews itself when a connection is available. For what is sent during activation, see [privacy](/en/help/privacy/#license-activation).

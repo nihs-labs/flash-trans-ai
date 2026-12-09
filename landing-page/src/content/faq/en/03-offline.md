@@ -7,4 +7,4 @@ home: true
 
 No, once a model is downloaded, text recognition and translation run offline on your computer.
 
-FlashTransAI only goes online to download the app and models, to check for updates and to activate a license key (if you use one). See the [details](/en/help/privacy/).
+FlashTransAI only goes online to download models from Hugging Face and to check for updates, the model catalog and dictionary packs on GitHub Releases. See the [details](/en/help/privacy/).

@@ -1,6 +1,6 @@
 ---
 title: "RAM に合わせた AI 翻訳モデルの選び方"
-description: "FlashTransAI の翻訳モデル一覧と必要な RAM・ダウンロードサイズ、RAM 別の選び方、OS ごとの OCR モデル、Pro モデル、モデルの管理方法。"
+description: "FlashTransAI の翻訳モデル一覧と必要な RAM・ダウンロードサイズ、RAM 別の選び方、OS ごとの OCR モデル、モデルの管理方法。"
 order: 3
 updated: "2026-11-20"
 ---
@@ -22,10 +22,6 @@ RAM 8 GB なら Qwen3 1.7B、16 GB 以上なら 4B モデルを使うと、よ�
 - **Windows：** Windows 標準の OCR を使うため、[OCR 言語パック](/ja/help/permissions/#windows-ocr-language-pack)が必要です。OCR モデルのダウンロードは不要です。
 - **Linux：** ライブラリで **PaddleOCR — 日本語 / 英語** モデルをダウンロードします。このモデルはベトナム語の声調記号を読めません。[Linux でのベトナム語の声調記号](/ja/help/troubleshooting/#vietnamese-diacritics-linux)を参照してください。
 - **PaddleOCR — 英語（超軽量）** は英語だけを読み取ります。英語からだけ翻訳する非常に非力な PC 向けです。
-
-<h2 id="pro">Pro モデル</h2>
-
-**Pro** と表示されるモデル（表の「プラン」列）には Pro ライセンスが必要です。設定 →「ライセンス」でキーを有効化してください。Pro 表示のないモデルは、キーなしですぐに使えます。有効化で通信がどう使われるかは、[ライセンスの有効化](/ja/help/privacy/#license-activation)を参照してください。
 
 <h2 id="manage">モデルのダウンロードと管理</h2>
 

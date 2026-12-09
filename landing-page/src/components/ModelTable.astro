@@ -20,7 +20,6 @@ const t = ui(lang).helpPage.models;
         <th scope="col">{t.model}</th>
         <th scope="col">{t.ram}</th>
         <th scope="col">{t.download}</th>
-        <th scope="col">{t.plan}</th>
         <th scope="col">{t.fit}</th>
       </tr>
     </thead>
@@ -31,7 +30,6 @@ const t = ui(lang).helpPage.models;
             <th scope="row">{m.name}</th>
             <td data-ram>{gb(m.ram_required_mb, lang)}</td>
             <td data-download>{gb(downloadMb(m), lang)}</td>
-            <td>{m.requires === "pro" ? t.pro : t.free}</td>
             <td>{t.use[m.id] ?? ""}</td>
           </tr>
         ))

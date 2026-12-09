@@ -124,7 +124,7 @@ describe("SPEC-023 help pages (dist)", () => {
     }
   });
 
-  it("AC-023-48: troubleshooting has all 12 anchors", () => {
+  it("AC-023-48: troubleshooting has all 11 anchors", () => {
     const required = [
       "no-text-detected",
       "vietnamese-diacritics-linux",
@@ -137,7 +137,6 @@ describe("SPEC-023 help pages (dist)", () => {
       "multi-monitor-hidpi",
       "overlay-reads-itself",
       "update-failed",
-      "license-activation",
     ];
     for (const lang of LANGS) {
       const d = doc(lang, "troubleshooting");
@@ -198,14 +197,14 @@ describe("SPEC-023 help pages (dist)", () => {
     }
   });
 
-  it("AC-023-56: privacy has screen-content and exactly 3 network anchors; the license one names device_hash", () => {
+  it("AC-023-56: privacy has screen-content and 3 network anchors and no license section", () => {
     for (const lang of LANGS) {
       const d = doc(lang, "privacy");
       const all = ids(d);
       expect(all, lang).toContain("screen-content");
       const network = all.filter((id) => /download|update|license|network|activation/.test(id));
-      expect(network.sort(), lang).toEqual(["app-update", "license-activation", "model-download"]);
-      expect(section(d, "license-activation"), lang).toContain("device_hash");
+      expect(network.sort(), lang).toEqual(["app-update", "model-download", "other-network"]);
+      expect(d.getElementById("license-activation"), lang).toBeNull();
     }
   });
 
@@ -347,16 +346,16 @@ describe("SPEC-023 help sources", () => {
 
   it("AC-023-57: FAQ 06-privacy names the 3 network uses in each language and links to /help/privacy/", () => {
     const keywords = {
-      vi: [/tải model/, /bản cập nhật/, /license key/],
-      en: [/downloading models/, /updates/, /license key/],
-      ja: [/モデルのダウンロード/, /アップデート/, /ライセンスキー/],
+      vi: [/tải model/, /bản cập nhật/, /Hugging Face/, /GitHub Releases/],
+      en: [/download models/, /updates/, /Hugging Face/, /GitHub Releases/],
+      ja: [/モデルのダウンロード/, /アップデート/, /Hugging Face/, /GitHub Releases/],
     };
     for (const lang of LANGS) {
       const d = page(localePath(lang, PAGE_PATHS.faq)).getElementById("06-privacy")!;
       expect(d, lang).not.toBeNull();
       const text = d.textContent!;
       for (const k of keywords[lang]) expect(text, `${lang} ${k}`).toMatch(k);
-      expect(text, lang).toContain("device_hash");
+      expect(text, lang).not.toContain("device_hash");
       expect([...d.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toContain(
         helpPath(lang, "privacy"),
       );

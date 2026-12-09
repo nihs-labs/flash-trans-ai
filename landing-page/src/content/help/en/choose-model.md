@@ -1,6 +1,6 @@
 ---
 title: "Choose an AI translation model for your RAM"
-description: "The translation models in FlashTransAI with the RAM they need and their download size, how to choose by RAM, OCR models per OS, Pro models and managing models."
+description: "The translation models in FlashTransAI with the RAM they need and their download size, how to choose by RAM, OCR models per OS and managing models."
 order: 3
 updated: "2026-11-20"
 ---
@@ -22,10 +22,6 @@ The "RAM needed" column is the memory while the model runs; the operating system
 - **Windows:** uses Windows' own OCR, so it needs the [OCR language pack](/en/help/permissions/#windows-ocr-language-pack); no OCR model to download.
 - **Linux:** download the **PaddleOCR — Japanese / English** model in the Library. It cannot read Vietnamese diacritics, see [Vietnamese diacritics on Linux](/en/help/troubleshooting/#vietnamese-diacritics-linux).
 - **PaddleOCR — English (ultra light)** reads English only, for very weak PCs that only translate from English.
-
-<h2 id="pro">Pro models</h2>
-
-A model tagged **Pro** (the "Plan" column in the table) needs a Pro license: activate your key in Settings → "License". Models without the Pro tag work right away, with no key. For how activation uses the network, see [license activation](/en/help/privacy/#license-activation).
 
 <h2 id="manage">Download and manage models</h2>
 

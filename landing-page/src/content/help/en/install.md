@@ -2,7 +2,7 @@
 title: "Install FlashTransAI on macOS, Windows, Linux"
 description: "How to install FlashTransAI on each OS: system requirements, installing on macOS, Windows and Linux, verifying the download with SHA-256, and first run."
 order: 1
-updated: "2026-11-20"
+updated: "2026-12-10"
 ---
 
 Installing FlashTransAI takes a few minutes: download the installer for your operating system from the [Download](/en/download/) page, install it like any other app, then download a translation model on first run. The app needs no account.
@@ -17,35 +17,42 @@ A PC below the minimum can still install the app; pick the lightest model, see [
 
 <h2 id="macos">Install on macOS</h2>
 
-1. Download the build for your Mac's chip: `FlashTransAI_<version>_aarch64.dmg` for Apple Silicon (M1 or later), `FlashTransAI_<version>_x64.dmg` for Intel Macs. Not sure which you have? Open the Apple menu → About This Mac.
+1. Download the build for your Mac's chip: `FlashTransAI_<version>_aarch64.dmg` for Apple Silicon (M1 or later, `arm64`), `FlashTransAI_<version>_x64.dmg` for Intel Macs (`x64`). Not sure which you have? Open the Apple menu → About This Mac.
 2. Open the `.dmg` file and drag **FlashTransAI** into the **Applications** folder.
-3. Open FlashTransAI from Launchpad or the Applications folder. A signed and notarized build only shows the standard "downloaded from the Internet, are you sure you want to open it" prompt.
-4. An unsigned or un-notarized build (the file name ends in `-unsigned`) is blocked by macOS. Go to System Settings → Privacy & Security, scroll to the Security section, click **Open Anyway** for FlashTransAI, then open the app again.
-5. The first time you translate, macOS needs the Screen Recording permission: see [permissions on macOS](/en/help/permissions/#macos-screen-recording).
+3. Open the app once; macOS says it cannot verify the developer, because this build is not signed or notarized (the file name ends in `-unsigned`). Go to System Settings › Privacy & Security › Open Anyway (scroll to the Security section), click **Open Anyway** for FlashTransAI, then open the app again.
+4. The first time you translate, macOS needs the Screen Recording permission: see [permissions on macOS](/en/help/permissions/#macos-screen-recording).
+
+Fallback when the Open Anyway button does not show (macOS 15 and later), run in Terminal:
+
+<pre><code>xattr -dr com.apple.quarantine /Applications/FlashTransAI.app</code></pre>
+
+This command only removes the "downloaded from the Internet" flag from this one app.
+
+<p data-note="tcc-reset">macOS may ask for Screen Recording permission again after each update. Grant it again at: macOS 15 and later: System Settings › Privacy & Security › Screen & System Audio Recording. macOS 14: System Settings › Privacy & Security › Screen Recording.</p>
 
 <h2 id="windows">Install on Windows</h2>
 
-1. Download `FlashTransAI_<version>_x64-setup.exe`.
-2. Run the file. The installer installs for the current Windows account only, so it does not ask for administrator rights (no UAC prompt).
-3. If an unsigned build shows the SmartScreen screen "Windows protected your PC", click **More info** and then **Run anyway**. A signed build shows the publisher name.
-4. Open FlashTransAI from the Start menu. To read text, Windows needs an OCR language pack for the source language: see [the OCR language pack on Windows](/en/help/permissions/#windows-ocr-language-pack).
+1. Download `FlashTransAI_<version>_x64-setup.exe` and run it. The installer installs for the current Windows account only, so it does not ask for administrator rights (no UAC prompt).
+2. If SmartScreen blocks it: "More info" → "Run anyway". This build is not code-signed yet (until the SignPath signature is available).
+3. Open FlashTransAI from the Start menu. To read text, Windows needs an OCR language pack for the source language: see [the OCR language pack on Windows](/en/help/permissions/#windows-ocr-language-pack).
 
 <h2 id="linux">Install on Linux</h2>
 
 Pick one of the two packages; both are for x64.
 
-- **AppImage:** `chmod +x FlashTransAI_<version>_amd64.AppImage`, then run that file. If the system complains about missing FUSE, install the `libfuse2` package (Ubuntu 24.04: `libfuse2t64`).
-- **.deb package:** `sudo apt install ./FlashTransAI_<version>_amd64.deb`. The package pulls in the libraries it needs (`libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libayatana-appindicator3-1`) and adds the app to the application menu. An app installed from the `.deb` does not update in place: when a new version is out, the app opens the download page so you can fetch the new `.deb`.
+1. **AppImage:** run <code>chmod +x FlashTransAI_*.AppImage</code>, then run that file. If the system complains about missing FUSE, install the `libfuse2` package (Ubuntu 24.04: `libfuse2t64`).
+2. **Debian / Ubuntu (.deb):** run <code>sudo apt install ./FlashTransAI_*_amd64.deb</code>. The package pulls in the libraries it needs and adds the app to the application menu.
+3. The `.deb` does not update itself; download the new version and install again. The AppImage updates inside the app.
 
 FlashTransAI is fully supported on an **X11** session. Ubuntu logs in with Wayland by default; see [Wayland limits](/en/help/permissions/#linux-wayland).
 
 <h2 id="verify-sha256">Verify the download with SHA-256</h2>
 
-The [Download](/en/download/) page lists the SHA-256 checksum of each installer. Compute the checksum of the file you downloaded and compare it with the one on the page; they must be identical. If they differ, do not install, download the file again.
+Every release on [GitHub Releases](https://github.com/nihs-labs/flash-trans-ai/releases) has a `SHA256SUMS` file. Compute the SHA-256 checksum of the file you downloaded and compare it with the line of the same file name in `SHA256SUMS`; they must be identical. If they differ, do not install, download the file again.
 
-- **macOS:** `shasum -a 256 <file name>`
-- **Windows (PowerShell):** `Get-FileHash <file name> -Algorithm SHA256`
-- **Linux:** `sha256sum <file name>`
+- **macOS:** <code>shasum -a 256 FlashTransAI_*.dmg</code>
+- **Windows (PowerShell):** <code>Get-FileHash -Algorithm SHA256 .\FlashTransAI_*.exe</code>
+- **Linux:** <code>sha256sum FlashTransAI_*.AppImage</code>
 
 <h2 id="first-run">First run</h2>
 

@@ -1,6 +1,6 @@
 ---
 title: "Chọn model dịch AI theo RAM của máy"
-description: "Bảng model dịch trong FlashTransAI với RAM cần và dung lượng tải, cách chọn theo RAM của máy, model OCR theo hệ điều hành, model Pro và cách quản lý model."
+description: "Bảng model dịch trong FlashTransAI với RAM cần và dung lượng tải, cách chọn theo RAM của máy, model OCR theo hệ điều hành và cách quản lý model."
 order: 3
 updated: "2026-11-20"
 ---
@@ -22,10 +22,6 @@ Cột "RAM cần" là mức bộ nhớ khi model đang chạy; hệ điều hàn
 - **Windows:** dùng OCR có sẵn của Windows nên cần [gói ngôn ngữ OCR](/help/permissions/#windows-ocr-language-pack); không phải tải model OCR.
 - **Linux:** cần tải model **PaddleOCR — Nhật / Anh** trong Thư viện. Model này không đọc được dấu tiếng Việt, xem [dấu tiếng Việt trên Linux](/help/troubleshooting/#vietnamese-diacritics-linux).
 - **PaddleOCR — Anh (siêu nhẹ)** chỉ đọc tiếng Anh, dành cho máy rất yếu khi chỉ cần dịch từ tiếng Anh.
-
-<h2 id="pro">Model Pro</h2>
-
-Model có nhãn **Pro** (cột "Gói" trong bảng) cần giấy phép Pro: kích hoạt key trong Cài đặt → Giấy phép. Model không có nhãn Pro dùng được ngay, không cần key. Về việc kích hoạt dùng mạng thế nào, xem [kích hoạt giấy phép](/help/privacy/#license-activation).
 
 <h2 id="manage">Tải và quản lý model</h2>
 

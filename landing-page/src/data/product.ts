@@ -12,8 +12,6 @@ interface CatalogModel {
   name: string;
   kind: "ocr" | "translate";
   ram_required_mb: number;
-  /** Plan needed to download the model; absent = free. */
-  requires?: string;
   files: { size: number }[];
   license: string;
   recommended_for: string[];

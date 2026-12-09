@@ -41,7 +41,6 @@ Thông báo thường gặp và cách xử lý:
 - **"Không đủ dung lượng ổ đĩa: còn thiếu …"**: giải phóng ổ đĩa theo số dung lượng thiếu được báo, hoặc chọn model nhỏ hơn.
 - **"Nguồn tải không được phép"**: app chỉ tải từ máy chủ nằm trong danh sách cho phép; hãy cập nhật app lên bản mới nhất.
 - **"Cần cập nhật app trước khi tải model"**: cập nhật app rồi tải lại, xem [cập nhật thất bại](#update-failed).
-- **"Model này thuộc gói Pro"**: cần kích hoạt giấy phép, xem [license](#license-activation).
 
 <h2 id="checksum-mismatch">"File tải về bị lỗi (sai checksum: …)"</h2>
 
@@ -77,17 +76,3 @@ Model quá nặng với RAM của máy có nhãn "Không đủ RAM" trong Thư v
 - Bản cài bằng gói `.deb` trên Linux không tự cập nhật tại chỗ; app mở trang tải để bạn tải gói mới.
 
 App chỉ cài bản cập nhật có chữ ký hợp lệ. Về việc kiểm tra cập nhật dùng mạng thế nào, xem [cập nhật app](/help/privacy/#app-update).
-
-<h2 id="license-activation">Kích hoạt license không được</h2>
-
-Nhập key trong Cài đặt → Giấy phép rồi bấm Kích hoạt. Thông báo thường gặp:
-
-- **"Key không đúng định dạng"**: key có dạng `FTAI-` cộng các nhóm ký tự; hãy dán nguyên key đã nhận.
-- **"Key có ký tự bị gõ sai"**: kiểm tra lại từng nhóm ký tự.
-- **"Không tìm thấy key này"**: kiểm tra key đã mua.
-- **"Key đã được kích hoạt trên số máy tối đa"**: app mở danh sách máy; gỡ một máy không dùng nữa rồi kích hoạt lại.
-- **"Bạn đã gỡ máy quá 5 lần trong 30 ngày"**: đợi vài ngày rồi thử lại.
-- **"Máy chủ giấy phép tạm thời không phản hồi"** hoặc lỗi mạng: thử lại sau; kích hoạt và gia hạn cần mạng.
-- **"Key này đã bị thu hồi"** hoặc **"Gói của key này đã hết hạn"**: liên hệ nơi bạn mua key.
-
-Sau khi kích hoạt, app dùng được offline nhiều ngày; giấy phép tạm tự gia hạn khi có mạng. Dữ liệu gửi đi khi kích hoạt xem ở [quyền riêng tư](/help/privacy/#license-activation).

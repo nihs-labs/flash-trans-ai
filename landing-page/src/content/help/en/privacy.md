@@ -1,11 +1,11 @@
 ---
 title: "What does FlashTransAI use the network for? Privacy"
-description: "Screen content never leaves your computer. The 3 ways FlashTransAI uses the network, explained: model downloads, update checks and license key activation."
+description: "Screen content never leaves your computer. The app uses the network for models from Hugging Face and updates, catalog and dictionary packs from GitHub."
 order: 6
 updated: "2026-11-25"
 ---
 
-Screenshots, recognized text and translations never leave your computer. FlashTransAI uses the network for exactly three things: downloading models, checking for and downloading updates, and activating or renewing a license key. The app has no accounts. The full legal text is in the [Privacy Policy](/en/privacy/).
+Screenshots, recognized text and translations never leave your computer. FlashTransAI talks to only two places: Hugging Face (model downloads) and GitHub Releases (update checks, the model catalog and dictionary data packs). Beyond that there is only the AI server you name yourself (if you turn it on) and opening a GitHub issue when you press the button. The app has no accounts. The full legal text is in the [Privacy Policy](/en/privacy/).
 
 <h2 id="screen-content">Screen content stays on your computer</h2>
 
@@ -14,23 +14,20 @@ Screenshots, recognized text and translations never leave your computer. FlashTr
 - Translation history is off by default; if you turn it on, it is stored on this computer only.
 - Reading text and translating keep working when you disconnect from the network, once the models are downloaded.
 
-<h2 id="model-download">Downloading models and data</h2>
+<h2 id="model-download">Downloading models</h2>
 
-When you click download for a model in the Library, the app fetches the files from a server on an allow-list (Hugging Face or the project's distribution server) and checks the SHA-256 checksum of each file; a file with a wrong checksum is not used. The app also fetches a digitally signed model catalog from the project's server and downloads signed dictionary data packs; automatic data updates can be turned off in Settings → "Data".
+When you click download for a model in the Library, the app fetches the files from Hugging Face and checks the SHA-256 checksum of each file; a file with a wrong checksum is not used. These requests contain no device or user identifier and no cookies.
 
-These requests contain no device or user identifier and no cookies. As with any file download over the Internet, the server hosting the file sees your IP address.
+<h2 id="app-update">Checking for updates, the catalog and data packs</h2>
 
-<h2 id="app-update">Checking for and downloading updates</h2>
+The app asks the project's GitHub Releases whether a newer version exists and fetches the release notes, the model catalog and signed dictionary data packs; automatic data updates can be turned off in Settings → "Data". The request contains only your platform (for example macos-aarch64), the release channel and the app version number; no device or user identifier, no cookies. Update packages are digitally signed, and the app only installs a package with a valid signature.
 
-The app asks the project's server whether a newer version exists and fetches the release notes. The request contains only your platform (for example macos-aarch64), the release channel and the app version number; no device or user identifier, no cookies. Update packages are digitally signed, and the app only installs a package with a valid signature.
+GitHub and Hugging Face see your IP address when you download.
 
-<h2 id="license-activation">Activating and renewing a license key</h2>
+<h2 id="other-network">Other network use</h2>
 
-The free version needs no key and sends nothing. When you enter a license key (to use Pro models), the app contacts the license server to activate, to renew the temporary license and, if you ask, to remove a device:
-
-- The app sends only `device_hash` (a machine code that is hashed with a salt specific to the license) together with the key, the app version and the operating system name, and **only after you have entered a key**. The raw machine ID never leaves your computer; because the salt is specific to each license, the server cannot link the same computer across different licenses.
-- The server stores only a hash of the key. There is no email, name or account on the server; the buyer's email, if any, stays with the seller.
-- The temporary license is valid for 14 days and can be checked offline; the app renews it quietly when a connection is available.
+- **The AI server you name:** only if you turn it on and enter its address; the app sends the text to translate (never an image) to exactly that address.
+- **Opening a GitHub issue:** only when you press the report button; the app opens the GitHub page in your browser and sends nothing by itself.
 
 <h2 id="translation-cache">Translation memory on your computer</h2>
 
@@ -45,4 +42,4 @@ So that sentences you have already translated appear instantly next time, the ap
 
 <h2 id="verify">Check it yourself</h2>
 
-You can use a firewall or your operating system's network monitor to see that the app only connects for the three things above. To be sure, disconnect from the network after downloading a model: reading text and translating keep working normally.
+You can use a firewall or your operating system's network monitor to see that the app only connects for the uses above. To be sure, disconnect from the network after downloading a model: reading text and translating keep working normally.

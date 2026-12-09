@@ -360,10 +360,7 @@ const vi = {
       model: "Model",
       ram: "RAM cần",
       download: "Dung lượng tải",
-      plan: "Gói",
       fit: "Phù hợp với",
-      free: "Miễn phí",
-      pro: "Pro",
       use: {
         "qwen3-1.7b-q4km":
           "Nhanh nhất, hợp máy RAM thấp, đoạn ngắn, màn hình hệ thống, câu ngắn. Dịch sang tiếng Nhật còn yếu.",
@@ -757,10 +754,7 @@ const en: UI = {
       model: "Model",
       ram: "RAM needed",
       download: "Download size",
-      plan: "Plan",
       fit: "Best for",
-      free: "Free",
-      pro: "Pro",
       use: {
         "qwen3-1.7b-q4km":
           "Fastest, suits low-RAM PCs, short passages, system screens and short sentences. Weaker when translating into Japanese.",
@@ -1141,10 +1135,7 @@ const ja: UI = {
       model: "モデル",
       ram: "必要な RAM",
       download: "ダウンロードサイズ",
-      plan: "プラン",
       fit: "向いている用途",
-      free: "無料",
-      pro: "Pro",
       use: {
         "qwen3-1.7b-q4km":
           "最速で、RAM が少ない PC・短い段落・システム画面・短い文に向きます。日本語への翻訳はやや弱めです。",

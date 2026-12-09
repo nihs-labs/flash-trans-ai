@@ -2,7 +2,7 @@
 title: "Cài FlashTransAI trên macOS, Windows, Linux"
 description: "Cách cài FlashTransAI theo từng hệ điều hành: yêu cầu hệ thống, cài trên macOS, Windows, Linux, kiểm tra tệp tải bằng SHA-256 và lần chạy đầu tiên."
 order: 1
-updated: "2026-11-20"
+updated: "2026-12-10"
 ---
 
 Cài FlashTransAI mất vài phút: tải bộ cài đúng hệ điều hành ở trang [Tải xuống](/download/), cài như mọi ứng dụng khác, rồi tải một model dịch trong lần chạy đầu. App không cần tài khoản.
@@ -17,35 +17,42 @@ Máy dưới mức tối thiểu vẫn cài được; hãy chọn model nhẹ nh
 
 <h2 id="macos">Cài trên macOS</h2>
 
-1. Tải đúng bản cho chip của máy: `FlashTransAI_<phiên bản>_aarch64.dmg` cho Apple Silicon (M1 trở lên), `FlashTransAI_<phiên bản>_x64.dmg` cho máy Intel. Không chắc chip nào, mở menu Apple → Giới thiệu về máy Mac để xem.
+1. Tải đúng bản cho chip của máy: `FlashTransAI_<phiên bản>_aarch64.dmg` cho Apple Silicon (M1 trở lên, `arm64`), `FlashTransAI_<phiên bản>_x64.dmg` cho máy Intel (`x64`). Không chắc chip nào, mở menu Apple → Giới thiệu về máy Mac để xem.
 2. Mở tệp `.dmg` rồi kéo **FlashTransAI** vào thư mục **Applications**.
-3. Mở FlashTransAI từ Launchpad hoặc thư mục Applications. Bản đã ký và công chứng chỉ hiện hộp thoại chuẩn "được tải từ Internet, bạn có muốn mở không".
-4. Bản chưa ký hoặc chưa công chứng (tên tệp có hậu tố `-unsigned`) sẽ bị macOS chặn. Vào Cài đặt hệ thống (System Settings) → Quyền riêng tư & Bảo mật (Privacy & Security), kéo xuống mục Bảo mật, bấm **Vẫn mở (Open Anyway)** cho FlashTransAI rồi mở lại app.
-5. Lần đầu dịch, macOS sẽ cần quyền Ghi màn hình: xem [cấp quyền trên macOS](/help/permissions/#macos-screen-recording).
+3. Mở app một lần; macOS báo không xác minh được nhà phát triển, vì bản này chưa ký và chưa công chứng (tên tệp có hậu tố `-unsigned`). Vào Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Vẫn mở (kéo xuống mục Bảo mật), bấm **Vẫn mở** cho FlashTransAI rồi mở lại app.
+4. Lần đầu dịch, macOS sẽ cần quyền Ghi màn hình: xem [cấp quyền trên macOS](/help/permissions/#macos-screen-recording).
+
+Cách dự phòng khi nút "Vẫn mở" không hiện (macOS 15 trở lên), chạy trong Terminal:
+
+<pre><code>xattr -dr com.apple.quarantine /Applications/FlashTransAI.app</code></pre>
+
+Lệnh này chỉ gỡ cờ "tải từ Internet" của đúng app này.
+
+<p data-note="tcc-reset">Sau mỗi lần cập nhật, macOS có thể hỏi lại quyền Ghi màn hình. Cấp lại tại: macOS 15 trở lên: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Ghi màn hình & âm thanh hệ thống. macOS 14: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Ghi màn hình.</p>
 
 <h2 id="windows">Cài trên Windows</h2>
 
-1. Tải `FlashTransAI_<phiên bản>_x64-setup.exe`.
-2. Chạy tệp vừa tải. Bộ cài chỉ cài cho tài khoản Windows hiện tại nên không đòi quyền quản trị (không có hộp thoại UAC).
-3. Nếu hiện màn hình SmartScreen "Windows protected your PC" với bản chưa ký, bấm **Thông tin khác (More info)** rồi **Vẫn chạy (Run anyway)**. Bản đã ký hiện tên nhà phát hành.
-4. Mở FlashTransAI từ Start menu. Để đọc chữ, Windows cần gói ngôn ngữ OCR cho ngôn ngữ nguồn: xem [gói OCR trên Windows](/help/permissions/#windows-ocr-language-pack).
+1. Tải `FlashTransAI_<phiên bản>_x64-setup.exe` rồi chạy tệp đó. Bộ cài chỉ cài cho tài khoản Windows hiện tại nên không đòi quyền quản trị (không có hộp thoại UAC).
+2. Nếu SmartScreen chặn: "Thông tin thêm" → "Vẫn chạy". Bản này chưa ký số (cho tới khi có chữ ký SignPath).
+3. Mở FlashTransAI từ Start menu. Để đọc chữ, Windows cần gói ngôn ngữ OCR cho ngôn ngữ nguồn: xem [gói OCR trên Windows](/help/permissions/#windows-ocr-language-pack).
 
 <h2 id="linux">Cài trên Linux</h2>
 
 Chọn một trong hai gói; cả hai đều dành cho x64.
 
-- **AppImage:** `chmod +x FlashTransAI_<phiên bản>_amd64.AppImage` rồi chạy tệp đó. Nếu máy báo thiếu FUSE, cài gói `libfuse2` (Ubuntu 24.04: `libfuse2t64`).
-- **Gói .deb:** `sudo apt install ./FlashTransAI_<phiên bản>_amd64.deb`. Gói tự kéo các thư viện cần thiết (`libwebkit2gtk-4.1-0`, `libgtk-3-0`, `libayatana-appindicator3-1`) và thêm app vào menu ứng dụng. Bản cài bằng `.deb` không tự cập nhật tại chỗ: khi có bản mới, app mở trang tải để bạn tải gói `.deb` mới.
+1. **AppImage:** chạy <code>chmod +x FlashTransAI_*.AppImage</code> rồi chạy tệp đó. Nếu máy báo thiếu FUSE, cài gói `libfuse2` (Ubuntu 24.04: `libfuse2t64`).
+2. **Debian / Ubuntu (.deb):** chạy <code>sudo apt install ./FlashTransAI_*_amd64.deb</code>. Gói tự kéo các thư viện cần thiết và thêm app vào menu ứng dụng.
+3. Bản `.deb` không tự cập nhật; tải bản mới và cài lại. AppImage tự cập nhật trong app.
 
 FlashTransAI hỗ trợ đầy đủ trên phiên làm việc **X11**. Ubuntu mặc định đăng nhập bằng Wayland; xem [giới hạn của Wayland](/help/permissions/#linux-wayland).
 
 <h2 id="verify-sha256">Kiểm tra tệp tải bằng SHA-256</h2>
 
-Trang [Tải xuống](/download/) ghi mã SHA-256 của từng bộ cài. Tính mã của tệp bạn vừa tải rồi so với mã trên trang; hai mã phải giống hệt nhau, nếu khác thì đừng cài mà tải lại.
+Mỗi bản phát hành trên [GitHub Releases](https://github.com/nihs-labs/flash-trans-ai/releases) có tệp `SHA256SUMS`. Tính mã SHA-256 của tệp bạn vừa tải rồi so với dòng cùng tên tệp trong `SHA256SUMS`; hai mã phải giống hệt nhau, nếu khác thì đừng cài mà tải lại.
 
-- **macOS:** `shasum -a 256 <tên tệp>`
-- **Windows (PowerShell):** `Get-FileHash <tên tệp> -Algorithm SHA256`
-- **Linux:** `sha256sum <tên tệp>`
+- **macOS:** <code>shasum -a 256 FlashTransAI_*.dmg</code>
+- **Windows (PowerShell):** <code>Get-FileHash -Algorithm SHA256 .\FlashTransAI_*.exe</code>
+- **Linux:** <code>sha256sum FlashTransAI_*.AppImage</code>
 
 <h2 id="first-run">Lần chạy đầu tiên</h2>
 

@@ -1,11 +1,11 @@
 ---
 title: "FlashTransAI dùng mạng vào việc gì? Quyền riêng tư"
-description: "Nội dung màn hình không rời khỏi máy. Giải thích dễ hiểu 3 việc FlashTransAI dùng mạng: tải model, kiểm tra và tải bản cập nhật, kích hoạt license key."
+description: "Nội dung màn hình không rời khỏi máy. App dùng mạng để tải model từ Hugging Face; kiểm tra bản cập nhật, danh mục, gói từ điển từ GitHub Releases."
 order: 6
 updated: "2026-11-25"
 ---
 
-Ảnh chụp màn hình, chữ đọc được và bản dịch không bao giờ rời khỏi máy bạn. FlashTransAI chỉ dùng mạng vào đúng ba việc: tải model, kiểm tra và tải bản cập nhật, kích hoạt hoặc gia hạn license key. App không có tài khoản. Văn bản pháp lý đầy đủ ở [Chính sách quyền riêng tư](/privacy/).
+Ảnh chụp màn hình, chữ đọc được và bản dịch không bao giờ rời khỏi máy bạn. FlashTransAI chỉ nói chuyện với hai nơi: Hugging Face (tải model) và GitHub Releases (kiểm tra bản cập nhật, danh mục model và gói dữ liệu từ điển). Ngoài ra chỉ có máy chủ AI do chính bạn chỉ định (nếu bạn bật) và việc mở một issue trên GitHub khi bạn tự bấm nút. App không có tài khoản. Văn bản pháp lý đầy đủ ở [Chính sách quyền riêng tư](/privacy/).
 
 <h2 id="screen-content">Nội dung màn hình ở lại trên máy</h2>
 
@@ -14,23 +14,20 @@ updated: "2026-11-25"
 - Lịch sử dịch mặc định tắt; nếu bạn bật, lịch sử chỉ lưu trên máy này.
 - Mọi tính năng đọc chữ và dịch vẫn chạy khi bạn ngắt mạng, sau khi đã tải model.
 
-<h2 id="model-download">Tải model và dữ liệu</h2>
+<h2 id="model-download">Tải model</h2>
 
-Khi bạn bấm tải một model trong Thư viện, app tải tệp từ máy chủ nằm trong danh sách cho phép (Hugging Face hoặc máy chủ phân phối của dự án) và kiểm tra checksum SHA-256 từng tệp; tệp sai checksum không được dùng. App cũng lấy danh mục model có chữ ký số từ máy chủ của dự án và tải gói dữ liệu từ điển có chữ ký; việc tự cập nhật dữ liệu tắt được ở Cài đặt → Dữ liệu.
+Khi bạn bấm tải một model trong Thư viện, app tải tệp từ Hugging Face và kiểm tra checksum SHA-256 từng tệp; tệp sai checksum không được dùng. Các yêu cầu này không chứa định danh máy hay người dùng, không có cookie.
 
-Các yêu cầu này không chứa định danh máy hay người dùng, không có cookie. Giống mọi lần tải tệp qua Internet, máy chủ chứa tệp thấy địa chỉ IP của bạn.
+<h2 id="app-update">Kiểm tra và tải bản cập nhật, danh mục, gói dữ liệu</h2>
 
-<h2 id="app-update">Kiểm tra và tải bản cập nhật</h2>
+App hỏi GitHub Releases của dự án xem có bản mới không, tải ghi chú phát hành, danh mục model và các gói dữ liệu từ điển có chữ ký; việc tự cập nhật dữ liệu tắt được ở Cài đặt → Dữ liệu. Yêu cầu chỉ chứa nền tảng của bạn (ví dụ macos-aarch64), kênh phát hành và số phiên bản app; không có định danh máy hay người dùng, không cookie. Gói cập nhật được ký số; app chỉ cài gói có chữ ký hợp lệ.
 
-App hỏi máy chủ của dự án xem có bản mới không và tải ghi chú phát hành. Yêu cầu chỉ chứa nền tảng của bạn (ví dụ macos-aarch64), kênh phát hành và số phiên bản app; không có định danh máy hay người dùng, không cookie. Gói cập nhật được ký số; app chỉ cài gói có chữ ký hợp lệ.
+GitHub và Hugging Face thấy địa chỉ IP của bạn khi tải.
 
-<h2 id="license-activation">Kích hoạt và gia hạn license key</h2>
+<h2 id="other-network">Việc khác dùng mạng</h2>
 
-Bản miễn phí không cần key và không gửi gì. Khi bạn nhập license key (để dùng model Pro), app liên hệ máy chủ license để kích hoạt, gia hạn giấy phép tạm và, nếu bạn yêu cầu, gỡ máy:
-
-- App chỉ gửi `device_hash` (mã máy đã băm có muối theo license) cùng key, phiên bản app và tên hệ điều hành, và **chỉ khi bạn đã nhập key**. Mã máy gốc không bao giờ rời khỏi máy; vì có muối theo license nên máy chủ không nối được cùng một máy giữa các license khác nhau.
-- Máy chủ chỉ lưu bản băm của key. Không có email, tên hay tài khoản trên máy chủ; email của người mua (nếu có) chỉ nằm ở nơi bán.
-- Giấy phép tạm có hạn 14 ngày và kiểm được offline; app tự gia hạn ngầm khi có mạng.
+- **Máy chủ AI do bạn chỉ định:** chỉ khi bạn tự bật và nhập địa chỉ; app gửi văn bản cần dịch (không bao giờ gửi ảnh) tới đúng địa chỉ đó.
+- **Mở issue trên GitHub:** chỉ khi bạn bấm nút báo lỗi; app mở trang GitHub trong trình duyệt, không tự gửi gì.
 
 <h2 id="translation-cache">Bộ nhớ dịch trên máy bạn</h2>
 
@@ -45,4 +42,4 @@ Bản miễn phí không cần key và không gửi gì. Khi bạn nhập licens
 
 <h2 id="verify">Tự kiểm chứng</h2>
 
-Bạn có thể dùng tường lửa hoặc công cụ theo dõi mạng của hệ điều hành để thấy app chỉ kết nối trong ba việc trên. Muốn chắc chắn, hãy ngắt mạng sau khi tải model: đọc chữ và dịch vẫn chạy bình thường.
+Bạn có thể dùng tường lửa hoặc công cụ theo dõi mạng của hệ điều hành để thấy app chỉ kết nối trong các việc trên. Muốn chắc chắn, hãy ngắt mạng sau khi tải model: đọc chữ và dịch vẫn chạy bình thường.

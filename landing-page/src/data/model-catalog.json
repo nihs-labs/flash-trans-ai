@@ -166,7 +166,6 @@
     {
       "id": "qwen3-4b-2507-q4km",
       "version": "1",
-      "requires": "pro",
       "name": "Qwen3 4B Instruct 2507",
       "kind": "translate",
       "runtime": "llama.cpp",
@@ -216,7 +215,6 @@
     {
       "id": "translategemma-4b-q4km",
       "version": "1",
-      "requires": "pro",
       "name": "TranslateGemma 4B",
       "kind": "translate",
       "runtime": "llama.cpp",
@@ -331,7 +329,6 @@
     {
       "id": "hy-mt2-7b-q4km",
       "version": "1",
-      "requires": "pro",
       "name": "Hy-MT2 7B",
       "kind": "translate",
       "runtime": "llama.cpp",
@@ -369,7 +366,6 @@
     {
       "id": "gemma-4-12b-q4km",
       "version": "1",
-      "requires": "pro",
       "name": "Gemma 4 12B",
       "kind": "translate",
       "runtime": "llama.cpp",
@@ -407,7 +403,6 @@
     {
       "id": "translategemma-12b-q4km",
       "version": "1",
-      "requires": "pro",
       "name": "TranslateGemma 12B",
       "kind": "translate",
       "runtime": "llama.cpp",
@@ -444,7 +439,6 @@
     {
       "id": "hy-mt2-30b-a3b-q4km",
       "version": "1",
-      "requires": "pro",
       "name": "Hy-MT2 30B-A3B",
       "kind": "translate",
       "runtime": "llama.cpp",
@@ -481,7 +475,6 @@
     {
       "id": "qwen3-30b-a3b-2507-q4km",
       "version": "1",
-      "requires": "pro",
       "name": "Qwen3 30B-A3B Instruct 2507",
       "kind": "translate",
       "runtime": "llama.cpp",
