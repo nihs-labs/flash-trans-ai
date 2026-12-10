@@ -72,7 +72,12 @@ function Invoke-InPackage([string]$aumid, [string]$arguments, [string]$resultFil
     $code = $null
     try { $code = $proc.ExitCode } catch { }
     # No exit code (process already gone): the result file below decides.
-    if ($null -ne $code -and $code -ne 0) { Fail "thoát $code (≠ 0): $arguments" }
+    if ($null -ne $code -and $code -ne 0) {
+      # Show what the app wrote (the sidecar check explains its failure there).
+      $why = ''
+      if ($resultFile -and (Test-Path $resultFile)) { $why = "`n" + (Get-Content -Raw -Path $resultFile) }
+      Fail "thoát $code (≠ 0): $arguments$why"
+    }
   }
   while ($resultFile -and -not (Test-Path $resultFile) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
   if ($resultFile -and -not (Test-Path $resultFile)) { Fail "không có tệp kết quả sau $timeoutSec s: $arguments" }
