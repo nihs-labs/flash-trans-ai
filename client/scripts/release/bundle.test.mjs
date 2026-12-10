@@ -201,6 +201,13 @@ describe("AC-022-10 Linux system libraries of the screen-capture stack", () => {
   });
 });
 
+describe("AC-022-10 Windows system DLLs of the app", () => {
+  it("AC-022-10: bcryptprimitives, pdh, winhttp, d3d12 and DirectML count as Windows system DLLs", () => {
+    const libs = ["bcryptprimitives.dll", "pdh.dll", "WINHTTP.dll", "d3d12.dll", "DirectML.dll"];
+    expect(checkDeps("windows", [{ binary: "flashtrans-ai.exe", libs }], [])).toEqual([]);
+  });
+});
+
 describe("AC-022-12 installer size", () => {
   it("AC-022-12: within the threshold passes and lists each size in bytes", () => {
     const r = checkSizes({ "a.dmg": 1000, "b.deb": MAX_INSTALLER_BYTES });
