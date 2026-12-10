@@ -141,6 +141,10 @@ jobs:
       - run: corepack enable && pnpm install --frozen-lockfile
       - name: Rust target
         run: rustup target add ${{ matrix.triple }}
+      - name: unzip on the Windows runner (some images lack it)
+        if: matrix.rt == 'windows'
+        shell: bash
+        run: bash scripts/release/unzip-shim.sh
       - name: AC-056-47 one-time updater key pair (never leaves the job)
         shell: bash
         run: |
@@ -233,6 +237,10 @@ jobs:
       - run: corepack enable && pnpm install --frozen-lockfile
       - name: Rust target
         run: rustup target add ${{ matrix.triple }}
+      - name: unzip on the Windows runner (some images lack it)
+        if: matrix.rt == 'windows'
+        shell: bash
+        run: bash scripts/release/unzip-shim.sh
       - name: Build + package (updater key present => signed update packages; absent => none)
         shell: bash
         env:
