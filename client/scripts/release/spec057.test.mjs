@@ -435,8 +435,10 @@ describe("SPEC-057 §4.3 kiểm trên runner Windows (tĩnh: workflow + script)"
 
   it("AC-057-24: llama-server --version từ InstallLocation trong ≤ 10 s", () => {
     expect(PS).toMatch(/Join-Path \$pkg\.InstallLocation 'llama-server\.exe'/);
-    expect(PS).toMatch(/WaitForExit\(10000\)/);
-    expect(PS).toMatch(/'--version'/);
+    // WindowsApps files only start inside the package context.
+    expect(PS).toMatch(/Invoke-CommandInDesktopPackage -PackageFamilyName \$pkg\.PackageFamilyName/);
+    expect(PS).toMatch(/& '\$llama' --version/);
+    expect(PS).toMatch(/\[int\]\$ms -gt 10000/);
   });
 
   it("AC-057-25: Remove-AppxPackage và gói không còn", () => {
