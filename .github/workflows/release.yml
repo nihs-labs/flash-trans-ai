@@ -190,7 +190,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.verify.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       VERSION: ${{ needs.verify.outputs.version }}
       FLASHTRANS_CATALOG_PUBKEYS: ${{ vars.FLASHTRANS_CATALOG_PUBKEYS }}

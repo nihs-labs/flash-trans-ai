@@ -49,8 +49,9 @@ selfcheck() {
 # SPEC-027 AC-027-20: the packaged llama-server also starts through the sandbox backend
 # (exit 0 within 10 s). `CI` is set in the workflow, so the test fails (not skips) when
 # the sandbox is not available; Windows grants loopback to its test profile itself.
+# --release --target reuses the release build of this job instead of compiling everything again in debug.
 sandbox_smoke() {
-  ( cd "$ROOT" && CI="${CI:-true}" FLASHTRANS_LLAMA_SERVER="$1" cargo test -p flashtrans-ai --features test-probe --test sandbox_probe ac_027_20 -- --ignored )
+  ( cd "$ROOT" && CI="${CI:-true}" FLASHTRANS_LLAMA_SERVER="$1" cargo test --release --target "$TRIPLE" -p flashtrans-ai --features test-probe --test sandbox_probe ac_027_20 -- --ignored )
 }
 
 case "$OS" in
