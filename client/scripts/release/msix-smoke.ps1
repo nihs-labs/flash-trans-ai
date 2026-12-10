@@ -64,12 +64,15 @@ function Invoke-InPackage([string]$aumid, [string]$arguments, [string]$resultFil
   if ($resultFile -and (Test-Path $resultFile)) { Remove-Item -Force $resultFile }
   $appPid = [PackageActivator]::Run($aumid, $arguments)
   $proc = $null
-  try { $proc = [Diagnostics.Process]::GetProcessById([int]$appPid) } catch { }
+  # Keep the handle now: a Process from GetProcessById that exits before its handle is opened has no ExitCode.
+  try { $proc = [Diagnostics.Process]::GetProcessById([int]$appPid); $null = $proc.Handle } catch { $proc = $null }
   $deadline = (Get-Date).AddSeconds($timeoutSec)
   if ($proc) {
     if (-not $proc.WaitForExit($timeoutSec * 1000)) { try { $proc.Kill() } catch { }; Fail "quá $timeoutSec s: $arguments" }
-    $code = $proc.ExitCode
-    if ($code -ne 0) { Fail "thoát $code (≠ 0): $arguments" }
+    $code = $null
+    try { $code = $proc.ExitCode } catch { }
+    # No exit code (process already gone): the result file below decides.
+    if ($null -ne $code -and $code -ne 0) { Fail "thoát $code (≠ 0): $arguments" }
   }
   while ($resultFile -and -not (Test-Path $resultFile) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
   if ($resultFile -and -not (Test-Path $resultFile)) { Fail "không có tệp kết quả sau $timeoutSec s: $arguments" }
