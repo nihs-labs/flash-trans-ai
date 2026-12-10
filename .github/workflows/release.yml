@@ -161,7 +161,7 @@ jobs:
           bash scripts/release/build-bundle.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.bundles }} true
       - name: AC-056-20 AC-056-46 inspect bundle (no TEST key), self-check, rename (unsigned names)
         shell: bash
-        run: bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" true
+        run: bash scripts/release/annotate-run.sh bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" true
       - name: AC-056-47 report (files, sizes, sha256, one-time-key signature check) — NOT A RELEASE
         shell: bash
         run: |
@@ -220,7 +220,7 @@ jobs:
         run: |
           UNSIGNED=false
           if [ -f "$RUNNER_TEMP/unsigned-os" ]; then UNSIGNED=true; fi
-          bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" "$UNSIGNED"
+          bash scripts/release/annotate-run.sh bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" "$UNSIGNED"
       # AC-056-74: ed25519 của từng gói với khoá công khai thật trong tauri.conf.json, TRƯỚC khi tạo release.
       - name: AC-056-74 verify updater signatures with plugins.updater.pubkey of this commit
         shell: bash

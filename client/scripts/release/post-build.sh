@@ -17,6 +17,9 @@ cleanup() {
 trap cleanup EXIT
 mkdir -p "$DIST"
 
+# Progress marker with a timestamp, so a failure or a hang shows which phase it reached.
+phase() { echo "== [$(date -u +%H:%M:%S)] $*"; }
+
 smoke() { # AC-022-13: chạy llama-server --version, ≤ 10 s
   local bin="$1"; shift
   if command -v timeout >/dev/null; then timeout 10 "$@" "$bin" --version
@@ -107,14 +110,20 @@ case "$OS" in
   windows)
     SETUP="$(ls "$BUNDLE"/nsis/*-setup.exe | head -1)"
     # NSIS im lặng vào thư mục tạm (cài cho người dùng hiện tại, không cần admin).
+    phase "NSIS silent install"
     "$SETUP" /S "/D=$(cygpath -w "$UNPACK/app")"
+    phase "inspect"
     node "$HERE/inspect-bundle.mjs" windows "$UNPACK/app" --installer "$SETUP"
     # AC-056-46: bộ cài NSIS đã cài im lặng; chạy chính app đã cài với --self-check.
     WINEXE="$(find "$UNPACK/app" -maxdepth 1 -type f \( -iname 'flashtrans-ai.exe' -o -iname 'FlashTransAI.exe' \) | head -1)"
     [ -n "$WINEXE" ] || { echo "✗ không thấy file thực thi chính sau khi cài NSIS" >&2; exit 1; }
+    phase "self-check"
     selfcheck "$WINEXE"
+    phase "llama-server --version"
     smoke "$UNPACK/app/llama-server.exe"
+    phase "sandbox test (cargo test --release)"
     sandbox_smoke "$UNPACK/app/llama-server.exe"
+    phase "windows checks done"
     ;;
   *) echo "os không hợp lệ: $OS" >&2; exit 2 ;;
 esac
