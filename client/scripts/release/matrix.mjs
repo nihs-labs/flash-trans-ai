@@ -9,10 +9,10 @@ import { windowsBundles } from "./bundle-targets.mjs";
 export const VALID_PLATFORMS = ["all", "windows", "macos", "linux"];
 
 const ALL = [
-  { platform: "macos-aarch64", os: "macos-14", rt: "macos", triple: "aarch64-apple-darwin", llama: "macos-arm64", group: "macos" },
-  { platform: "macos-x86_64", os: "macos-14", rt: "macos", triple: "x86_64-apple-darwin", llama: "macos-x64", group: "macos" },
+  { platform: "macos-aarch64", os: "macos-15", rt: "macos", triple: "aarch64-apple-darwin", llama: "macos-arm64", group: "macos" },
+  { platform: "macos-x86_64", os: "macos-15", rt: "macos", triple: "x86_64-apple-darwin", llama: "macos-x64", group: "macos" },
   { platform: "windows-x86_64", os: "windows-2022", rt: "windows", triple: "x86_64-pc-windows-msvc", llama: "win-cpu-x64", group: "windows" },
-  { platform: "linux-x86_64", os: "ubuntu-22.04", rt: "linux", triple: "x86_64-unknown-linux-gnu", llama: "ubuntu-x64", group: "linux" },
+  { platform: "linux-x86_64", os: "ubuntu-24.04", rt: "linux", triple: "x86_64-unknown-linux-gnu", llama: "ubuntu-x64", group: "linux" },
 ]; // prettier-ignore
 const BUNDLES = { macos: "app,dmg", linux: "appimage,deb" };
 

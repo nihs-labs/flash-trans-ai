@@ -10,6 +10,8 @@ cd "$ROOT"
 # Tauri tự ký/notarize nếu thấy APPLE_*; việc ký do sign-macos.sh đảm nhiệm (đúng thứ tự Mach-O → .app).
 unset APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_TEAM_ID APPLE_API_KEY APPLE_API_ISSUER APPLE_API_KEY_P8 APPLE_ID APPLE_PASSWORD
 
+# linuxdeploy / appimagetool are AppImages themselves: run them without FUSE (not installed on CI runners).
+if [ "$OS" = "linux" ]; then export APPIMAGE_EXTRACT_AND_RUN=1; fi
 bash scripts/fetch-llama.sh "$LLAMA"            # sai sha256 → dừng (spec §6.6)
 node scripts/sidecar-config.mjs "$OS" "$TRIPLE"
 # TAURI_EXTRA_CONFIG (tuỳ chọn, JSON): cấu hình thêm, vd. ký ad-hoc macOS hoặc khoá updater tạm của dry-run.
