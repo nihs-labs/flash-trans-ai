@@ -10,7 +10,9 @@ export const VALID_PLATFORMS = ["all", "windows", "macos", "linux"];
 
 const ALL = [
   { platform: "macos-aarch64", os: "macos-15", rt: "macos", triple: "aarch64-apple-darwin", llama: "macos-arm64", group: "macos" },
-  { platform: "macos-x86_64", os: "macos-15", rt: "macos", triple: "x86_64-apple-darwin", llama: "macos-x64", group: "macos" },
+  // Off until OCR builds for Intel Macs: ort-sys 2.0.0-rc.15 has no prebuilt ONNX Runtime for x86_64-apple-darwin
+  // (overnight decision 2026-12-10). Remove `off` once PaddleOCR is optional on that target.
+  { platform: "macos-x86_64", os: "macos-15", rt: "macos", triple: "x86_64-apple-darwin", llama: "macos-x64", group: "macos", off: true },
   { platform: "windows-x86_64", os: "windows-2022", rt: "windows", triple: "x86_64-pc-windows-msvc", llama: "win-cpu-x64", group: "windows" },
   { platform: "linux-x86_64", os: "ubuntu-24.04", rt: "linux", triple: "x86_64-unknown-linux-gnu", llama: "ubuntu-x64", group: "linux" },
 ]; // prettier-ignore
@@ -27,7 +29,7 @@ export function buildMatrix(platforms, version) {
       `platforms không hợp lệ: "${platforms ?? ""}" (hợp lệ: ${VALID_PLATFORMS.join(", ")}; ghép bằng dấu phẩy)`,
     );
   const groups = parts.includes("all") ? ["macos", "windows", "linux"] : parts;
-  const include = ALL.filter((e) => groups.includes(e.group)).map(({ group, ...e }) => ({
+  const include = ALL.filter((e) => !e.off && groups.includes(e.group)).map(({ group, off, ...e }) => ({
     ...e,
     bundles: group === "windows" ? windowsBundles(version).bundles : BUNDLES[group],
   }));

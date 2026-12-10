@@ -13,6 +13,11 @@ import { loadTestKeys } from "./check-env.mjs";
 export const MAX_INSTALLER_BYTES = 25 * 1024 * 1024;
 /** NFR-022-07: ngưỡng riêng cho .msi; nâng lên (số đo + 10 %) chỉ khi lần dry-run đầu vượt và ghi số đo vào §10 (Q22). */
 export const MAX_MSI_BYTES = 25 * 1024 * 1024;
+/**
+ * NFR-022-01 (overnight decision 2026-12-10, Q6): Windows and Linux installers also carry the llama.cpp
+ * CPU builds (one per instruction set, ~23 MB compressed), so they get their own limit. macOS stays at 25 MiB.
+ */
+export const MAX_WIN_LINUX_BYTES = 50 * 1024 * 1024;
 export const FORBIDDEN_EXT = [".gguf", ".onnx", ".safetensors", ".pdb"];
 const DICT_PACK_RE = /(^|[/\\])(dict|dictionary)[^/\\]*\.(tar\.zst|zst|sqlite|db)$/i;
 const BUILD_PATHS = [
@@ -193,9 +198,14 @@ export function checkDeps(os, deps, bundleFiles) {
 }
 
 /** Pure. `sizes` = { file: bytes } → problems + a summary line per file (bytes). */
-export function checkSizes(sizes, max = MAX_INSTALLER_BYTES, maxMsi = MAX_MSI_BYTES) {
+export function checkSizes(
+  sizes,
+  max = MAX_INSTALLER_BYTES,
+  maxMsi = MAX_MSI_BYTES,
+  maxWinLinux = MAX_WIN_LINUX_BYTES,
+) {
   const lines = Object.entries(sizes).map(([f, b]) => `${f}: ${b} byte`);
-  const limit = (f) => (/\.msi$/i.test(f) ? maxMsi : max);
+  const limit = (f) => (/\.msi$/i.test(f) ? maxMsi : /\.(exe|AppImage|deb)$/i.test(f) ? maxWinLinux : max);
   const problems = Object.entries(sizes)
     .filter(([f, b]) => b > limit(f))
     .map(

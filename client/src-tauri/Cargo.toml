@@ -12,10 +12,23 @@ default-run = "flashtrans-ai"
 name = "flashtrans_ai_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
-# Test-only helper of SPEC-027 (not in the package, not an externalBin).
+# Test-only helper of SPEC-027 (not in the package, not an externalBin). Built only with the
+# `test-probe` feature, otherwise `tauri build` would ship it inside the installer.
 [[bin]]
 name = "sandbox-probe"
 path = "src/sandbox/bin/sandbox-probe.rs"
+required-features = ["test-probe"]
+
+[[test]]
+name = "sandbox_probe"
+required-features = ["test-probe"]
+
+[[test]]
+name = "request_shape"
+required-features = ["test-probe"]
+
+[features]
+test-probe = []
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

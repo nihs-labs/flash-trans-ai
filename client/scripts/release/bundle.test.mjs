@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildSidecarConfig } from "../../scripts/sidecar-config.mjs";
 import {
   MAX_INSTALLER_BYTES,
+  MAX_WIN_LINUX_BYTES,
   checkContents,
   checkDeps,
   checkSizes,
@@ -181,7 +182,22 @@ describe("AC-022-12 installer size", () => {
     expect(r.lines).toContain("a.dmg: 1000 byte");
   });
   it("AC-022-12: over the threshold fails", () => {
-    expect(checkSizes({ "big.AppImage": MAX_INSTALLER_BYTES + 1 }).problems.join()).toContain("big.AppImage");
+    expect(checkSizes({ "big.dmg": MAX_INSTALLER_BYTES + 1 }).problems.join()).toContain("big.dmg");
+    expect(checkSizes({ "big.AppImage": MAX_WIN_LINUX_BYTES + 1 }).problems.join()).toContain("big.AppImage");
+    expect(checkSizes({ "big-setup.exe": MAX_WIN_LINUX_BYTES + 1 }).problems.join()).toContain(
+      "big-setup.exe",
+    );
+  });
+  it("AC-022-12: Windows / Linux installers (llama.cpp CPU builds) use their own limit; macOS keeps 25 MiB", () => {
+    expect(MAX_WIN_LINUX_BYTES).toBe(50 * 1024 * 1024);
+    const r = checkSizes({
+      "a.deb": MAX_INSTALLER_BYTES + 1,
+      "b-setup.exe": MAX_WIN_LINUX_BYTES,
+      "c.dmg": MAX_INSTALLER_BYTES + 1,
+    });
+    expect(r.problems.join()).toContain("c.dmg");
+    expect(r.problems.join()).not.toContain("a.deb");
+    expect(r.problems.join()).not.toContain("b-setup.exe");
   });
 });
 

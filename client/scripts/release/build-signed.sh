@@ -65,6 +65,12 @@ case "$OS" in
       # nên library validation sẽ chặn dlopen.
       export TAURI_EXTRA_CONFIG='{"bundle":{"macOS":{"signingIdentity":"-","hardenedRuntime":false}}}'
       bash "$HERE/build-bundle.sh" macos "$TRIPLE" "$LLAMA" app,dmg "$UPDATER"
+      # Tauri writes a zlib (UDZO) image; LZMA (ULMO, macOS 10.15+) is ~30 % smaller and keeps the
+      # installer under NFR-022-01.
+      for DMG in "$ROOT/target/$TRIPLE/release/bundle/dmg/"*.dmg; do
+        hdiutil convert "$DMG" -format ULMO -o "$DMG.ulmo.dmg" >/dev/null
+        mv -f "$DMG.ulmo.dmg" "$DMG"
+      done
     fi
     ;;
   *) echo "os không hợp lệ: $OS" >&2; exit 2 ;;

@@ -27,7 +27,7 @@ describe("client/package.json scripts", () => {
     ])
       expect(s, k).toHaveProperty(k);
     expect(s.dev).toMatch(/vite/);
-    expect(s["test:rust"]).toBe("cargo test --workspace");
+    expect(s["test:rust"]).toBe("cargo test --workspace --features flashtrans-ai/test-probe");
   });
 
   it("AC-024-48: test:all runs build → lint → Vitest → test:layout (SPEC-028) → test:rust → eval:check, chained with &&", () => {
@@ -47,7 +47,7 @@ describe("client/package.json scripts", () => {
       "eslint . --max-warnings 0",
       "pnpm check",
       "cargo fmt --all --check",
-      "clippy --workspace --all-targets -- -D warnings",
+      "clippy --workspace --all-targets --features flashtrans-ai/test-probe -- -D warnings",
     ])
       expect(lint, part).toContain(part);
     expect(s.test).toMatch(/vitest run/);
