@@ -10,7 +10,8 @@ if command -v timeout >/dev/null; then TO=(timeout --kill-after=30 "${ANNOTATE_T
 ${TO[@]+"${TO[@]}"} "$@" 2>&1 | tee "$LOG"
 rc=${PIPESTATUS[0]}
 if [ "$rc" -ne 0 ] && [ -n "${GITHUB_ACTIONS:-}" ]; then
-  msg="$(tail -n 40 "$LOG" | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk 'BEGIN{ORS="%0A"} {print}')"
+  # Skip the per-file lines of makeappx so the real error stays in the 40 lines.
+  msg="$(grep -v 'as a payload file' "$LOG" | tail -n 40 | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk 'BEGIN{ORS="%0A"} {print}')"
   echo "::error title=${2##*/} exited $rc::${msg}"
 fi
 rm -f "$LOG"
