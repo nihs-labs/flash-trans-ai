@@ -328,7 +328,7 @@ jobs:
           UPD=""
           if ! ls out/*.sig >/dev/null 2>&1; then UPD="--no-updater"; fi
           echo "NO_UPDATER_FLAG=$UPD" >> "$GITHUB_ENV"
-          node scripts/release/gather-release.mjs "$VERSION" out $UPD --body RELEASE_BODY.md
+          bash scripts/release/annotate-run.sh node scripts/release/gather-release.mjs "$VERSION" out $UPD --body RELEASE_BODY.md
       - name: AC-056-48 create the GitHub Release on the existing tag
         run: |
           FLAGS=()

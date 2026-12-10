@@ -82,14 +82,17 @@ export function planRename(version, platform, raw, unsigned = false) {
  */
 export function checkReleaseSet(version, names, unsignedMap = {}, requireSig = true, platforms = PLATFORMS) {
   const expected = new Set();
+  const optional = new Set();
   for (const p of platforms) {
     const e = expectedNames(version, p, !!unsignedMap[p]);
     e.files.forEach((f) => expected.add(f));
     if (requireSig) expected.add(`${e.update}.sig`);
+    // Without the updater key Tauri makes no separate update archive (macOS `.app.tar.gz`): optional then.
+    else if (e.update !== e.installer) optional.add(e.update);
   }
   const have = new Set(names);
   const problems = [];
-  for (const f of expected) if (!have.has(f)) problems.push(`thiếu file phát hành: ${f}`);
+  for (const f of expected) if (!have.has(f) && !optional.has(f)) problems.push(`thiếu file phát hành: ${f}`);
   for (const f of have) {
     if (expected.has(f)) continue;
     if (/\.msi\.sig$/.test(f)) {

@@ -147,6 +147,18 @@ describe("AC-056-45 gather", () => {
     expect(checkGathered(V, names, { updater: false })).toEqual([]);
     expect(checkGathered(V, names, { updater: true }).join()).toContain(".sig");
   });
+  it("AC-056-45: without the updater key macOS has no .app.tar.gz (update archive optional, installers still required)", () => {
+    const names = sampleSet({ sigs: false }).filter((n) => !n.endsWith(".app.tar.gz"));
+    expect(checkGathered(V, names, { updater: false })).toEqual([]);
+    expect(checkGathered(V, names, { updater: true }).join()).toContain(".app.tar.gz");
+    expect(
+      checkGathered(
+        V,
+        names.filter((n) => !n.endsWith(".dmg")),
+        { updater: false },
+      ).join(),
+    ).toContain(".dmg");
+  });
 });
 
 describe("AC-056-20 no TEST key in the binaries", () => {
