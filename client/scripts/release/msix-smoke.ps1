@@ -13,6 +13,9 @@ param(
   [string]$Work = (Join-Path $env:RUNNER_TEMP 'msix-test')
 )
 $ErrorActionPreference = 'Stop'
+# PowerShell 7 cannot load the Appx module natively on the runner; load it through Windows PowerShell (objects
+# come back deserialized, so only plain string properties are used below).
+if ($PSVersionTable.PSEdition -eq 'Core') { Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue }
 $ident = Get-Content -Raw -Path $Identity | ConvertFrom-Json
 $summary = $env:GITHUB_STEP_SUMMARY
 function Say([string]$m) { Write-Host $m; if ($summary) { Add-Content -Path $summary -Value $m } }
@@ -106,7 +109,7 @@ try {
   $pkg = Get-AppxPackage -Name $ident.name
   if (-not $pkg) { Fail "Get-AppxPackage $($ident.name) rỗng sau khi cài" }
   if ($pkg.Publisher -ne $ident.publisher) { Fail "Publisher $($pkg.Publisher)" }
-  if ($pkg.Version.ToString() -ne $MsixVersion) { Fail "Version $($pkg.Version) ≠ $MsixVersion" }
+  if ($pkg.PackageFullName -notlike "*_$($MsixVersion)_*") { Fail "Version trong $($pkg.PackageFullName) ≠ $MsixVersion" }
   Say "- AC-057-20: Add-AppxPackage, Name/Publisher/Version đúng ($($pkg.PackageFullName))"
   $aumid = "$($pkg.PackageFamilyName)!FlashTransAI"
   # Tiến trình được kích hoạt đọc môi trường của người dùng, không phải của bước này: đặt CI (người dùng) để

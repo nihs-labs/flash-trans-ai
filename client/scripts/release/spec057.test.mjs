@@ -407,7 +407,8 @@ describe("SPEC-057 §4.3 kiểm trên runner Windows (tĩnh: workflow + script)"
     expect(PS).toMatch(/Add-AppxPackage -Path \$testSigned/);
     expect(PS).toMatch(/Get-AppxPackage -Name \$ident\.name/);
     expect(PS).toMatch(/\$pkg\.Publisher -ne \$ident\.publisher/);
-    expect(PS).toMatch(/\$pkg\.Version\.ToString\(\) -ne \$MsixVersion/);
+    expect(PS).toMatch(/\$pkg\.PackageFullName -notlike "\*_\$\(\$MsixVersion\)_\*"/);
+    expect(PS).toMatch(/Import-Module Appx -UseWindowsPowerShell/);
   });
 
   it("AC-057-21: --self-check trong ngữ cảnh gói, dòng 2 distribution=store, ≤ 30 s", () => {
