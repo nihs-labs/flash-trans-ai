@@ -19,7 +19,8 @@ if ($PSVersionTable.PSEdition -eq 'Core') { Import-Module Appx -UseWindowsPowerS
 $ident = Get-Content -Raw -Path $Identity | ConvertFrom-Json
 $summary = $env:GITHUB_STEP_SUMMARY
 function Say([string]$m) { Write-Host $m; if ($summary) { Add-Content -Path $summary -Value $m } }
-function Fail([string]$m) { Write-Host "::error::$m"; throw $m }
+# Full text to the log; only the first line is thrown (the error view of pwsh repeats it line by line).
+function Fail([string]$m) { Write-Host $m; Write-Host "::error::$(($m -split "`n")[0])"; throw (($m -split "`n")[0]) }
 
 New-Item -ItemType Directory -Force -Path $Work, $ReportDir | Out-Null
 $cert = $null

@@ -142,6 +142,10 @@ pub fn sidecar_check(c: &SidecarCheck<'_>) -> SidecarReport {
                 port.to_string(),
                 "--log-file".into(),
                 log_file.to_string_lossy().into_owned(),
+                // The `llama_model_loader: loaded meta data with …` line is only logged at debug verbosity
+                // (llama.cpp b12551); without it a model that was read cannot be told from one that was not.
+                "-lv".into(),
+                "4".into(),
             ],
         };
         let mut child = c.backend.spawn(&spec, &policy).map_err(|e| e.to_string())?;
@@ -345,6 +349,9 @@ mod tests {
                 .1
                 .contains(&seen[0].0.to_string_lossy().into_owned())
         );
+        // Debug verbosity, or llama.cpp b12551 never logs the loader line (checked against the real binary).
+        let a = &seen[0].1;
+        assert!(a.windows(2).any(|w| w[0] == "-lv" && w[1] == "4"), "{a:?}");
         // Cleaned up afterwards.
         assert!(!app_data.join("models/self-check.gguf").exists());
         assert!(!app_data.join("self-check-scratch").exists());
