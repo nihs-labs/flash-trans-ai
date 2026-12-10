@@ -175,6 +175,16 @@ describe("AC-022-11 no models or dictionary packs in the bundle", () => {
   });
 });
 
+describe("AC-022-10 Linux system libraries of the screen-capture stack", () => {
+  it("AC-022-10: libgbm, libxcb, libwayland-client and libdbus-1 count as system libraries (deb depends)", () => {
+    const libs = ["libgbm.so.1", "libxcb.so.1", "libwayland-client.so.0", "libdbus-1.so.3"];
+    expect(checkDeps("linux", [{ binary: "usr/bin/flashtrans-ai", libs }], [])).toEqual([]);
+    expect(
+      checkDeps("linux", [{ binary: "usr/bin/flashtrans-ai", libs: ["libfoo.so.1"] }], []).join(),
+    ).toContain("libfoo");
+  });
+});
+
 describe("AC-022-12 installer size", () => {
   it("AC-022-12: within the threshold passes and lists each size in bytes", () => {
     const r = checkSizes({ "a.dmg": 1000, "b.deb": MAX_INSTALLER_BYTES });

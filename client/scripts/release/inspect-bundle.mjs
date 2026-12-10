@@ -156,7 +156,7 @@ export function parseReadelf(out) {
 
 const MAC_SYSTEM = [/^\/usr\/lib\//, /^\/System\/Library\//];
 const LINUX_SYSTEM =
-  /^(libc|libm|libpthread|libdl|librt|libgcc_s|libstdc\+\+|libgomp|ld-linux[\w.-]*|linux-vdso|libutil|libresolv|libX11|libGL|libgtk-3|libgdk-3|libwebkit2gtk-4\.1|libjavascriptcoregtk-4\.1|libsoup-3\.0|libglib-2\.0|libgobject-2\.0|libgio-2\.0|libgdk_pixbuf-2\.0|libcairo|libpango-1\.0|libpangocairo-1\.0|libatk-1\.0|libharfbuzz|libayatana-appindicator3|libayatana-indicator3|libdbusmenu-glib|libdbusmenu-gtk3|libxdo|libssl|libcrypto|libz|libgmodule-2\.0|libfontconfig|libfreetype|libEGL|libgdk_pixbuf)[.-]/;
+  /^(libc|libm|libpthread|libdl|librt|libgcc_s|libstdc\+\+|libgomp|ld-linux[\w.-]*|linux-vdso|libutil|libresolv|libX11|libGL|libgtk-3|libgdk-3|libwebkit2gtk-4\.1|libjavascriptcoregtk-4\.1|libsoup-3\.0|libglib-2\.0|libgobject-2\.0|libgio-2\.0|libgdk_pixbuf-2\.0|libcairo|libpango-1\.0|libpangocairo-1\.0|libatk-1\.0|libharfbuzz|libayatana-appindicator3|libayatana-indicator3|libdbusmenu-glib|libdbusmenu-gtk3|libxdo|libssl|libcrypto|libz|libgmodule-2\.0|libfontconfig|libfreetype|libEGL|libgdk_pixbuf|libgbm|libxcb|libwayland-client|libdbus-1)[.-]/;
 const WIN_SYSTEM =
   /^(kernel32|user32|advapi32|ws2_32|api-ms-win-[\w-]+|vcruntime[\w]*|msvcp[\w]*|msvcrt|ucrt[\w]*|shell32|ole32|oleaut32|gdi32|comctl32|comdlg32|bcrypt|crypt32|secur32|ntdll|shlwapi|userenv|winmm|dwmapi|imm32|version|setupapi|cfgmgr32|powrprof|propsys|rpcrt4|wintrust|ncrypt|iphlpapi|dbghelp|uxtheme|d3d11|dxgi|dcomp|d3dcompiler_47|wldap32|normaliz|mswsock|netapi32|psapi|winspool\.drv|shcore|combase|avrt|dnsapi|dwrite|d2d1|windowscodecs|mf|mfplat|mfreadwrite|mfuuid|opengl32|glu32|imagehlp|cryptbase|sspicli|userenv)\.(dll|drv)$/i;
 
