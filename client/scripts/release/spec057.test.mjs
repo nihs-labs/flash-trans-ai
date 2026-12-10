@@ -381,7 +381,7 @@ describe("SPEC-057 §4.3 kiểm trên runner Windows (tĩnh: workflow + script)"
 
   it("AC-057-19: chứng chỉ thử sinh trong job, subject = publisher, EKU Code Signing, ≤ 1 ngày, chỉ ký BẢN SAO, xoá cuối job", () => {
     expect(PS).toContain("New-SelfSignedCertificate");
-    expect(PS).toMatch(/-Subject \$identity\.publisher/);
+    expect(PS).toMatch(/-Subject \$ident\.publisher/);
     expect(PS).toContain("1.3.6.1.5.5.7.3.3");
     const hours = Number(PS.match(/-NotAfter \(Get-Date\)\.AddHours\((\d+)\)/)?.[1]);
     expect(hours).toBeGreaterThan(0);
@@ -405,8 +405,8 @@ describe("SPEC-057 §4.3 kiểm trên runner Windows (tĩnh: workflow + script)"
 
   it("AC-057-20: Add-AppxPackage bản sao đã ký, kiểm Name / Publisher / Version", () => {
     expect(PS).toMatch(/Add-AppxPackage -Path \$testSigned/);
-    expect(PS).toMatch(/Get-AppxPackage -Name \$identity\.name/);
-    expect(PS).toMatch(/\$pkg\.Publisher -ne \$identity\.publisher/);
+    expect(PS).toMatch(/Get-AppxPackage -Name \$ident\.name/);
+    expect(PS).toMatch(/\$pkg\.Publisher -ne \$ident\.publisher/);
     expect(PS).toMatch(/\$pkg\.Version\.ToString\(\) -ne \$MsixVersion/);
   });
 
@@ -440,7 +440,7 @@ describe("SPEC-057 §4.3 kiểm trên runner Windows (tĩnh: workflow + script)"
 
   it("AC-057-25: Remove-AppxPackage và gói không còn", () => {
     expect(PS).toMatch(/Remove-AppxPackage -Package \$pkg\.PackageFullName/);
-    expect(PS).toMatch(/if \(Get-AppxPackage -Name \$identity\.name\) \{ Fail/);
+    expect(PS).toMatch(/if \(Get-AppxPackage -Name \$ident\.name\) \{ Fail/);
   });
 
   it("AC-057-26: WACK PASS / WARNING xanh, FAIL đỏ kèm tên test, không có appcert.exe thì chỉ ghi skipped", () => {

@@ -13,7 +13,7 @@ param(
   [string]$Work = (Join-Path $env:RUNNER_TEMP 'msix-test')
 )
 $ErrorActionPreference = 'Stop'
-$identity = Get-Content -Raw -Path $Identity | ConvertFrom-Json
+$ident = Get-Content -Raw -Path $Identity | ConvertFrom-Json
 $summary = $env:GITHUB_STEP_SUMMARY
 function Say([string]$m) { Write-Host $m; if ($summary) { Add-Content -Path $summary -Value $m } }
 function Fail([string]$m) { Write-Host "::error::$m"; throw $m }
@@ -88,10 +88,10 @@ try {
 
   # --- AC-057-19: chứng chỉ tự ký dùng một lần, subject = publisher, EKU Code Signing, hạn ≤ 1 ngày ----------
   $pwd1 = [Guid]::NewGuid().ToString('N')
-  $cert = New-SelfSignedCertificate -Type Custom -Subject $identity.publisher -KeyUsage DigitalSignature `
+  $cert = New-SelfSignedCertificate -Type Custom -Subject $ident.publisher -KeyUsage DigitalSignature `
     -FriendlyName 'FlashTransAI one-time test signing' -CertStoreLocation 'Cert:\CurrentUser\My' `
     -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}') -NotAfter (Get-Date).AddHours(12)
-  if ($cert.Subject -ne $identity.publisher) { Fail "subject chứng chỉ $($cert.Subject) ≠ publisher $($identity.publisher)" }
+  if ($cert.Subject -ne $ident.publisher) { Fail "subject chứng chỉ $($cert.Subject) ≠ publisher $($ident.publisher)" }
   Export-PfxCertificate -Cert $cert -FilePath $pfx -Password (ConvertTo-SecureString $pwd1 -AsPlainText -Force) | Out-Null
   $cer = Join-Path $Work 'test-signing.cer'
   Export-Certificate -Cert $cert -FilePath $cer | Out-Null
@@ -103,9 +103,9 @@ try {
 
   # --- AC-057-20: cài ------------------------------------------------------------------------------------
   Add-AppxPackage -Path $testSigned
-  $pkg = Get-AppxPackage -Name $identity.name
-  if (-not $pkg) { Fail "Get-AppxPackage $($identity.name) rỗng sau khi cài" }
-  if ($pkg.Publisher -ne $identity.publisher) { Fail "Publisher $($pkg.Publisher)" }
+  $pkg = Get-AppxPackage -Name $ident.name
+  if (-not $pkg) { Fail "Get-AppxPackage $($ident.name) rỗng sau khi cài" }
+  if ($pkg.Publisher -ne $ident.publisher) { Fail "Publisher $($pkg.Publisher)" }
   if ($pkg.Version.ToString() -ne $MsixVersion) { Fail "Version $($pkg.Version) ≠ $MsixVersion" }
   Say "- AC-057-20: Add-AppxPackage, Name/Publisher/Version đúng ($($pkg.PackageFullName))"
   $aumid = "$($pkg.PackageFamilyName)!FlashTransAI"
@@ -148,7 +148,7 @@ try {
 
   # --- AC-057-25: gỡ -------------------------------------------------------------------------------------
   Remove-AppxPackage -Package $pkg.PackageFullName
-  if (Get-AppxPackage -Name $identity.name) { Fail 'Get-AppxPackage còn thấy gói sau khi gỡ' }
+  if (Get-AppxPackage -Name $ident.name) { Fail 'Get-AppxPackage còn thấy gói sau khi gỡ' }
   Say '- AC-057-25: Remove-AppxPackage, gói đã gỡ: đạt'
 
   # --- AC-057-26: WACK nếu có appcert.exe (không có ⇒ không đỏ) ---------------------------------------------
