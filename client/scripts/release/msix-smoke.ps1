@@ -152,23 +152,14 @@ try {
   Say '- AC-057-23: sidecar trong AppContainer đọc được GGUF ở <app_data>/models: đạt'
 
   # --- AC-057-24: llama-server --version từ thư mục cài của gói --------------------------------------------
-  # Files under WindowsApps cannot be started from outside the package (access denied, seen on the runner), so the
-  # command runs in the package context; a small PowerShell writes the exit code to a file we can read.
-  $llama = Join-Path $pkg.InstallLocation 'llama-server.exe'
-  $vOut = Join-Path $Work 'llama-version.out'
-  $vCode = Join-Path $Work 'llama-version.code'
-  Remove-Item -Force $vOut, $vCode -ErrorAction SilentlyContinue
-  $inner = "`$t = [Diagnostics.Stopwatch]::StartNew(); & '$llama' --version *> '$vOut'; " +
-           "Set-Content -Path '$vCode' -Value ""`$LASTEXITCODE `$([int]`$t.Elapsed.TotalMilliseconds)"""
-  Invoke-CommandInDesktopPackage -PackageFamilyName $pkg.PackageFamilyName -AppId 'FlashTransAI' `
-    -Command 'powershell.exe' -Args "-NoProfile -NonInteractive -Command $inner"
-  $deadline = (Get-Date).AddSeconds(40)
-  while (-not (Test-Path $vCode) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
-  if (-not (Test-Path $vCode)) { Fail 'AC-057-24: llama-server --version không xong (không có tệp mã thoát)' }
-  $code, $ms = (Get-Content -Raw -Path $vCode).Trim() -split ' '
-  if ($code -ne '0') { Fail "llama-server --version thoát $code`n$(Get-Content -Raw -Path $vOut -ErrorAction SilentlyContinue)" }
-  if ([int]$ms -gt 10000) { Fail "llama-server --version mất $ms ms (> 10 s)" }
-  Say "- AC-057-24: llama-server --version từ InstallLocation (ngữ cảnh gói, $ms ms): đạt"
+  # Files under WindowsApps cannot be started from outside the package (access denied, seen on the runner): the
+  # packaged app runs `llama-server --version` from its install folder and writes exit code + time to a file.
+  $vr = Join-Path $Work 'llama-version.txt'
+  $v = Invoke-InPackage $aumid "--self-check llama-version `"$vr`"" $vr 30
+  if ($v -notmatch '(?m)^exit=0$') { Fail "AC-057-24: llama-server --version:`n$v" }
+  $ms = [int]([regex]::Match($v, '(?m)^ms=(\d+)').Groups[1].Value)
+  if ($ms -gt 10000) { Fail "llama-server --version mất $ms ms (> 10 s)" }
+  Say "- AC-057-24: llama-server --version từ thư mục cài của gói ($ms ms): đạt"
 
   # --- AC-057-25: gỡ -------------------------------------------------------------------------------------
   Remove-AppxPackage -Package $pkg.PackageFullName

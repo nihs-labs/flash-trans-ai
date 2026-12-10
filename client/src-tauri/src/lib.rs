@@ -73,6 +73,10 @@ pub fn run_self_check(args: &[String]) -> Option<i32> {
     if args.get(i + 1).map(String::as_str) == Some(self_check::SIDECAR_ARG) {
         return Some(self_check::run_sidecar_self_check(&args[i + 2..]));
     }
+    // SPEC-057 AC-057-24: `--self-check llama-version <result>`.
+    if args.get(i + 1).map(String::as_str) == Some(self_check::LLAMA_VERSION_ARG) {
+        return Some(self_check::run_llama_version_check(&args[i + 2..]));
+    }
     let line = self_check_line();
     println!("{line}");
     let file = args.get(i + 1).filter(|p| !p.starts_with('-'));

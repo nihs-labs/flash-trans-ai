@@ -15,6 +15,69 @@ use crate::translate::llama::ChildProc;
 pub const SIDECAR_ARG: &str = "sidecar";
 /// How long the sidecar may take to show that it read the model (AC-057-23: ≤ 30 s; the job allows a bit more).
 pub const SIDECAR_WAIT: Duration = Duration::from_secs(25);
+/// The word after `--self-check` that runs `llama-server --version` from where the app found it (AC-057-24: files
+/// under WindowsApps only start inside the package context, so the packaged app runs it).
+pub const LLAMA_VERSION_ARG: &str = "llama-version";
+/// AC-057-24 / AC-022-13: `--version` must finish within this.
+pub const LLAMA_VERSION_LIMIT: Duration = Duration::from_secs(10);
+
+/// Pure: the result file text and the exit code of `--self-check llama-version` for the outcome of the run
+/// (`code` = exit code of `llama-server`, `None` = killed after the limit or no code).
+pub fn llama_version_report(code: Option<i32>, elapsed: Duration) -> (String, i32) {
+    let text = format!(
+        "exit={}\nms={}\n",
+        code.map_or("none".to_string(), |c| c.to_string()),
+        elapsed.as_millis()
+    );
+    let ok = code == Some(0) && elapsed <= LLAMA_VERSION_LIMIT;
+    (text, if ok { 0 } else { 1 })
+}
+
+/// `--self-check llama-version <result>`: 0 when `llama-server --version` exited 0 within the limit, 1 when not,
+/// 2 when the binary or the result path is missing, 3 when the result file cannot be written.
+pub fn run_llama_version_check(args: &[String]) -> i32 {
+    let Some(result) = args.iter().find(|a| !a.starts_with("--")) else {
+        return 2;
+    };
+    let Some(program) = crate::translate::llama::locate_binary() else {
+        return if std::fs::write(result, "exit=none\nerror=llama-server not found\n").is_err() {
+            3
+        } else {
+            2
+        };
+    };
+    let mut cmd = std::process::Command::new(&program);
+    cmd.arg("--version")
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    let start = Instant::now();
+    let code = match cmd.spawn() {
+        Ok(mut child) => loop {
+            match child.try_wait() {
+                Ok(Some(st)) => break st.code(),
+                Ok(None) if start.elapsed() > LLAMA_VERSION_LIMIT => {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    break None;
+                }
+                Ok(None) => std::thread::sleep(Duration::from_millis(20)),
+                Err(_) => break None,
+            }
+        },
+        Err(_) => None,
+    };
+    let (text, rc) = llama_version_report(code, start.elapsed());
+    if std::fs::write(result, text).is_err() {
+        return 3;
+    }
+    rc
+}
 
 /// `FlashTransAI <version> <arch>` then `distribution=store|direct` (AC-057-21). The first line is what the
 /// SPEC-056 consumers compare by prefix.
@@ -368,6 +431,24 @@ mod tests {
         assert!(!r.ok() && r.mechanism.is_none());
         assert!(r.render().contains("sandbox=none"));
         assert!(!log_shows_model_read("loaded meta data with 3"));
+    }
+
+    #[test]
+    fn ac_057_24_llama_version_report_needs_exit_0_within_10_s() {
+        let (text, rc) = llama_version_report(Some(0), Duration::from_millis(120));
+        assert_eq!((text.as_str(), rc), ("exit=0\nms=120\n", 0));
+        assert_eq!(llama_version_report(Some(1), Duration::from_millis(5)).1, 1);
+        assert_eq!(llama_version_report(None, Duration::from_secs(11)).1, 1);
+        assert_eq!(
+            llama_version_report(Some(0), Duration::from_millis(10_001)).1,
+            1
+        );
+        assert!(
+            llama_version_report(None, Duration::ZERO)
+                .0
+                .starts_with("exit=none\n")
+        );
+        assert_eq!(run_llama_version_check(&[]), 2);
     }
 
     #[test]
