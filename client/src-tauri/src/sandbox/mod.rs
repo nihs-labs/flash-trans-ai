@@ -518,6 +518,14 @@ pub fn clean_env(policy: &SandboxPolicy) -> Vec<(OsString, OsString)> {
         let sys32 = Path::new(&root).join("System32");
         env.push(("PATH".into(), sys32.into_os_string()));
         env.push(("SystemRoot".into(), root));
+        // CreateProcessW with an AppContainer reads these from the block to point them at the container's own
+        // folders; without them it fails with ERROR_ENVVAR_NOT_FOUND (0x800700CB, seen on the CI runner).
+        // Folder paths only, no secrets (SPEC-027 AC-027-12 amendment 2026-12-10).
+        for k in WINDOWS_PROFILE_ENV {
+            if let Some(v) = std::env::var_os(k) {
+                env.push((k.into(), v));
+            }
+        }
     }
     #[cfg(not(windows))]
     env.push(("PATH".into(), "/usr/bin:/bin".into()));
@@ -540,8 +548,14 @@ pub fn clean_env(policy: &SandboxPolicy) -> Vec<(OsString, OsString)> {
     env
 }
 
+/// Windows: profile folders an AppContainer launch needs in the environment block (copied from the app's own).
+pub const WINDOWS_PROFILE_ENV: [&str; 3] = ["USERPROFILE", "LOCALAPPDATA", "APPDATA"];
+
 /// Names `clean_env` may produce (checked by tests).
-pub const ALLOWED_ENV: [&str; 8] = [
+pub const ALLOWED_ENV: [&str; 11] = [
+    "USERPROFILE",
+    "LOCALAPPDATA",
+    "APPDATA",
     "PATH",
     "TMPDIR",
     "TMP",
@@ -924,6 +938,15 @@ mod tests {
         assert_eq!(get("TEMP").as_deref(), Some("/tmp/scratch"));
         assert_eq!(get("LANG").as_deref(), Some("C.UTF-8"));
         assert!(get("HTTPS_PROXY").is_none() && get("LD_PRELOAD").is_none());
+        // Profile folders only on Windows (AppContainer launch needs them), never elsewhere.
+        for k in WINDOWS_PROFILE_ENV {
+            assert!(ALLOWED_ENV.contains(&k));
+            if cfg!(windows) {
+                assert_eq!(get(k).map(|v| v.into()), std::env::var_os(k), "{k}");
+            } else {
+                assert!(get(k).is_none(), "{k}");
+            }
+        }
     }
 
     #[test]
