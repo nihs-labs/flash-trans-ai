@@ -1,0 +1,65 @@
+{
+  "contexts": [
+    {
+      "id": "it-short",
+      "text": "Tài liệu IT",
+      "forbid": {
+        "vi": ["IT", "tài liệu", "cách mạng"],
+        "en": ["IT", "document", "documentation", "revolution"]
+      }
+    },
+    {
+      "id": "subtitle-short",
+      "text": "Phụ đề phim",
+      "forbid": {
+        "vi": ["phụ đề", "phim", "cách mạng"],
+        "en": ["subtitle", "subtitles", "movie", "film"]
+      }
+    },
+    {
+      "id": "game-short",
+      "text": "Game",
+      "forbid": {
+        "vi": ["game", "trò chơi", "cách mạng"],
+        "en": ["game"]
+      }
+    },
+    {
+      "id": "tech-preset",
+      "text": "Tài liệu kỹ thuật phần mềm. Giữ nguyên tên biến, lệnh, đường dẫn, tên API; dùng thuật ngữ IT thông dụng của Việt Nam.",
+      "forbid": {
+        "vi": ["IT", "tài liệu", "phần mềm", "API", "tên biến", "cách mạng"],
+        "en": ["IT", "software", "API", "variable", "documentation"]
+      }
+    },
+    {
+      "id": "subtitle-preset",
+      "text": "Phụ đề phim / anime. Dịch tự nhiên như lời thoại, ngắn gọn, giữ cảm xúc và cách xưng hô phù hợp giữa các nhân vật.",
+      "forbid": {
+        "vi": ["phụ đề", "phim", "anime", "nhân vật", "lời thoại", "cách mạng"],
+        "en": ["subtitle", "subtitles", "movie", "anime", "character", "characters"]
+      }
+    },
+    {
+      "id": "game-preset",
+      "text": "Chữ trong game (hội thoại, menu, nhiệm vụ). Giữ nguyên tên nhân vật, tên kỹ năng và vật phẩm; nhãn menu dịch ngắn gọn.",
+      "forbid": {
+        "vi": ["game", "menu", "nhiệm vụ", "kỹ năng", "vật phẩm", "nhân vật", "cách mạng"],
+        "en": ["game", "menu", "quest", "skill", "skills", "item", "items", "character"]
+      }
+    }
+  ],
+  "sentences": [
+    { "id": "bakery-ja-vi", "source": "ja", "target": "vi", "text": "駅の近くに新しいパン屋ができました。" },
+    { "id": "weather-ja-vi", "source": "ja", "target": "vi", "text": "今日はいい天気ですね。" },
+    { "id": "market-ja-vi", "source": "ja", "target": "vi", "text": "明日の朝、母と一緒に市場へ行きます。" },
+    { "id": "cat-ja-vi", "source": "ja", "target": "vi", "text": "猫が窓のそばで寝ています。" },
+    {
+      "id": "garden-en-vi",
+      "source": "en",
+      "target": "vi",
+      "text": "My grandmother grows tomatoes in her small garden."
+    },
+    { "id": "bakery-ja-en", "source": "ja", "target": "en", "text": "駅の近くに新しいパン屋ができました。" }
+  ]
+}

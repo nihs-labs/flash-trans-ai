@@ -1,0 +1,90 @@
+{
+  "_comment": "AC-003-04: max mean CER per engine and language on tests/eval/ocr/. Set after the SPEC-003 spike (2026-11-20, Apple M1, macOS 26.6) — measured: vision 0% (ja/en/vi), paddleocr ja 1.04% / en 0%. See docs/adr/ADR-001-ocr-engines.md. Windows OCR not measured yet.",
+  "ocr": {
+    "vision": {
+      "ja": 0.03,
+      "en": 0.03,
+      "vi": 0.03
+    },
+    "paddleocr": {
+      "ja": 0.03,
+      "en": 0.03
+    }
+  },
+  "_comment_translate": "ADR-002: min chrF per model and direction on FLORES-200 devtest (first 100 sentences), llama-server b12551 CPU-only. Set 2026-11-20 on Apple M1 = measured chrF - 3. See docs/adr/ADR-002-translation-models.md. hy-mt2-1.8b-q4km: set 2026-11-22 (Apple M1, app runner, seed 42, temperature 0.1) = measured chrF - 3, see docs/adr/ADR-017-hy-mt2-1.8b-eval.md.",
+  "translate": {
+    "chrf_min": {
+      "qwen3-1.7b-q4km": {
+        "ja-vi": 35.4,
+        "vi-ja": 19.5,
+        "en-vi": 47.4,
+        "vi-en": 54.9,
+        "ja-en": 47.7,
+        "en-ja": 23.7
+      },
+      "qwen3-4b-2507-q4km": {
+        "ja-vi": 42.9,
+        "vi-ja": 26.7,
+        "en-vi": 53.6,
+        "vi-en": 60.1,
+        "ja-en": 54.7,
+        "en-ja": 32.1
+      },
+      "translategemma-4b-q4km": {
+        "ja-vi": 43.4,
+        "vi-ja": 29.8,
+        "en-vi": 54.1,
+        "vi-en": 57.0,
+        "ja-en": 52.4,
+        "en-ja": 36.1
+      },
+      "hy-mt2-1.8b-q4km": {
+        "ja-vi": 44.4,
+        "vi-ja": 31.0,
+        "en-vi": 54.4,
+        "vi-en": 58.0,
+        "ja-en": 53.0,
+        "en-ja": 38.2
+      }
+    }
+  },
+  "_comment_rewrite": "SPEC-041 §4.9: rewrite.<model id>.<vi|en|ja> = { json_valid, ja_valid, lang_ok, forbid_ok >= 0.95, register_ok >= 0.80 } for every context. Empty on purpose: REWRITE_MODELS (src-tauri/src/dictionary/rewrite.rs) is empty until a model has been measured with `pnpm eval --only rewrite` on a dev machine (Q3). Add the thresholds and the report rows first, then the id to REWRITE_MODELS; lowering a number needs a measurement and an ADR.",
+  "rewrite": {},
+  "_comment_perf": "SPEC-021 §5: ceilings for `pnpm eval:perf` per model (metrics: *_ms / rss_peak_mb / load_ms). *_ms are 'text changed → …' with 3 fps / 300 ms debounce, reference machine Apple M1. qwen3-4b done_* set from the idle-machine run 2026-11-21 (Q9: 2280 / 2960 ms measured). translategemma-4b: recorded only (Q11), no ceilings. hy-mt2-1.8b-q4km: ceilings from ADR-017 (done p95 1354 ms, RSS 1382-1450 MB measured on Apple M1, 2026-11-22). perf.explain.<id> (SPEC-045 AC-045-55): provisional ceilings for a model suggested to explain, `load_ms` includes the sandboxed load (~11 s measured in ADR-017); to be re-measured with `pnpm eval:perf -- --explain <id> --with <translate id>` (AC-045-56) on a quiet machine.",
+  "perf": {
+    "qwen3-1.7b-q4km": {
+      "device": "auto",
+      "first_chunk_p50_ms": 1000,
+      "first_chunk_p95_ms": 1500,
+      "done_p50_ms": 1500,
+      "done_p95_ms": 2500,
+      "cached_done_p95_ms": 850,
+      "load_ms": 3000,
+      "cold_done_ms": 4500,
+      "rss_peak_mb": 1600
+    },
+    "qwen3-4b-2507-q4km": {
+      "device": "auto",
+      "done_p50_ms": 3000,
+      "done_p95_ms": 4000,
+      "rss_peak_mb": 3000
+    },
+    "hy-mt2-1.8b-q4km": {
+      "device": "auto",
+      "done_p95_ms": 2500,
+      "rss_peak_mb": 1600
+    },
+    "explain": {
+      "qwen3-1.7b-q4km": {
+        "load_ms": 12000,
+        "first_chunk_p95_ms": 2000,
+        "rss_peak_mb": 2400
+      },
+      "qwen3-4b-2507-q4km": {
+        "load_ms": 15000,
+        "first_chunk_p95_ms": 3000,
+        "rss_peak_mb": 3600
+      }
+    }
+  }
+}

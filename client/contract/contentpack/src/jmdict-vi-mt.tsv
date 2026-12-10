@@ -1,0 +1,17 @@
+# license: CC-BY-SA-4.0
+# attribution: Based on JMdict/KANJIDIC2 © EDRDG (CC BY-SA 4.0); Vietnamese machine translation by FlashTransAI using fixture/fake-model@0000000000000000000000000000000000000000
+# model: fixture/fake-model@0000000000000000000000000000000000000000
+# prompt_sha256: aa9736fc69eb06073d1c8ad307f9de08bdc54534b5293deb7e8d0e2d372911a7
+# params: temperature=0 top_k=1 seed=0
+kind	key	ord	en_hash	vi
+kanji	勉	0	b7567934c31895c1	nỗ lực; cố gắng
+kanji	勉	1	58ab5f4ca0b6bdb3	chăm chỉ
+kanji	強	0	2f51173d58579356	mạnh
+sense	1206530	0	3ae981b9c943bf27	học tập; học hỏi; theo học
+sense	1387990	0	642ef1102baea4a6	giáo viên; thầy cô; bậc thầy
+sense	1387990	1	002d34b1851913ce	thầy (cách gọi tôn xưng)
+sense	1464530	0	cca59c8f890b95ae	tiếng Nhật
+sense	1512670	0	ac39a2b26b2f0a4f	học tập; sự chăm chỉ
+sense	1512670	1	5130617cff848628	sự chăm chỉ; làm việc chăm chỉ
+sense	1512670	2	4046109e2eca7b40	kinh nghiệm; bài học (cho tương lai)
+sense	1512670	3	240f975eeda263e6	giảm giá; hạ giá

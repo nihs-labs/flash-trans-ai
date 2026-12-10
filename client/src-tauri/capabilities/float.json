@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "result-float",
+  "description": "Floating result window: may be dragged by its handle (SPEC-005 AC-10)",
+  "windows": ["result-float"],
+  "permissions": ["core:window:allow-start-dragging"]
+}

@@ -1,0 +1,31 @@
+# Unihan_Variants.txt
+# Date: 2025-07-24 00:00:00 GMT [KL]
+# Unicode Version 17.0.0
+#
+# Unicode Character Database
+# © 2025 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see https://www.unicode.org/reports/tr38/
+#
+# This file contains data on the following fields from the Unihan database:
+U+4EBA	kSemanticVariant	U+4EBB<kMatthews
+U+4F1A	kSemanticVariant	U+6703<kMatthews,kMeyerWempe
+U+4F1A	kSimplifiedVariant	U+4F1A
+U+4F1A	kTraditionalVariant	U+4F1A U+6703
+U+570B	kSemanticVariant	U+56EF<kMeyerWempe
+U+570B	kSimplifiedVariant	U+56FD
+U+5B66	kTraditionalVariant	U+5B78
+U+5B78	kSemanticVariant	U+6588<kLau,kMatthews,kMeyerWempe
+U+5B78	kSimplifiedVariant	U+5B66
+U+5F37	kSemanticVariant	U+5F3A<kLau,kMatthews U+5F4A<kLau,kMatthews
+U+5F37	kSimplifiedVariant	U+5F3A
+U+5F37	kSpecializedSemanticVariant	U+5F4A<kFenn
+U+6C34	kSemanticVariant	U+6C35<kMatthews
+U+7FD2	kSimplifiedVariant	U+4E60
+U+898B	kSimplifiedVariant	U+89C1
+U+8A9E	kSimplifiedVariant	U+8BED
+U+98DF	kSemanticVariant	U+98E0<kMatthews
+U+98F2	kSimplifiedVariant	U+996E
+U+98F2	kZVariant	U+98EE

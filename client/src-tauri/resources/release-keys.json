@@ -1,0 +1,5 @@
+{
+  "_comment": "PUBLIC release keys (ed25519), format id:base64[,id:base64]. Private seeds are kept outside the repo. Env FLASHTRANS_CATALOG_PUBKEYS / FLASHTRANS_CONTENT_PUBKEYS override.",
+  "catalog": "release-1:8iXJxj7N6UuQtPysrBVWHDAILtRFVviisCGd7sCpALc=",
+  "content": "content-1:173iJnEQRE8HrXPcV7RQASzPeZgXdsMFC1n2+uhtD10="
+}

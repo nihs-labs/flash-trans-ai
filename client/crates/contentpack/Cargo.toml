@@ -1,0 +1,19 @@
+[package]
+name = "flashtrans-contentpack"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Dictionary pack helpers shared by the app and the publisher: content hash, SQLite changesets, tar.zst (SPEC-015)"
+
+[dependencies]
+flashtrans-jptext = { path = "../jptext" }
+hex = "0.4.3"
+rusqlite = { version = "0.39", features = ["bundled", "session"] }
+serde_json = "1"
+sha2 = "0.11"
+tar = "0.4"
+thiserror = "2.0.21"
+zstd = "0.13"
+
+[dev-dependencies]
+tempfile = "3.27.0"

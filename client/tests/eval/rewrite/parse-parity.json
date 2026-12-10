@@ -1,0 +1,142 @@
+[
+  {
+    "note": "good vi",
+    "raw": "{\"rewrite\":\"今日の進捗を報告します。\",\"explanation\":\"Đây là dạng lịch sự.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "colleague",
+    "lang": "vi",
+    "json_valid": true,
+    "rewrite_ok": true,
+    "explanation_ok": true
+  },
+  {
+    "note": "rewrite in English",
+    "raw": "{\"rewrite\":\"I will report today's progress.\",\"explanation\":\"Đây là dạng lịch sự.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "colleague",
+    "lang": "vi",
+    "json_valid": true,
+    "rewrite_ok": false,
+    "explanation_ok": true
+  },
+  {
+    "note": "explanation in English for vi",
+    "raw": "{\"rewrite\":\"今日の進捗を報告します。\",\"explanation\":\"This is the polite form.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "colleague",
+    "lang": "vi",
+    "json_valid": true,
+    "rewrite_ok": true,
+    "explanation_ok": false
+  },
+  {
+    "note": "good en",
+    "raw": "{\"rewrite\":\"今日の進捗を報告します。\",\"explanation\":\"This is the polite form.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "colleague",
+    "lang": "en",
+    "json_valid": true,
+    "rewrite_ok": true,
+    "explanation_ok": true
+  },
+  {
+    "note": "Vietnamese for en",
+    "raw": "{\"rewrite\":\"今日の進捗を報告します。\",\"explanation\":\"Đây là\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "colleague",
+    "lang": "en",
+    "json_valid": true,
+    "rewrite_ok": true,
+    "explanation_ok": false
+  },
+  {
+    "note": "good ja",
+    "raw": "{\"rewrite\":\"今日の進捗を報告します。\",\"explanation\":\"「致します」は謙譲語です\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "colleague",
+    "lang": "ja",
+    "json_valid": true,
+    "rewrite_ok": true,
+    "explanation_ok": true
+  },
+  {
+    "note": "no kana in rewrite",
+    "raw": "{\"rewrite\":\"本日 progress report\",\"explanation\":\"「致します」は謙譲語です\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "colleague",
+    "lang": "ja",
+    "json_valid": true,
+    "rewrite_ok": false,
+    "explanation_ok": true
+  },
+  {
+    "note": "chat over its limit (2N+40 = 70)",
+    "raw": "{\"rewrite\":\"あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ\",\"explanation\":\"This is the polite form.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "chat",
+    "lang": "en",
+    "json_valid": true,
+    "rewrite_ok": false,
+    "explanation_ok": true
+  },
+  {
+    "note": "chat at its limit",
+    "raw": "{\"rewrite\":\"ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ\",\"explanation\":\"This is the polite form.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "chat",
+    "lang": "en",
+    "json_valid": true,
+    "rewrite_ok": true,
+    "explanation_ok": true
+  },
+  {
+    "note": "email limit is 3N+200 = 245",
+    "raw": "{\"rewrite\":\"あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ\",\"explanation\":\"This is the polite form.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "email",
+    "lang": "en",
+    "json_valid": true,
+    "rewrite_ok": true,
+    "explanation_ok": true
+  },
+  {
+    "note": "email over its limit",
+    "raw": "{\"rewrite\":\"ああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ\",\"explanation\":\"This is the polite form.\",\"changes\":[]}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "email",
+    "lang": "en",
+    "json_valid": true,
+    "rewrite_ok": false,
+    "explanation_ok": true
+  },
+  {
+    "note": "not JSON",
+    "raw": "not json",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "chat",
+    "lang": "en",
+    "json_valid": false,
+    "rewrite_ok": false,
+    "explanation_ok": false
+  },
+  {
+    "note": "rewrite is a number",
+    "raw": "{\"rewrite\": 1, \"explanation\": \"a\", \"changes\": []}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "chat",
+    "lang": "en",
+    "json_valid": false,
+    "rewrite_ok": false,
+    "explanation_ok": true
+  },
+  {
+    "note": "changes missing",
+    "raw": "{\"rewrite\": \"今日の進捗を報告します。\", \"explanation\": \"This is the polite form.\"}",
+    "source": "本日の進捗状況を報告致します。",
+    "register": "chat",
+    "lang": "en",
+    "json_valid": false,
+    "rewrite_ok": true,
+    "explanation_ok": true
+  }
+]

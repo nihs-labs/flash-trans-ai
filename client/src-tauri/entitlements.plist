@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SPEC-022 §6.4: allow-list rỗng. WKWebView, quyền Ghi màn hình (TCC) và tiến trình con
+     llama-server không cần entitlement khi mọi Mach-O cùng Team ID. Thêm key ⇒ cập nhật spec +
+     ALLOWED_ENTITLEMENTS trong scripts/release/check-config.mjs. -->
+<plist version="1.0">
+<dict/>
+</plist>

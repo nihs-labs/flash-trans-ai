@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FlashTransAI eval report (SPEC-023)",
+  "type": "object",
+  "required": [
+    "schema",
+    "generated_at",
+    "commit",
+    "machine",
+    "llama_server",
+    "models",
+    "inputs_sha256",
+    "partial",
+    "cancelled",
+    "duration_s",
+    "notes",
+    "rows",
+    "pass"
+  ],
+  "properties": {
+    "rewrite": {
+      "type": "object",
+      "description": "SPEC-041: rows of pnpm eval --only rewrite, per model id; written by scripts/rewrite-eval.mjs"
+    },
+    "schema": {
+      "type": "integer",
+      "description": "2 = the report names the sandbox (SPEC-027 AC-027-19); 1 = older report"
+    },
+    "sandbox": {
+      "type": "string",
+      "enum": ["macos_seatbelt", "windows_appcontainer", "linux_seccomp_landlock", "linux_seccomp", "off"],
+      "description": "SPEC-027 AC-027-19: sandbox mechanism of llama-server while measuring; required when schema >= 2"
+    },
+    "generated_at": { "type": "string" },
+    "commit": { "type": "string" },
+    "machine": {
+      "type": "object",
+      "required": ["cpu", "physical_cores", "ram_mb", "os"],
+      "properties": {
+        "cpu": { "type": "string" },
+        "physical_cores": { "type": "integer" },
+        "ram_mb": { "type": "integer" },
+        "os": { "type": "string" }
+      }
+    },
+    "llama_server": { "type": "string" },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sha256", "size"],
+        "properties": {
+          "id": { "type": "string" },
+          "sha256": { "type": "string" },
+          "size": { "type": "integer" }
+        }
+      }
+    },
+    "inputs_sha256": { "type": "object", "additionalProperties": { "type": "string" } },
+    "partial": { "type": "boolean" },
+    "cancelled": { "type": "boolean" },
+    "duration_s": { "type": "number" },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "pass": { "type": "boolean" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "model",
+          "set",
+          "dir",
+          "status",
+          "metric",
+          "value",
+          "threshold",
+          "delta",
+          "n",
+          "unclean",
+          "p50_ms",
+          "p95_ms",
+          "rss_peak_mb",
+          "note"
+        ],
+        "properties": {
+          "kind": { "enum": ["translate", "ocr"] },
+          "model": { "type": "string" },
+          "set": { "type": "string" },
+          "dir": { "type": "string" },
+          "status": { "enum": ["PASS", "FAIL", "SKIP", "NO-THRESHOLD", "ERROR"] },
+          "metric": { "enum": ["chrf", "cer_pct", "unclean_count"] },
+          "value": { "type": ["number", "null"] },
+          "threshold": { "type": ["number", "null"] },
+          "delta": { "type": ["number", "null"] },
+          "n": { "type": "integer" },
+          "unclean": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "p50_ms": { "type": ["integer", "null"] },
+          "p95_ms": { "type": ["integer", "null"] },
+          "rss_peak_mb": { "type": ["integer", "null"] },
+          "note": { "type": "string" },
+          "sentences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "source", "reference", "output", "chrf", "unclean"],
+              "properties": {
+                "id": { "type": "string" },
+                "source": { "type": "string" },
+                "reference": { "type": "string" },
+                "output": { "type": "string" },
+                "chrf": { "type": "number" },
+                "unclean": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

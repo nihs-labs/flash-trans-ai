@@ -1,0 +1,26 @@
+{
+  "$comment": "Single source of the default shortcuts shown on the landing page (SPEC-023 AC-023-50..53). `accelerator` is the Rust default in client/src-tauri/src/settings/model.rs (ShortcutSettings::default); `mac` / `other` are how the app displays it (client/src/lib/shortcut-format.ts). The Rust test ac_023_50 checks this file against the code.",
+  "shortcuts": [
+    {
+      "id": "select_region",
+      "accelerator": "CmdOrCtrl+Shift+E",
+      "mac": "⌘⇧E",
+      "other": "Ctrl+Shift+E",
+      "default": { "macos": true, "windows": true, "linux": true }
+    },
+    {
+      "id": "toggle_translate",
+      "accelerator": "CmdOrCtrl+Shift+T",
+      "mac": "⌘⇧T",
+      "other": "Ctrl+Shift+T",
+      "default": { "macos": true, "windows": true, "linux": true }
+    },
+    {
+      "id": "pinned_regions",
+      "accelerator": "CmdOrCtrl+Alt+1…9",
+      "mac": "⌘⌥1…9",
+      "other": "Ctrl+Alt+1…9",
+      "default": { "macos": true, "windows": false, "linux": true }
+    }
+  ]
+}

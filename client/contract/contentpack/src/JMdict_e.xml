@@ -1,0 +1,2265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Trích từ JMdict_e (EDRDG, CC BY-SA 4.0) làm dữ liệu test; thêm 1 gloss tiếng Đức để kiểm tra bị loại bỏ. -->
+<!DOCTYPE JMdict [
+<!ENTITY MA "MA">
+<!ENTITY abbr "abbr">
+<!ENTITY adj-i "adj-i">
+<!ENTITY adj-ix "adj-ix">
+<!ENTITY adj-na "adj-na">
+<!ENTITY adj-no "adj-no">
+<!ENTITY adv "adv">
+<!ENTITY arch "arch">
+<!ENTITY aux-v "aux-v">
+<!ENTITY col "col">
+<!ENTITY conj "conj">
+<!ENTITY cop "cop">
+<!ENTITY ctr "ctr">
+<!ENTITY fam "fam">
+<!ENTITY form "form">
+<!ENTITY gikun "gikun">
+<!ENTITY hist "hist">
+<!ENTITY hon "hon">
+<!ENTITY hum "hum">
+<!ENTITY joc "joc">
+<!ENTITY n "n">
+<!ENTITY n-suf "n-suf">
+<!ENTITY oK "oK">
+<!ENTITY pn "pn">
+<!ENTITY pol "pol">
+<!ENTITY pref "pref">
+<!ENTITY prt "prt">
+<!ENTITY psych "psych">
+<!ENTITY rK "rK">
+<!ENTITY rk "rk">
+<!ENTITY sK "sK">
+<!ENTITY shogi "shogi">
+<!ENTITY sk "sk">
+<!ENTITY sl "sl">
+<!ENTITY sports "sports">
+<!ENTITY suf "suf">
+<!ENTITY sumo "sumo">
+<!ENTITY uk "uk">
+<!ENTITY v1 "v1">
+<!ENTITY v5b "v5b">
+<!ENTITY v5k-s "v5k-s">
+<!ENTITY v5m "v5m">
+<!ENTITY v5r "v5r">
+<!ENTITY v5u "v5u">
+<!ENTITY vi "vi">
+<!ENTITY vs "vs">
+<!ENTITY vs-i "vs-i">
+<!ENTITY vt "vt">
+]>
+<JMdict>
+<entry>
+<ent_seq>1512670</ent_seq>
+<k_ele>
+<keb>勉強</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf03</ke_pri>
+</k_ele>
+<r_ele>
+<reb>べんきょう</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf03</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vt;</pos>
+<gloss>study</gloss>
+<gloss xml:lang="ger">lernen</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vi;</pos>
+<gloss>diligence</gloss>
+<gloss>working hard</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>experience</gloss>
+<gloss>knowledge</gloss>
+<gloss>lesson (for the future)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vt;</pos>
+<pos>&vi;</pos>
+<gloss>discount</gloss>
+<gloss>price reduction</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2080160</ent_seq>
+<k_ele>
+<keb>勉強会</keb>
+</k_ele>
+<r_ele>
+<reb>べんきょうかい</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>study group</gloss>
+<gloss>study meeting</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1512680</ent_seq>
+<k_ele>
+<keb>勉強家</keb>
+</k_ele>
+<r_ele>
+<reb>べんきょうか</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>diligent student</gloss>
+<gloss>studious person</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1494870</ent_seq>
+<k_ele>
+<keb>不勉強</keb>
+</k_ele>
+<r_ele>
+<reb>ふべんきょう</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>idleness</gloss>
+<gloss>lack of application</gloss>
+<gloss>lazy study habits</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1524720</ent_seq>
+<k_ele>
+<keb>毎日</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<r_ele>
+<reb>まいにち</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&adv;</pos>
+<gloss>every day</gloss>
+<gloss>daily</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1464530</ent_seq>
+<k_ele>
+<keb>日本語</keb>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf02</ke_pri>
+</k_ele>
+<r_ele>
+<reb>にほんご</reb>
+<re_pri>news1</re_pri>
+<re_pri>nf02</re_pri>
+</r_ele>
+<r_ele>
+<reb>にっぽんご</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>Japanese (language)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1582710</ent_seq>
+<k_ele>
+<keb>日本</keb>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf25</ke_pri>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>にほん</reb>
+<re_pri>news2</re_pri>
+<re_pri>nf25</re_pri>
+<re_pri>spec1</re_pri>
+</r_ele>
+<r_ele>
+<reb>にっぽん</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>Japan</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1270910</ent_seq>
+<k_ele>
+<keb>語</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf19</ke_pri>
+</k_ele>
+<r_ele>
+<reb>ご</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf19</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&n-suf;</pos>
+<pos>&ctr;</pos>
+<gloss>word</gloss>
+<gloss>term</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<pos>&n-suf;</pos>
+<gloss>language</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>speech</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2029010</ent_seq>
+<r_ele>
+<reb>を</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates direct object of action</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates subject of causative expression</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates an area traversed</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates time (period) over which action takes place</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates point of departure or separation of action</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>が・1</xref>
+<gloss>indicates object of desire, like, hate, etc.</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1157170</ent_seq>
+<k_ele>
+<keb>為る</keb>
+<ke_inf>&rK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>する</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&vs-i;</pos>
+<misc>&uk;</misc>
+<gloss>to do</gloss>
+<gloss>to carry out</gloss>
+<gloss>to perform</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<misc>&uk;</misc>
+<gloss>to cause to become</gloss>
+<gloss>to make (into)</gloss>
+<gloss>to turn (into)</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<misc>&uk;</misc>
+<gloss>to serve as</gloss>
+<gloss>to act as</gloss>
+<gloss>to work as</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<misc>&uk;</misc>
+<gloss>to wear (clothes, a facial expression, etc.)</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<misc>&uk;</misc>
+<s_inf>as 〜にする,〜とする</s_inf>
+<gloss>to judge as being</gloss>
+<gloss>to view as being</gloss>
+<gloss>to think of as</gloss>
+<gloss>to treat as</gloss>
+<gloss>to use as</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<misc>&uk;</misc>
+<s_inf>as 〜にする</s_inf>
+<gloss>to decide on</gloss>
+<gloss>to choose</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<s_inf>as 〜がする</s_inf>
+<gloss>to be sensed (of a smell, noise, etc.)</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to be (in a state, condition, etc.)</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to be worth</gloss>
+<gloss>to cost</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to pass (of time)</gloss>
+<gloss>to elapse</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vt;</pos>
+<misc>&uk;</misc>
+<s_inf>as AをBにする</s_inf>
+<gloss>to place, or raise, person A to a post or status B</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vt;</pos>
+<misc>&uk;</misc>
+<s_inf>as AをBにする</s_inf>
+<gloss>to transform A to B</gloss>
+<gloss>to make A into B</gloss>
+<gloss>to exchange A for B</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vt;</pos>
+<misc>&uk;</misc>
+<s_inf>as AをBにする</s_inf>
+<gloss>to make use of A for B</gloss>
+<gloss>to view A as B</gloss>
+<gloss>to handle A as if it were B</gloss>
+</sense>
+<sense>
+<pos>&vs-i;</pos>
+<pos>&vt;</pos>
+<misc>&uk;</misc>
+<s_inf>as AをBにする</s_inf>
+<gloss>to feel A about B</gloss>
+</sense>
+<sense>
+<pos>&suf;</pos>
+<pos>&vs-i;</pos>
+<misc>&uk;</misc>
+<gloss>verbalizing suffix (applies to nouns noted in this dictionary with the part of speech "vs")</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&vs-i;</pos>
+<xref>お願いします</xref>
+<xref>御・1</xref>
+<misc>&uk;</misc>
+<gloss>creates a humble verb (after a noun prefixed with "o" or "go")</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&vs-i;</pos>
+<xref>とする・1</xref>
+<misc>&uk;</misc>
+<s_inf>as 〜うとする,〜ようとする</s_inf>
+<gloss>to be just about to</gloss>
+<gloss>to be just starting to</gloss>
+<gloss>to try to</gloss>
+<gloss>to attempt to</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1322180</ent_seq>
+<k_ele>
+<keb>射る</keb>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf26</ke_pri>
+<ke_pri>spec2</ke_pri>
+</k_ele>
+<r_ele>
+<reb>いる</reb>
+<re_pri>news2</re_pri>
+<re_pri>nf26</re_pri>
+<re_pri>spec2</re_pri>
+</r_ele>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to shoot (arrow, bolt, dart)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2210290</ent_seq>
+<k_ele>
+<keb>〼</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>ます</reb>
+</r_ele>
+<sense>
+<pos>&aux-v;</pos>
+<misc>&pol;</misc>
+<s_inf>attaches to the -masu stem of a verb</s_inf>
+<gloss>expresses politeness towards the listener (or reader)</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<misc>&arch;</misc>
+<misc>&hum;</misc>
+<gloss>expresses respect towards those affected by the action</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2086960</ent_seq>
+<r_ele>
+<reb>って</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<r_ele>
+<reb>て</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&prt;</pos>
+<xref>と・4</xref>
+<s_inf>casual quoting particle</s_inf>
+<gloss>you said</gloss>
+<gloss>he said</gloss>
+<gloss>she said</gloss>
+<gloss>they said</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>たって・1</xref>
+<s_inf>after a verb in the past tense</s_inf>
+<gloss>even if</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>as in かって; indicates a satirical or rhetorical question</s_inf>
+<gloss>do you seriously think that</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates certainty, insistence, emphasis, etc.</s_inf>
+<gloss>I already told you</gloss>
+<gloss>you should know by now that</gloss>
+<gloss>of course</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>abbr. of という</s_inf>
+<gloss>the said ...</gloss>
+<gloss>said ...</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>abbr. of と言っている</s_inf>
+<gloss>says that ...</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>abbr. of と聞いている</s_inf>
+<gloss>I hear that ...</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>abbr. of とは, というのは</s_inf>
+<gloss>as for the term ...</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>equiv. of は topic marker</s_inf>
+<gloss>as for ...</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1358280</ent_seq>
+<k_ele>
+<keb>食べる</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf25</ke_pri>
+</k_ele>
+<k_ele>
+<keb>喰べる</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>たべる</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news2</re_pri>
+<re_pri>nf25</re_pri>
+</r_ele>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to eat</gloss>
+</sense>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to live on (e.g. a salary)</gloss>
+<gloss>to live off</gloss>
+<gloss>to subsist on</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1311110</ent_seq>
+<k_ele>
+<keb>私</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<r_ele>
+<reb>わたし</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<r_ele>
+<reb>ワタシ</reb>
+<re_inf>&sk;</re_inf>
+</r_ele>
+<sense>
+<pos>&pn;</pos>
+<s_inf>slightly formal or feminine</s_inf>
+<gloss>I</gloss>
+<gloss>me</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2028920</ent_seq>
+<r_ele>
+<reb>は</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&prt;</pos>
+<s_inf>pronounced わ in modern Japanese</s_inf>
+<gloss>indicates sentence topic</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates contrast with another option (stated or unstated)</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>adds emphasis</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1206900</ent_seq>
+<k_ele>
+<keb>学生</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<k_ele>
+<keb>學生</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>がくせい</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>student (esp. a university student)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1628500</ent_seq>
+<r_ele>
+<reb>です</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&cop;</pos>
+<pos>&aux-v;</pos>
+<xref>だ</xref>
+<misc>&pol;</misc>
+<gloss>be</gloss>
+<gloss>is</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1206730</ent_seq>
+<k_ele>
+<keb>学校</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<k_ele>
+<keb>學校</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>がっこう</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>school</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1578850</ent_seq>
+<k_ele>
+<keb>行く</keb>
+<ke_pri>ichi1</ke_pri>
+</k_ele>
+<k_ele>
+<keb>往く</keb>
+<ke_inf>&rK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>いく</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<r_ele>
+<reb>ゆく</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<r_ele>
+<reb>イク</reb>
+<re_inf>&sk;</re_inf>
+</r_ele>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<xref>来る・1</xref>
+<gloss>to go</gloss>
+<gloss>to move (towards)</gloss>
+<gloss>to head (towards)</gloss>
+<gloss>to leave (for)</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<gloss>to move through</gloss>
+<gloss>to travel across</gloss>
+<gloss>to walk along (e.g. a road)</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<gloss>to go (well, badly, etc.)</gloss>
+<gloss>to proceed</gloss>
+<gloss>to turn out</gloss>
+<gloss>to get along</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<s_inf>oft. as で〜</s_inf>
+<gloss>to do (in a particular way)</gloss>
+<gloss>to go (with; a choice)</gloss>
+<gloss>to try</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<gloss>to pass (of time, seasons, etc.)</gloss>
+<gloss>to go by</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<gloss>to stream</gloss>
+<gloss>to flow</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<s_inf>usu. written as 逝く</s_inf>
+<gloss>to die</gloss>
+<gloss>to pass away</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<gloss>to reach (a stage, extent, age, etc.)</gloss>
+<gloss>to get to</gloss>
+<gloss>to go (so far as ...)</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<gloss>to reach (of information, instructions, wind, etc.)</gloss>
+<gloss>to arrive</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&v5k-s;</pos>
+<misc>&uk;</misc>
+<s_inf>after the -te form of a verb; い sometimes omitted in casual speech</s_inf>
+<gloss>to continue ...</gloss>
+<gloss>to go on ...</gloss>
+<gloss>to (progress) steadily</gloss>
+<gloss>to gradually ...</gloss>
+<gloss>to progressively ...</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<misc>&col;</misc>
+<s_inf>oft. written as イク</s_inf>
+<gloss>to have an orgasm</gloss>
+<gloss>to come</gloss>
+<gloss>to cum</gloss>
+</sense>
+<sense>
+<pos>&v5k-s;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<misc>&sl;</misc>
+<gloss>to trip</gloss>
+<gloss>to get high</gloss>
+<gloss>to have a drug-induced hallucination</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1522150</ent_seq>
+<k_ele>
+<keb>本</keb>
+<ke_pri>ichi1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>ほん</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>book</gloss>
+<gloss>volume</gloss>
+<gloss>script</gloss>
+</sense>
+<sense>
+<pos>&pref;</pos>
+<gloss>this</gloss>
+<gloss>present</gloss>
+<gloss>current</gloss>
+<gloss>... in question</gloss>
+<gloss>... at issue</gloss>
+</sense>
+<sense>
+<pos>&pref;</pos>
+<gloss>main</gloss>
+<gloss>head</gloss>
+<gloss>principal</gloss>
+</sense>
+<sense>
+<pos>&pref;</pos>
+<gloss>real</gloss>
+<gloss>genuine</gloss>
+<gloss>regular</gloss>
+<gloss>proper</gloss>
+</sense>
+<sense>
+<pos>&ctr;</pos>
+<gloss>counter for long, thin objects (sticks, tubes, strings, bottles, pillars, rivers, rail lines, etc.)</gloss>
+</sense>
+<sense>
+<pos>&ctr;</pos>
+<gloss>counter for films, TV shows, etc.</gloss>
+</sense>
+<sense>
+<pos>&ctr;</pos>
+<gloss>counter for telephone calls, letters, and emails</gloss>
+</sense>
+<sense>
+<pos>&ctr;</pos>
+<field>&sports;</field>
+<gloss>counter for goals, home runs, etc.</gloss>
+</sense>
+<sense>
+<pos>&ctr;</pos>
+<field>&MA;</field>
+<gloss>counter for rounds or points (in judo, kendo, etc.)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1371260</ent_seq>
+<k_ele>
+<keb>水</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<r_ele>
+<reb>みず</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<xref>湯・ゆ・1</xref>
+<gloss>water (esp. cool or cold)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>fluid (esp. in an animal tissue)</gloss>
+<gloss>liquid</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>flood</gloss>
+<gloss>floodwaters</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<xref>力水</xref>
+<field>&sumo;</field>
+<gloss>water offered to wrestlers just prior to a bout</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<xref>水入り</xref>
+<field>&sumo;</field>
+<gloss>break granted to wrestlers engaged in a prolonged bout</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1169870</ent_seq>
+<k_ele>
+<keb>飲む</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf35</ke_pri>
+</k_ele>
+<k_ele>
+<keb>呑む</keb>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf40</ke_pri>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<k_ele>
+<keb>飮む</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<k_ele>
+<keb>吞む</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>のむ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news2</re_pri>
+<re_pri>nf35</re_pri>
+<re_pri>nf40</re_pri>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&v5m;</pos>
+<pos>&vt;</pos>
+<s_inf>呑む refers to swallowing whole or gulping down</s_inf>
+<gloss>to drink</gloss>
+<gloss>to swallow</gloss>
+<gloss>to take (medicine)</gloss>
+</sense>
+<sense>
+<pos>&v5m;</pos>
+<pos>&vt;</pos>
+<gloss>to smoke (tobacco)</gloss>
+</sense>
+<sense>
+<pos>&v5m;</pos>
+<pos>&vt;</pos>
+<s_inf>usu. in the passive</s_inf>
+<gloss>to swallow up</gloss>
+<gloss>to engulf</gloss>
+</sense>
+<sense>
+<pos>&v5m;</pos>
+<pos>&vt;</pos>
+<gloss>to suppress (one's anger, bitter feelings, etc.)</gloss>
+<gloss>to keep down</gloss>
+<gloss>to hold back</gloss>
+<gloss>to swallow (one's tears)</gloss>
+<gloss>to catch (one's breath)</gloss>
+</sense>
+<sense>
+<pos>&v5m;</pos>
+<pos>&vt;</pos>
+<gloss>to accept (a demand, conditions, etc.)</gloss>
+<gloss>to agree to</gloss>
+</sense>
+<sense>
+<pos>&v5m;</pos>
+<pos>&vt;</pos>
+<gloss>to make light of (someone)</gloss>
+<gloss>to think nothing of</gloss>
+<gloss>to overwhelm</gloss>
+<gloss>to overawe</gloss>
+</sense>
+<sense>
+<pos>&v5m;</pos>
+<pos>&vt;</pos>
+<gloss>to carry (a concealed dagger, etc.)</gloss>
+<gloss>to conceal (up one's sleeve, etc.)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1588880</ent_seq>
+<k_ele>
+<keb>大きい</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf07</ke_pri>
+</k_ele>
+<k_ele>
+<keb>巨きい</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>おおきい</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf07</re_pri>
+</r_ele>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>big</gloss>
+<gloss>large</gloss>
+<gloss>great</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>loud</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>extensive</gloss>
+<gloss>spacious</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>important</gloss>
+<gloss>decisive</gloss>
+<gloss>valuable</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>older</gloss>
+<gloss>grown-up</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1236070</ent_seq>
+<k_ele>
+<keb>強い</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf18</ke_pri>
+</k_ele>
+<k_ele>
+<keb>勁い</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<k_ele>
+<keb>剛い</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<k_ele>
+<keb>毅い</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>つよい</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf18</re_pri>
+</r_ele>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>strong</gloss>
+<gloss>potent</gloss>
+<gloss>competent</gloss>
+<gloss>domineering</gloss>
+<gloss>tough</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>strong</gloss>
+<gloss>brawny</gloss>
+<gloss>powerful</gloss>
+<gloss>healthy</gloss>
+<gloss>rugged</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>good (at)</gloss>
+<gloss>skilled</gloss>
+<gloss>knowledgeable</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<s_inf>as ...に～</s_inf>
+<gloss>being able to handle</gloss>
+<gloss>know how to deal (with)</gloss>
+<gloss>durable (against)</gloss>
+<gloss>resistant (to)</gloss>
+<gloss>resilient</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>firm</gloss>
+<gloss>rigid</gloss>
+<gloss>solid</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>intense</gloss>
+<gloss>strong</gloss>
+<gloss>fierce</gloss>
+<gloss>high</gloss>
+</sense>
+<sense>
+<pos>&adj-i;</pos>
+<gloss>dependable</gloss>
+<gloss>trustworthy</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1579110</ent_seq>
+<k_ele>
+<keb>今日</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf02</ke_pri>
+</k_ele>
+<r_ele>
+<reb>きょう</reb>
+<re_inf>&gikun;</re_inf>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<r_ele>
+<reb>こんにち</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf02</re_pri>
+</r_ele>
+<r_ele>
+<reb>こんち</reb>
+</r_ele>
+<r_ele>
+<reb>こんじつ</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&adv;</pos>
+<gloss>today</gloss>
+<gloss>this day</gloss>
+</sense>
+<sense>
+<stagr>こんにち</stagr>
+<pos>&n;</pos>
+<pos>&adv;</pos>
+<gloss>these days</gloss>
+<gloss>recently</gloss>
+<gloss>nowadays</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1387990</ent_seq>
+<k_ele>
+<keb>先生</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf02</ke_pri>
+</k_ele>
+<r_ele>
+<reb>せんせい</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf02</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>teacher</gloss>
+<gloss>instructor</gloss>
+<gloss>master</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<pos>&n-suf;</pos>
+<misc>&hon;</misc>
+<gloss>sensei</gloss>
+<gloss g_type="expl">title or form of address for a teacher, master, doctor, lawyer, etc.</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<misc>&fam;</misc>
+<misc>&joc;</misc>
+<gloss g_type="expl">intimate or teasing form of address</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<misc>&arch;</misc>
+<s_inf>orig. meaning</s_inf>
+<gloss>one's elder</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1366410</ent_seq>
+<k_ele>
+<keb>人</keb>
+<ke_pri>ichi1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>じん</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&suf;</pos>
+<s_inf>indicates nationality, race, origin, etc.</s_inf>
+<gloss>-ian (e.g. Italian)</gloss>
+<gloss>-ite (e.g. Tokyoite)</gloss>
+</sense>
+<sense>
+<pos>&suf;</pos>
+<s_inf>indicates expertise (in a certain field)</s_inf>
+<gloss>-er (e.g. performer, etc.)</gloss>
+<gloss>person working with ...</gloss>
+</sense>
+<sense>
+<pos>&suf;</pos>
+<s_inf>usu. in compound words</s_inf>
+<gloss>man</gloss>
+<gloss>person</gloss>
+<gloss>people</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2820690</ent_seq>
+<r_ele>
+<reb>いい</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&adj-ix;</pos>
+<xref>良い・よい・1</xref>
+<s_inf>also written 良い, 好い and 善い</s_inf>
+<gloss>good</gloss>
+<gloss>excellent</gloss>
+<gloss>fine</gloss>
+<gloss>nice</gloss>
+<gloss>pleasant</gloss>
+<gloss>agreeable</gloss>
+</sense>
+<sense>
+<pos>&adj-ix;</pos>
+<xref>良い・よい・2</xref>
+<gloss>sufficient</gloss>
+<gloss>enough</gloss>
+<gloss>ready</gloss>
+<gloss>prepared</gloss>
+</sense>
+<sense>
+<pos>&adj-ix;</pos>
+<xref>良い・よい・3</xref>
+<gloss>profitable (deal, business offer, etc.)</gloss>
+<gloss>beneficial</gloss>
+</sense>
+<sense>
+<pos>&adj-ix;</pos>
+<xref>良い・よい・4</xref>
+<s_inf>as て(も)いい, と(も)いい, etc.; indicates permission or compromise</s_inf>
+<gloss>OK</gloss>
+<gloss>all right</gloss>
+<gloss>fine</gloss>
+<gloss>no problem</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1206820</ent_seq>
+<k_ele>
+<keb>学習</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf03</ke_pri>
+</k_ele>
+<k_ele>
+<keb>學習</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>がくしゅう</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf03</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vt;</pos>
+<gloss>learning</gloss>
+<gloss>study</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1198170</ent_seq>
+<k_ele>
+<keb>会</keb>
+<ke_pri>ichi1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>かい</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&n-suf;</pos>
+<gloss>meeting</gloss>
+<gloss>assembly</gloss>
+<gloss>party</gloss>
+<gloss>gathering</gloss>
+<gloss>conference</gloss>
+<gloss>athletic meet</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<pos>&n-suf;</pos>
+<gloss>society</gloss>
+<gloss>association</gloss>
+<gloss>club</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1259290</ent_seq>
+<k_ele>
+<keb>見る</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf14</ke_pri>
+</k_ele>
+<k_ele>
+<keb>観る</keb>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<k_ele>
+<keb>視る</keb>
+</k_ele>
+<k_ele>
+<keb>覧る</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>みる</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf14</re_pri>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to see</gloss>
+<gloss>to look</gloss>
+<gloss>to watch</gloss>
+<gloss>to view</gloss>
+<gloss>to observe</gloss>
+</sense>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to examine</gloss>
+<gloss>to look over</gloss>
+<gloss>to assess</gloss>
+<gloss>to check</gloss>
+<gloss>to judge</gloss>
+</sense>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<xref>看る</xref>
+<gloss>to look after</gloss>
+<gloss>to attend to</gloss>
+<gloss>to take care of</gloss>
+<gloss>to keep an eye on</gloss>
+</sense>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to experience</gloss>
+<gloss>to meet with (misfortune, success, etc.)</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&v1;</pos>
+<misc>&uk;</misc>
+<s_inf>after the -te form of a verb</s_inf>
+<gloss>to try ...</gloss>
+<gloss>to have a go at ...</gloss>
+<gloss>to give ... a try</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&v1;</pos>
+<misc>&uk;</misc>
+<s_inf>as 〜てみると, 〜てみたら, 〜てみれば, etc.</s_inf>
+<gloss>to see (that) ...</gloss>
+<gloss>to find (that) ...</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1413240</ent_seq>
+<k_ele>
+<keb>大学</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<k_ele>
+<keb>大學</keb>
+<ke_inf>&oK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>だいがく</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>university</gloss>
+<gloss>college</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<xref>大学寮</xref>
+<misc>&hist;</misc>
+<misc>&abbr;</misc>
+<gloss>former imperial university of Japan (established under the ritsuryō system for the training of government administrators)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<xref>四書</xref>
+<gloss>the Great Learning (one of the Four Books)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1463770</ent_seq>
+<k_ele>
+<keb>日</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf03</ke_pri>
+</k_ele>
+<r_ele>
+<reb>ひ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf03</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>day</gloss>
+<gloss>days</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>sun</gloss>
+<gloss>sunshine</gloss>
+<gloss>sunlight</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>(the) day</gloss>
+<gloss>daytime</gloss>
+<gloss>daylight</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>date</gloss>
+<gloss>deadline</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>(past) days</gloss>
+<gloss>time (e.g. of one's childhood)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<s_inf>as 〜した日には, 〜と来た日には, etc.</s_inf>
+<gloss>case (esp. unfortunate)</gloss>
+<gloss>event</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1333070</ent_seq>
+<k_ele>
+<keb>習う</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf42</ke_pri>
+</k_ele>
+<r_ele>
+<reb>ならう</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news2</re_pri>
+<re_pri>nf42</re_pri>
+</r_ele>
+<sense>
+<pos>&v5u;</pos>
+<pos>&vt;</pos>
+<gloss>to take lessons in</gloss>
+<gloss>to be taught</gloss>
+<gloss>to learn (from a teacher)</gloss>
+<gloss>to study (under a teacher)</gloss>
+<gloss>to get training in</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1524700</ent_seq>
+<k_ele>
+<keb>毎朝</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf11</ke_pri>
+</k_ele>
+<r_ele>
+<reb>まいあさ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf11</re_pri>
+</r_ele>
+<r_ele>
+<reb>まいちょう</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&adv;</pos>
+<gloss>every morning</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1358490</ent_seq>
+<k_ele>
+<keb>食事</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf03</ke_pri>
+</k_ele>
+<r_ele>
+<reb>しょくじ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf03</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vi;</pos>
+<gloss>meal (e.g. lunch, dinner)</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss>diet</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1358340</ent_seq>
+<k_ele>
+<keb>食べ物</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf08</ke_pri>
+</k_ele>
+<k_ele>
+<keb>食べもの</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>たべもの</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf08</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>food</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1600430</ent_seq>
+<k_ele>
+<keb>飲み物</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf20</ke_pri>
+</k_ele>
+<k_ele>
+<keb>飲物</keb>
+<ke_pri>ichi1</ke_pri>
+</k_ele>
+<k_ele>
+<keb>飲みもの</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>のみもの</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf20</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>drink</gloss>
+<gloss>beverage</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1206530</ent_seq>
+<k_ele>
+<keb>学ぶ</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf25</ke_pri>
+</k_ele>
+<k_ele>
+<keb>學ぶ</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>まなぶ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news2</re_pri>
+<re_pri>nf25</re_pri>
+</r_ele>
+<sense>
+<pos>&v5b;</pos>
+<pos>&vt;</pos>
+<gloss>to learn</gloss>
+<gloss>to study</gloss>
+<gloss>to take lessons in</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1464700</ent_seq>
+<k_ele>
+<keb>日本人</keb>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<k_ele>
+<keb>ニッポン人</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>にほんじん</reb>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<r_ele>
+<reb>にっぽんじん</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>Japanese person</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1236600</ent_seq>
+<k_ele>
+<keb>強力</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf04</ke_pri>
+</k_ele>
+<r_ele>
+<reb>きょうりょく</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf04</re_pri>
+</r_ele>
+<sense>
+<pos>&adj-na;</pos>
+<pos>&n;</pos>
+<gloss>powerful</gloss>
+<gloss>strong</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1288850</ent_seq>
+<k_ele>
+<keb>今</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf07</ke_pri>
+</k_ele>
+<r_ele>
+<reb>いま</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf07</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&adj-no;</pos>
+<pos>&adv;</pos>
+<gloss>now</gloss>
+<gloss>the present time</gloss>
+<gloss>just now</gloss>
+<gloss>soon</gloss>
+<gloss>immediately</gloss>
+</sense>
+<sense>
+<pos>&adv;</pos>
+<gloss>another</gloss>
+<gloss>more</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1523060</ent_seq>
+<k_ele>
+<keb>本当</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf02</ke_pri>
+</k_ele>
+<k_ele>
+<keb>本當</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>ほんとう</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf02</re_pri>
+</r_ele>
+<r_ele>
+<reb>ほんと</reb>
+</r_ele>
+<r_ele>
+<reb>ホントー</reb>
+<re_inf>&sk;</re_inf>
+</r_ele>
+<r_ele>
+<reb>ホント</reb>
+<re_inf>&sk;</re_inf>
+</r_ele>
+<r_ele>
+<reb>ホントウ</reb>
+<re_inf>&sk;</re_inf>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&adj-no;</pos>
+<pos>&adj-na;</pos>
+<gloss>truth</gloss>
+<gloss>reality</gloss>
+<gloss>actuality</gloss>
+<gloss>fact</gloss>
+</sense>
+<sense>
+<pos>&adj-no;</pos>
+<pos>&adj-na;</pos>
+<gloss>proper</gloss>
+<gloss>right</gloss>
+<gloss>correct</gloss>
+<gloss>official</gloss>
+</sense>
+<sense>
+<pos>&adj-no;</pos>
+<pos>&adj-na;</pos>
+<gloss>genuine</gloss>
+<gloss>authentic</gloss>
+<gloss>real</gloss>
+<gloss>natural</gloss>
+<gloss>veritable</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1240820</ent_seq>
+<k_ele>
+<keb>努める</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf06</ke_pri>
+</k_ele>
+<k_ele>
+<keb>勉める</keb>
+<ke_inf>&rK;</ke_inf>
+</k_ele>
+<k_ele>
+<keb>力める</keb>
+<ke_inf>&rK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>つとめる</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf06</re_pri>
+</r_ele>
+<sense>
+<pos>&v1;</pos>
+<pos>&vi;</pos>
+<gloss>to endeavor (to do)</gloss>
+<gloss>to endeavour</gloss>
+<gloss>to try hard</gloss>
+<gloss>to work hard</gloss>
+<gloss>to strive</gloss>
+<gloss>to make an effort</gloss>
+<gloss>to exert oneself</gloss>
+<gloss>to devote oneself</gloss>
+<gloss>to be committed (to doing)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1236200</ent_seq>
+<k_ele>
+<keb>強化</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf01</ke_pri>
+</k_ele>
+<r_ele>
+<reb>きょうか</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf01</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vt;</pos>
+<gloss>strengthening</gloss>
+<gloss>intensifying</gloss>
+<gloss>reinforcement</gloss>
+<gloss>enhancement</gloss>
+<gloss>solidification</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vt;</pos>
+<field>&psych;</field>
+<gloss>reinforcement</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1259440</ent_seq>
+<k_ele>
+<keb>見学</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf08</ke_pri>
+</k_ele>
+<r_ele>
+<reb>けんがく</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf08</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vt;</pos>
+<pos>&vi;</pos>
+<gloss>inspection</gloss>
+<gloss>study by observation</gloss>
+<gloss>field trip</gloss>
+<gloss>tour</gloss>
+<gloss>review</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<pos>&vs;</pos>
+<pos>&vt;</pos>
+<pos>&vi;</pos>
+<gloss>sitting out (e.g. PE class)</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2028990</ent_seq>
+<r_ele>
+<reb>に</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates place or time</s_inf>
+<gloss>at</gloss>
+<gloss>in</gloss>
+<gloss>on</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates direction</s_inf>
+<gloss>to</gloss>
+<gloss>toward</gloss>
+<gloss>into</gloss>
+<gloss>for</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates purpose</s_inf>
+<gloss>to</gloss>
+<gloss>for</gloss>
+<gloss>in order to</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates reason or cause</s_inf>
+<gloss>because of</gloss>
+<gloss>for</gloss>
+<gloss>with</gloss>
+<gloss>by</gloss>
+<gloss>due to</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>e.g. 友達～伝える</s_inf>
+<gloss>marks the target of an action</gloss>
+<gloss>marks the recipient of an action</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>as in 大人～なる</s_inf>
+<gloss>marks the outcome of a change</gloss>
+<gloss>marks the result of an action</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>として・1</xref>
+<gloss>as (i.e. in the role of; e.g. as a teacher, as a gift)</gloss>
+<gloss>for (as in "in return for")</gloss>
+<gloss>on (i.e. on the occasion of)</gloss>
+<gloss>from (e.g. the perspective of)</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates place of departure or origin of action</s_inf>
+<gloss>by</gloss>
+<gloss>from</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>per</gloss>
+<gloss>in</gloss>
+<gloss>for</gloss>
+<gloss>a (as in "once a month")</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>marks the thing being compared to, or taken as a basis</s_inf>
+<gloss>with</gloss>
+<gloss>to</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates relation or domain</s_inf>
+<gloss>concerning</gloss>
+<gloss>regarding</gloss>
+<gloss>on (as in "knowledgeable on")</gloss>
+<gloss>in</gloss>
+<gloss>for (as in "suitable for")</gloss>
+<gloss>as for</gloss>
+<gloss>about</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>ずに</xref>
+<xref>一足飛びに</xref>
+<s_inf>e.g. ず～, 仰向け～, 一足飛び～</s_inf>
+<gloss>indicates manner of action</gloss>
+<gloss>indicates a state</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>で・3</xref>
+<s_inf>indicates means of action</s_inf>
+<gloss>by</gloss>
+<gloss>with</gloss>
+<gloss>using</gloss>
+<gloss>via</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>as ～する (or ～決める)</s_inf>
+<gloss>marks the item of a decision</gloss>
+<gloss>marks the thing being decided on</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>ご覧になる・1</xref>
+<xref>お見えになる</xref>
+<s_inf>after a noun or the -masu stem of a verb; as（お／ご）...～なる</s_inf>
+<gloss>forms a honorific verb</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>after the -masu stem of a verb, followed by the same verb</s_inf>
+<gloss>indicates that an action is happening intensively</gloss>
+<gloss>emphaticizes an action</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>as ...に...（に）etc.</s_inf>
+<gloss>and</gloss>
+<gloss>in addition to</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>as する～はするが, where する is any repeated verb; indicates concession</s_inf>
+<gloss>I did ..., but</gloss>
+<gloss>while it is true that ...</gloss>
+<gloss>though there may be ...</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>には・3</xref>
+<misc>&hon;</misc>
+<s_inf>as ～は, or ～も; e.g. 皆様～は</s_inf>
+<gloss>indicates respect toward the subject of the sentence</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<xref>で・1</xref>
+<misc>&form;</misc>
+<s_inf>indicates location of action</s_inf>
+<gloss>at</gloss>
+<gloss>in</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<pos>&conj;</pos>
+<s_inf>as する～できない or しよう～もできない, where する is any repeated verb; e.g. 泣く～泣けない or 泣こう～も泣けない</s_inf>
+<gloss>I can't ..., even if I wanted to</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<pos>&conj;</pos>
+<s_inf>as ...（よう／う）～</s_inf>
+<gloss>although there should be ...</gloss>
+<gloss>even though one would expect ...</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<pos>&conj;</pos>
+<xref>思うに</xref>
+<xref>要するに</xref>
+<s_inf>mostly limited to set phrases in modern Japanese</s_inf>
+<gloss>when</gloss>
+<gloss>if</gloss>
+<gloss>on (e.g. reflection)</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<pos>&conj;</pos>
+<xref>のに・1</xref>
+<s_inf>dated or dialectal</s_inf>
+<gloss>although</gloss>
+<gloss>despite</gloss>
+<gloss>even though</gloss>
+<gloss>and yet</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<pos>&conj;</pos>
+<misc>&arch;</misc>
+<gloss>because</gloss>
+<gloss>as</gloss>
+<gloss>since</gloss>
+<gloss>so</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1375610</ent_seq>
+<k_ele>
+<keb>成る</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news2</ke_pri>
+<ke_pri>nf34</ke_pri>
+</k_ele>
+<k_ele>
+<keb>為る</keb>
+<ke_inf>&rK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>なる</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news2</re_pri>
+<re_pri>nf34</re_pri>
+</r_ele>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to become</gloss>
+<gloss>to get</gloss>
+<gloss>to grow</gloss>
+<gloss>to turn</gloss>
+<gloss>to reach</gloss>
+<gloss>to attain</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to result in</gloss>
+<gloss>to turn out</gloss>
+<gloss>to end up</gloss>
+<gloss>to prove (to be)</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<s_inf>as ...からなる or ...よりなる</s_inf>
+<gloss>to consist of</gloss>
+<gloss>to be composed of</gloss>
+<gloss>to be made up of</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to be completed</gloss>
+<gloss>to be realized</gloss>
+<gloss>to succeed</gloss>
+<gloss>to be attained</gloss>
+<gloss>to be accomplished</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to change (into)</gloss>
+<gloss>to turn (into)</gloss>
+<gloss>to transform</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to come (to do)</gloss>
+<gloss>to begin (to do)</gloss>
+<gloss>to grow (to do)</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to come to</gloss>
+<gloss>to amount to</gloss>
+<gloss>to add up to</gloss>
+<gloss>to make</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to play (the part of)</gloss>
+<gloss>to act as</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to be used for</gloss>
+<gloss>to be useful for</gloss>
+<gloss>to serve as</gloss>
+</sense>
+<sense>
+<pos>&v5r;</pos>
+<pos>&vi;</pos>
+<field>&shogi;</field>
+<gloss>to be promoted</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&v5r;</pos>
+<misc>&hon;</misc>
+<misc>&uk;</misc>
+<s_inf>as お + -masu stem + になる, or ご + noun + になる</s_inf>
+<gloss>to do ...</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2028930</ent_seq>
+<r_ele>
+<reb>が</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<r_ele>
+<reb>ヶ</reb>
+<re_inf>&sk;</re_inf>
+</r_ele>
+<r_ele>
+<reb>ケ</reb>
+<re_inf>&sk;</re_inf>
+</r_ele>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates the subject of a sentence</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>literary in modern Japanese; usu. written as ヶ in place names</s_inf>
+<gloss>indicates possession</gloss>
+</sense>
+<sense>
+<pos>&conj;</pos>
+<pos>&prt;</pos>
+<gloss>but</gloss>
+<gloss>however</gloss>
+<gloss>(and) yet</gloss>
+<gloss>though</gloss>
+<gloss>although</gloss>
+<gloss>while</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>and</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>used after an introductory remark or explanation</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>after the volitional or -まい form of a verb</s_inf>
+<gloss>regardless of ...</gloss>
+<gloss>whether ... (or not)</gloss>
+<gloss>no matter ...</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<gloss>indicates a desire or hope</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>at sentence end</s_inf>
+<gloss>softens a statement</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>at sentence end</s_inf>
+<gloss>indicates doubt</gloss>
+</sense>
+<sense>
+<pos>&prt;</pos>
+<s_inf>after a noun at the end of an interjection</s_inf>
+<gloss>indicates scorn</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2029000</ent_seq>
+<r_ele>
+<reb>へ</reb>
+<re_pri>spec1</re_pri>
+</r_ele>
+<r_ele>
+<reb>ェ</reb>
+<re_inf>&rk;</re_inf>
+</r_ele>
+<sense>
+<pos>&prt;</pos>
+<s_inf>indicates direction or goal; pronounced え in modern Japanese; occ. written as 江</s_inf>
+<gloss>to</gloss>
+<gloss>towards</gloss>
+<gloss>for</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>2654250</ent_seq>
+<r_ele>
+<reb>た</reb>
+</r_ele>
+<r_ele>
+<reb>だ</reb>
+</r_ele>
+<sense>
+<pos>&aux-v;</pos>
+<s_inf>だ after certain verb forms; indicates past or completed action</s_inf>
+<gloss>did</gloss>
+<gloss>(have) done</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<s_inf>indicates mild imperative</s_inf>
+<gloss>(please) do</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1260670</ent_seq>
+<k_ele>
+<keb>漢字</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf12</ke_pri>
+</k_ele>
+<r_ele>
+<reb>かんじ</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf12</re_pri>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>kanji</gloss>
+<gloss>Chinese characters</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1264630</ent_seq>
+<k_ele>
+<keb>国字</keb>
+</k_ele>
+<r_ele>
+<reb>こくじ</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<gloss>kokuji</gloss>
+<gloss>kanji created in Japan</gloss>
+</sense>
+</entry>
+</JMdict>

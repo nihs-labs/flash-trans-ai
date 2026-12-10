@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Main window, region selector overlays, the region frame, the floating result window and the overlay (SPEC-007) (no opener permission: links go through the open_external command, SPEC-027 AC-027-41)",
+  "windows": [
+    "main",
+    "selector-*",
+    "region-frame",
+    "region-toolbar",
+    "region-context-button",
+    "region-context-popup",
+    "region-tooltip",
+    "result-float",
+    "region-overlay"
+  ],
+  "permissions": [
+    "core:default"
+  ]
+}

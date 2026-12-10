@@ -1,0 +1,7 @@
+{
+  "_comment": "KHOÁ TEST CÔNG KHAI — chỉ dùng cho test hợp đồng (SPEC-024 AC-024-31). Tuyệt đối không dùng để ký dữ liệu thật.",
+  "key_id": "contract-test",
+  "public_b64": "sDz0sn+Vt3NAUTe0LpGOEabuF8ySESpYVFY4jAEERWc=",
+  "seed_ascii": "flashtrans-contract-test-seed-01",
+  "seed_b64": "Zmxhc2h0cmFucy1jb250cmFjdC10ZXN0LXNlZWQtMDE="
+}

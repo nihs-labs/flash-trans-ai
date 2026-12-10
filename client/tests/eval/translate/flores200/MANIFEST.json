@@ -1,0 +1,8 @@
+{
+  "_comment": "sha256 of each data file: detects edits that would move the measured baseline (SPEC-023 AC-023-20).",
+  "files": {
+    "eng_Latn.devtest.100.txt": "8b4aabf33876c40ef5ca471ee6c86cf2aec95125b2ba9ab64a1786ebc51c9eca",
+    "jpn_Jpan.devtest.100.txt": "a77951aabe812004eac1839296acfc08a9720a88ffcd3feae3c5df529780c69e",
+    "vie_Latn.devtest.100.txt": "048595964866c660ab0aea8b8fe9a545dc88be38fca89ce8308a4ab1f5068365"
+  }
+}

@@ -1,0 +1,2 @@
+You found a Rusty Key!
+Press A to continue.

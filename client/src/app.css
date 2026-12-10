@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "./lib/design/tokens.css";
+
+/* Be Vietnam Pro, bundled (no network): latin + vietnamese subsets only (NFR-011-01). */
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/latin-500.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+@import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+@import "@fontsource/be-vietnam-pro/latin-700.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-700.css";
+
+@theme {
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* SPEC-030 AC-030-40: with a Japanese UI the system Japanese fonts (--font-jp) come
+   before Be Vietnam Pro. No Japanese font file is bundled. */
+:root:lang(ja) body {
+  font-family: var(--font-jp), "Be Vietnam Pro", sans-serif;
+}
+
+/* Overlay windows (selector, frame) are transparent. */
+body.transparent {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 8px;
+}
+
+.jp {
+  font-family: var(--font-jp);
+}
+
+/* Shared controls */
+.btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.btn:hover {
+  background: var(--surface-2);
+  border-color: var(--muted);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.btn.primary {
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  border-color: var(--primary-bg);
+}
+.btn.primary:hover {
+  filter: brightness(1.1);
+}
+.btn.danger {
+  color: var(--rose);
+}
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tag.lang {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.tag.rec {
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+}
+.tag.warn {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+.tag.use {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+.tag.neutral {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.kbd {
+  display: inline-flex;
+  gap: 4px;
+}
+.kbd kbd {
+  font: inherit;
+  font-size: 11px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 1px 6px;
+  color: var(--ink-2);
+  background: var(--surface-2);
+}
+
+.alert {
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  border: 1px solid;
+}
+.alert.error {
+  background: var(--rose-soft);
+  color: var(--rose-ink);
+  border-color: color-mix(in srgb, var(--rose) 40%, transparent);
+}
+.alert.warn {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-color: color-mix(in srgb, var(--amber) 45%, transparent);
+}
+
+.page {
+  padding: 28px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 980px;
+}
+.page h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.sub {
+  color: var(--ink-2);
+  margin: 4px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* SPEC-028: text utilities. Identifier labels are cut with an ellipsis and carry a `title`;
+   messages and content wrap (never cut). */
+.truncate-id {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wrap-any,
+.alert {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* SPEC-028: page padding per tier (thresholds in lib/design/breakpoints.ts). */
+.page {
+  min-width: 0;
+}
+@media (max-width: 899.98px) {
+  .page {
+    padding: 24px 24px 32px;
+  }
+}
+@media (max-width: 639.98px) {
+  .page {
+    padding: 16px 16px 24px;
+    gap: 16px;
+  }
+  .page h1 {
+    font-size: 22px;
+  }
+}
+
+/* Selects with the shared `.box` look (Settings, History, Network, Compute device, Dev):
+   WebKit on macOS paints no box-shadow on a native select, so the focus ring (AC-011-08)
+   would be missing. appearance: none + a self-drawn arrow, like MeaningLangSelect.
+   `.box.box` beats the scoped `.box` rules of the components (padding, background). */
+select.box.box {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 15px) 50%,
+    calc(100% - 10px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}

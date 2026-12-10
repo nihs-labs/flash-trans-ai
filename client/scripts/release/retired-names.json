@@ -1,0 +1,11 @@
+{
+  "_comment": "SPEC-056 AC-056-09: ten bien build / host / duong dan cua thoi co server. Khong tham chieu o noi khac trong ma nguon; test can chuoi nay doc tu day. Bo quet bo qua dung tep nay.",
+  "env": [
+    "FLASHTRANS_API_URL",
+    "FLASHTRANS_CONTENT_BASE",
+    "FLASHTRANS_DOWNLOAD_URL",
+    "FLASHTRANS_CONTENT_HOSTS"
+  ],
+  "hosts": ["flashtrans.app", "api.flashtrans.app", "dl.flashtrans.app", "models.flashtrans.app"],
+  "paths": ["/v1/app/", "/v1/models/catalog", "/v1/reports"]
+}

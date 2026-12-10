@@ -1,0 +1,471 @@
+{
+  "schema": 2,
+  "generated_at": "2026-12-10T05:10:42Z",
+  "commit": "39eb63ddbe64a1e99be45203a27c5c3b29cdb123",
+  "machine": {
+    "cpu": "Apple M1",
+    "physical_cores": 8,
+    "ram_mb": 16384,
+    "os": "Darwin 26.6.2"
+  },
+  "llama_server": "b12551",
+  "sandbox": "macos_seatbelt",
+  "models": [
+    {
+      "id": "qwen3-1.7b-q4km",
+      "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+      "size": 1107409472
+    },
+    {
+      "id": "qwen3-4b-2507-q4km",
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+      "size": 2497281120
+    },
+    {
+      "id": "hy-mt2-1.8b-q4km",
+      "sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+      "size": 1133080448
+    }
+  ],
+  "inputs_sha256": {
+    "scripts/fetch-llama.sh": "d8698452f6478c4fa13d32819daeaf964085ddc5d3f360b0710f728573809556",
+    "src-tauri/resources/model-catalog.json": "7772644518359a9b9cde6089385d47eb0eae7c8397cda5c39fabbf8bea5c6f8b",
+    "src-tauri/src/translate/postprocess.rs": "ad2c36a33a086c9b1e7546d68422e921c399127681ba0474ebfe0b4fa881f44f",
+    "src-tauri/src/translate/prompt.rs": "464e86fedf09d9166d2e014d77ed9a2b24f6f52dd7bbed38be6b8451deb4c966",
+    "tests/eval/thresholds.json#ocr+translate": "eb8ec4d93118c10c0566622ac5c03b9cede493cdc6f2493eb578f90f717dcb29",
+    "tests/eval/translate/fixtures/chrf-sacrebleu.json": "e8ca672faea2082712ff012fa4274affdec1e7b25ad4d433e8951e15b7ff3918",
+    "tests/eval/translate/flores200/MANIFEST.json": "c04bb10a6b00a76420af952003427dea577222e5daa2ca0bfba1fb441b82cf1d",
+    "tests/eval/translate/flores200/eng_Latn.devtest.100.txt": "8b4aabf33876c40ef5ca471ee6c86cf2aec95125b2ba9ab64a1786ebc51c9eca",
+    "tests/eval/translate/flores200/jpn_Jpan.devtest.100.txt": "a77951aabe812004eac1839296acfc08a9720a88ffcd3feae3c5df529780c69e",
+    "tests/eval/translate/flores200/vie_Latn.devtest.100.txt": "048595964866c660ab0aea8b8fe9a545dc88be38fca89ce8308a4ab1f5068365",
+    "tests/eval/translate/short/short.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "partial": false,
+  "cancelled": false,
+  "duration_s": 6374.527820458,
+  "notes": ["bộ câu ngắn chưa có (khung, chờ người viết/duyệt): chưa đo, chưa có chrf_min_short"],
+  "rows": [
+    {
+      "kind": "ocr",
+      "model": "vision",
+      "set": "ocr",
+      "dir": "vi",
+      "status": "PASS",
+      "metric": "cer_pct",
+      "value": 0.0,
+      "threshold": 3.0,
+      "delta": -3.0,
+      "n": 4,
+      "unclean": {},
+      "p50_ms": null,
+      "p95_ms": null,
+      "rss_peak_mb": null,
+      "note": "CER trung bình 0.00% (tối đa 3.00%)"
+    },
+    {
+      "kind": "ocr",
+      "model": "vision",
+      "set": "ocr",
+      "dir": "en",
+      "status": "PASS",
+      "metric": "cer_pct",
+      "value": 0.0,
+      "threshold": 3.0,
+      "delta": -3.0,
+      "n": 4,
+      "unclean": {},
+      "p50_ms": null,
+      "p95_ms": null,
+      "rss_peak_mb": null,
+      "note": "CER trung bình 0.00% (tối đa 3.00%)"
+    },
+    {
+      "kind": "ocr",
+      "model": "vision",
+      "set": "ocr",
+      "dir": "ja",
+      "status": "PASS",
+      "metric": "cer_pct",
+      "value": 0.0,
+      "threshold": 3.0,
+      "delta": -3.0,
+      "n": 4,
+      "unclean": {},
+      "p50_ms": null,
+      "p95_ms": null,
+      "rss_peak_mb": null,
+      "note": "CER trung bình 0.00% (tối đa 3.00%)"
+    },
+    {
+      "kind": "ocr",
+      "model": "windows",
+      "set": "ocr",
+      "dir": "*",
+      "status": "SKIP",
+      "metric": "cer_pct",
+      "value": null,
+      "threshold": null,
+      "delta": null,
+      "n": 0,
+      "unclean": {},
+      "p50_ms": null,
+      "p95_ms": null,
+      "rss_peak_mb": null,
+      "note": "không hỗ trợ trên hệ điều hành này"
+    },
+    {
+      "kind": "ocr",
+      "model": "paddleocr",
+      "set": "ocr",
+      "dir": "*",
+      "status": "SKIP",
+      "metric": "cer_pct",
+      "value": null,
+      "threshold": null,
+      "delta": null,
+      "n": 0,
+      "unclean": {},
+      "p50_ms": null,
+      "p95_ms": null,
+      "rss_peak_mb": null,
+      "note": "chưa tải model PaddleOCR (Thư viện trong app)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-1.7b-q4km",
+      "set": "flores200",
+      "dir": "ja-vi",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 38.880181356828764,
+      "threshold": 35.4,
+      "delta": 3.4801813568287656,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 7
+      },
+      "p50_ms": 3050,
+      "p95_ms": 6042,
+      "rss_peak_mb": 1548,
+      "note": "chrF 38.9 (tối thiểu 35.4)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-1.7b-q4km",
+      "set": "flores200",
+      "dir": "vi-ja",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 23.530903544762417,
+      "threshold": 19.5,
+      "delta": 4.030903544762417,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 1
+      },
+      "p50_ms": 3148,
+      "p95_ms": 5072,
+      "rss_peak_mb": 1453,
+      "note": "chrF 23.5 (tối thiểu 19.5)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-1.7b-q4km",
+      "set": "flores200",
+      "dir": "en-vi",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 50.822546297205776,
+      "threshold": 47.4,
+      "delta": 3.422546297205777,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 1
+      },
+      "p50_ms": 2861,
+      "p95_ms": 4973,
+      "rss_peak_mb": 1363,
+      "note": "chrF 50.8 (tối thiểu 47.4)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-1.7b-q4km",
+      "set": "flores200",
+      "dir": "vi-en",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 57.8544843316888,
+      "threshold": 54.9,
+      "delta": 2.9544843316888034,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 3
+      },
+      "p50_ms": 2356,
+      "p95_ms": 3793,
+      "rss_peak_mb": 1336,
+      "note": "chrF 57.9 (tối thiểu 54.9)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-1.7b-q4km",
+      "set": "flores200",
+      "dir": "ja-en",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 50.38495532423764,
+      "threshold": 47.7,
+      "delta": 2.6849553242376345,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 15
+      },
+      "p50_ms": 2343,
+      "p95_ms": 4186,
+      "rss_peak_mb": 1300,
+      "note": "chrF 50.4 (tối thiểu 47.7)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-1.7b-q4km",
+      "set": "flores200",
+      "dir": "en-ja",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 26.868062619694925,
+      "threshold": 23.7,
+      "delta": 3.1680626196949255,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 2
+      },
+      "p50_ms": 3063,
+      "p95_ms": 5079,
+      "rss_peak_mb": 1280,
+      "note": "chrF 26.9 (tối thiểu 23.7)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-4b-2507-q4km",
+      "set": "flores200",
+      "dir": "ja-vi",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 45.53380324271968,
+      "threshold": 42.9,
+      "delta": 2.6338032427196794,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 7
+      },
+      "p50_ms": 4892,
+      "p95_ms": 9933,
+      "rss_peak_mb": 2791,
+      "note": "chrF 45.5 (tối thiểu 42.9)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-4b-2507-q4km",
+      "set": "flores200",
+      "dir": "vi-ja",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 29.66881338576891,
+      "threshold": 26.7,
+      "delta": 2.968813385768911,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 1
+      },
+      "p50_ms": 5214,
+      "p95_ms": 8441,
+      "rss_peak_mb": 2908,
+      "note": "chrF 29.7 (tối thiểu 26.7)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-4b-2507-q4km",
+      "set": "flores200",
+      "dir": "en-vi",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 56.51257800613446,
+      "threshold": 53.6,
+      "delta": 2.91257800613446,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 1
+      },
+      "p50_ms": 4783,
+      "p95_ms": 7943,
+      "rss_peak_mb": 2647,
+      "note": "chrF 56.5 (tối thiểu 53.6)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-4b-2507-q4km",
+      "set": "flores200",
+      "dir": "vi-en",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 62.851215699753986,
+      "threshold": 60.1,
+      "delta": 2.7512156997539847,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 4
+      },
+      "p50_ms": 3735,
+      "p95_ms": 5781,
+      "rss_peak_mb": 2649,
+      "note": "chrF 62.9 (tối thiểu 60.1)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-4b-2507-q4km",
+      "set": "flores200",
+      "dir": "ja-en",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 57.78457926604921,
+      "threshold": 54.7,
+      "delta": 3.0845792660492037,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 13
+      },
+      "p50_ms": 3671,
+      "p95_ms": 6100,
+      "rss_peak_mb": 2648,
+      "note": "chrF 57.8 (tối thiểu 54.7)"
+    },
+    {
+      "kind": "translate",
+      "model": "qwen3-4b-2507-q4km",
+      "set": "flores200",
+      "dir": "en-ja",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 34.68729624006115,
+      "threshold": 32.1,
+      "delta": 2.58729624006115,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 2
+      },
+      "p50_ms": 4934,
+      "p95_ms": 8602,
+      "rss_peak_mb": 2655,
+      "note": "chrF 34.7 (tối thiểu 32.1)"
+    },
+    {
+      "kind": "translate",
+      "model": "hy-mt2-1.8b-q4km",
+      "set": "flores200",
+      "dir": "ja-vi",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 47.43015836103396,
+      "threshold": 44.4,
+      "delta": 3.030158361033962,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 8
+      },
+      "p50_ms": 3210,
+      "p95_ms": 5795,
+      "rss_peak_mb": 1664,
+      "note": "chrF 47.4 (tối thiểu 44.4)"
+    },
+    {
+      "kind": "translate",
+      "model": "hy-mt2-1.8b-q4km",
+      "set": "flores200",
+      "dir": "vi-ja",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 34.06406454893901,
+      "threshold": 31.0,
+      "delta": 3.064064548939008,
+      "n": 100,
+      "unclean": {},
+      "p50_ms": 2826,
+      "p95_ms": 4636,
+      "rss_peak_mb": 2053,
+      "note": "chrF 34.1 (tối thiểu 31.0)"
+    },
+    {
+      "kind": "translate",
+      "model": "hy-mt2-1.8b-q4km",
+      "set": "flores200",
+      "dir": "en-vi",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 57.48656502568007,
+      "threshold": 54.4,
+      "delta": 3.0865650256800734,
+      "n": 100,
+      "unclean": {},
+      "p50_ms": 2838,
+      "p95_ms": 5101,
+      "rss_peak_mb": 2339,
+      "note": "chrF 57.5 (tối thiểu 54.4)"
+    },
+    {
+      "kind": "translate",
+      "model": "hy-mt2-1.8b-q4km",
+      "set": "flores200",
+      "dir": "vi-en",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 61.0328781264004,
+      "threshold": 58.0,
+      "delta": 3.032878126400398,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 3
+      },
+      "p50_ms": 1936,
+      "p95_ms": 3135,
+      "rss_peak_mb": 2643,
+      "note": "chrF 61.0 (tối thiểu 58.0)"
+    },
+    {
+      "kind": "translate",
+      "model": "hy-mt2-1.8b-q4km",
+      "set": "flores200",
+      "dir": "ja-en",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 56.075934023639206,
+      "threshold": 53.0,
+      "delta": 3.0759340236392063,
+      "n": 100,
+      "unclean": {
+        "digits_lost": 9
+      },
+      "p50_ms": 1991,
+      "p95_ms": 3257,
+      "rss_peak_mb": 2941,
+      "note": "chrF 56.1 (tối thiểu 53.0)"
+    },
+    {
+      "kind": "translate",
+      "model": "hy-mt2-1.8b-q4km",
+      "set": "flores200",
+      "dir": "en-ja",
+      "status": "PASS",
+      "metric": "chrf",
+      "value": 41.201166438555376,
+      "threshold": 38.2,
+      "delta": 3.001166438555373,
+      "n": 100,
+      "unclean": {},
+      "p50_ms": 2752,
+      "p95_ms": 5265,
+      "rss_peak_mb": 3156,
+      "note": "chrF 41.2 (tối thiểu 38.2)"
+    }
+  ],
+  "pass": true
+}

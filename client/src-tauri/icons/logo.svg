@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="9" fill="#14100d"/>
+  <path d="M8 15V10a2 2 0 0 1 2-2h5M25 8h5a2 2 0 0 1 2 2v5M32 25v5a2 2 0 0 1-2 2h-5M15 32h-5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f27a1e" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M12.5 26.5l4-11 4 11M13.9 22.6h5.2" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="27.2" y="22.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f27a1e" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, Noto Sans JP, sans-serif">あ</text>
+</svg>

@@ -1,0 +1,4 @@
+{
+  "_comment": "SPEC-055 danh sách cho phép A của bộ quét no-license.test.mjs. Mỗi mục {pattern, path, reason, group}; group chỉ là data-license (giấy phép dữ liệu từ điển CC BY-SA) hoặc model-license (giấy phép của model). Dự kiến 0 mục miễn một mẫu cấm P; mục không còn khớp chỗ nào thì test đỏ.",
+  "entries": []
+}

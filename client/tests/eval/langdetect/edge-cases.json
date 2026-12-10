@@ -1,0 +1,20 @@
+{
+  "_comment": "SPEC-036 Q12: ca biên của detect_lang (luật AC-003-07, không đổi). `detected` là kết quả hiện tại, `ideal` là ngôn ngữ người đọc thấy; chỗ khác nhau là giới hạn đã biết (theo dõi, không chặn CI). Khối trộn ja/vi/en cho thấy quyết định theo từng khối (AC-036-02).",
+  "cases": [
+    { "text": "Xin chao", "detected": "en", "ideal": "vi", "note": "tiếng Việt không dấu" },
+    { "text": "Café", "detected": "vi", "ideal": "en", "note": "dấu sắc bị coi là tiếng Việt" },
+    { "text": "résumé", "detected": "vi", "ideal": "en", "note": "dấu sắc" },
+    { "text": "hôtel", "detected": "vi", "ideal": "fr", "note": "ô bị coi là tiếng Việt (giới hạn đã biết)" },
+    {
+      "text": "Tôi",
+      "detected": "vi",
+      "ideal": "vi",
+      "note": "â ê ô chỉ tiếng Việt dùng (SPEC-003 sửa theo review SPEC-036)"
+    },
+    { "text": "Tôi đi học", "detected": "vi", "ideal": "vi" },
+    { "text": "Save (保存)", "detected": "en", "ideal": "en", "note": "Latin + chữ Hán, không kana" },
+    { "text": "保存", "detected": "ja", "ideal": "ja", "note": "chỉ chữ Hán coi là ja" },
+    { "text": "12:30", "detected": null, "ideal": null, "note": "không có chữ cái: giữ nguyên" }
+  ],
+  "mixed_blocks": [["今日はいい天気です", "Xin chào các bạn", "Press A to continue"]]
+}

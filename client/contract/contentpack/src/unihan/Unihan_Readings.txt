@@ -1,0 +1,105 @@
+# Unihan_Readings.txt
+# Date: 2025-07-24 00:00:00 GMT [KL]
+# Unicode Version 17.0.0
+#
+# Unicode Character Database
+# © 2025 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see https://www.unicode.org/reports/tr38/
+#
+# This file contains data on the following fields from the Unihan database:
+U+4EBA	kDefinition	man; people; mankind; someone else
+U+4EBA	kJapanese	ジン ニン ひと
+U+4EBA	kMandarin	rén
+U+4EBA	kVietnamese	nhân
+U+4ECA	kDefinition	now, today, modern era
+U+4ECA	kJapanese	コン キン いま
+U+4ECA	kMandarin	jīn
+U+4ECA	kVietnamese	kim
+U+4F1A	kDefinition	assemble, meet together; meeting
+U+4F1A	kJapanese	カイ エ カツ あう え
+U+4F1A	kMandarin	huì
+U+4F1A	kVietnamese	hội
+U+5148	kDefinition	first, former, previous
+U+5148	kJapanese	セン さき さきんずる まず
+U+5148	kMandarin	xiān
+U+5148	kVietnamese	tiên
+U+52C9	kDefinition	endeavor, make effort; urge
+U+52C9	kJapanese	ベン メン つとめる はげます
+U+52C9	kMandarin	miǎn
+U+52C9	kVietnamese	miễn
+U+570B	kDefinition	nation, country, nation-state
+U+570B	kJapanese	コク くに
+U+570B	kMandarin	guó
+U+570B	kVietnamese	quốc
+U+5927	kDefinition	big, great, vast, large, high
+U+5927	kJapanese	ダイ タイ タ ダ おお おおきい おおいに はなはだ
+U+5927	kMandarin	dà
+U+5927	kVietnamese	đại
+U+5B66	kDefinition	learning, knowledge; school
+U+5B66	kJapanese	ガク カク コウ キョウ まなぶ おしえる
+U+5B66	kMandarin	xué
+U+5B78	kDefinition	learning, knowledge; school
+U+5B78	kJapanese	ガク カク コウ キョウ まなぶ
+U+5B78	kMandarin	xué
+U+5B78	kVietnamese	học
+U+5F37	kDefinition	strong, powerful, energetic
+U+5F37	kJapanese	キョウ ゴウ コウ つよい つよまる つよめる しいる こわい あながち
+U+5F37	kMandarin	qiáng
+U+5F37	kVietnamese	càng
+U+65E5	kDefinition	sun; day; daytime
+U+65E5	kJapanese	ニチ ジツ ジョク ニキ ひ か ひび
+U+65E5	kMandarin	rì
+U+65E5	kVietnamese	nhật
+U+672C	kDefinition	root, origin, source; basis
+U+672C	kJapanese	ホン もと
+U+672C	kMandarin	běn
+U+672C	kVietnamese	bản
+U+6821	kDefinition	school; military field officer
+U+6821	kJapanese	コウ キョウ ギョウ くらべる
+U+6821	kMandarin	xiào
+U+6821	kVietnamese	chò giâu hiệu
+U+6BCE	kDefinition	every
+U+6BCE	kJapanese	マイ バイ ごと ごとに つね つねに
+U+6BCE	kMandarin	měi
+U+6BCF	kDefinition	every, each
+U+6BCF	kJapanese	マイ バイ メ つね
+U+6BCF	kMandarin	měi
+U+6BCF	kVietnamese	hỏi mỏi mọi mỗi mủ mủi mũi
+U+6C34	kDefinition	water, liquid, lotion, juice
+U+6C34	kJapanese	スイ みず かわ
+U+6C34	kMandarin	shuǐ
+U+6C34	kVietnamese	thuỷ
+U+751F	kDefinition	life, living, lifetime; birth
+U+751F	kJapanese	セイ ショウ ソウ いきる いかす いける うまれる うむ おう はえる はやす き なま うぶ
+U+751F	kMandarin	shēng
+U+751F	kVietnamese	sinh
+U+79C1	kDefinition	private, personal; secret
+U+79C1	kJapanese	シ わたくし ひそかに わたし
+U+79C1	kMandarin	sī
+U+79C1	kVietnamese	tư
+U+7FD2	kDefinition	practice; flapping wings
+U+7FD2	kJapanese	シュウ ジュウ ならう ならい
+U+7FD2	kMandarin	xí
+U+7FD2	kVietnamese	tập
+U+884C	kDefinition	go; walk; move, travel; circulate; Kangxi radical 144
+U+884C	kJapanese	コウ ギョウ アン ゴウ カン ガン いく ゆく おこなう まさに みち めぐる やる ゆくゆく
+U+884C	kMandarin	xíng
+U+884C	kVietnamese	hàng
+U+898B	kDefinition	see, observe, behold; perceive; Kangxi radical 147
+U+898B	kJapanese	ケン ゲン カン みる みえる みせる あらわれる まみえる
+U+898B	kMandarin	jiàn
+U+898B	kVietnamese	kiến
+U+8A9E	kDefinition	language, words; saying, expression
+U+8A9E	kJapanese	ゴ ギョ かたる かたらう ことば つげる
+U+8A9E	kMandarin	yǔ
+U+8A9E	kVietnamese	ngữ
+U+98DF	kDefinition	eat; meal; food; Kangxi radical 184
+U+98DF	kJapanese	ショク ジキ シ ジ イ くう くらう たべる めし
+U+98DF	kMandarin	shí
+U+98F2	kDefinition	drink; swallow; kind of drink
+U+98F2	kJapanese	イン オン のむ
+U+98F2	kMandarin	yǐn
+U+98F2	kVietnamese	ẩm

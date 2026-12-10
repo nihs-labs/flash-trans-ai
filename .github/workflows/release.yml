@@ -1,0 +1,319 @@
+# Phát hành FlashTransAI từ repo công khai (SPEC-056 §4.7, ADR-023 §6). Đặt tại .github/workflows/release.yml.
+#
+# Kích hoạt:
+#   * push tag `v*`        : build 4 nền tảng, kiểm, tạo GitHub Release.
+#       - `v<x.y.z>`           : release NHÁP; environment `release` (người duyệt = chủ repo) ở job build; công bố bằng
+#                                `workflow_dispatch` mode=publish trên ref tag (duyệt lần 2 = "go").
+#       - `v<x.y.z>-rc.<n>`    : QUYẾT ĐỊNH ĐÃ GHI (user ủy quyền): công bố thẳng dạng prerelease, không nháp, không duyệt
+#                                (environment `release-rc`, không bảo vệ), không đụng release `manifests`.
+#   * workflow_dispatch    : mode=dry-run (mặc định; ref bất kỳ; KHÔNG environment, KHÔNG secret, KHÔNG tạo release) hoặc
+#                            mode=publish (ref phải là tag `v*`; environment `release`).
+#
+# Secret dùng (chỉ trong khối env:): TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD (environment `release`).
+# Thiếu TAURI_SIGNING_PRIVATE_KEY: build vẫn thành công, không tạo gói cập nhật, release đánh dấu prerelease.
+# Khoá công khai catalog + content: đọc từ client/src-tauri/resources/release-keys.json (đã commit); biến repo FLASHTRANS_CATALOG_PUBKEYS, FLASHTRANS_CONTENT_PUBKEYS (vars.*) chỉ ghi đè nếu có.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (không tạo release, không dùng bí mật) hoặc publish (công bố release nháp; chạy trên ref tag v*)"
+        required: true
+        type: choice
+        options: [dry-run, publish]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}-${{ inputs.mode || 'tag' }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    working-directory: client
+
+jobs:
+  # ---------------------------------------------------------------------------------------------
+  # verify: phiên bản, ma trận, tag nằm trên main, cấu hình (không bí mật).
+  # ---------------------------------------------------------------------------------------------
+  verify:
+    name: verify (version, main, config)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      is_rc: ${{ steps.v.outputs.is_rc }}
+      matrix: ${{ steps.m.outputs.matrix }}
+    env:
+      FLASHTRANS_CATALOG_PUBKEYS: ${{ vars.FLASHTRANS_CATALOG_PUBKEYS }}
+      FLASHTRANS_CONTENT_PUBKEYS: ${{ vars.FLASHTRANS_CONTENT_PUBKEYS }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      # AC-056-76: bước đầu tiên của job theo tag — commit của tag phải nằm trên origin/main, trước khi build / dùng secret.
+      - name: AC-056-76 tag commit must be on main
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG_COMMIT: ${{ github.sha }}
+        run: |
+          git fetch origin main
+          node scripts/release/check-tag-on-main.mjs "$TAG_COMMIT" --main origin/main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: Resolve version (tag, or tauri.conf.json for a dry-run)
+        id: v
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT" = "push" ] || [ "$MODE" = "publish" ]; then
+            case "$REF" in refs/tags/v*) ;; *) echo "✗ ref $REF không phải tag v*" >&2; exit 1 ;; esac
+            VERSION="${REF_NAME#v}"
+          else
+            VERSION="$(node -p 'require("./src-tauri/tauri.conf.json").version')"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          case "$VERSION" in *-rc.*) echo "is_rc=true" >> "$GITHUB_OUTPUT" ;; *) echo "is_rc=false" >> "$GITHUB_OUTPUT" ;; esac
+      - name: AC-056-44 build matrix (macOS arm64 + x64, Windows NSIS, Linux AppImage + deb)
+        id: m
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          MATRIX="$(node scripts/release/matrix.mjs all "$VERSION")"
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+      - name: AC-022-01 tag version equals tauri.conf.json / Cargo.toml / package.json
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: node scripts/release/check-version.mjs "$VERSION"
+      - name: AC-056-06 AC-056-18 AC-056-19 release:check (rc without updater key is a recorded decision)
+        env:
+          IS_RC: ${{ steps.v.outputs.is_rc }}
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$IS_RC" = "true" ]; then export FLASHTRANS_ALLOW_NO_UPDATER=1; fi
+          if [ "$EVENT" = "push" ]; then pnpm release:check --release; else pnpm release:check; fi
+      - name: AC-056-31 release notes exist for this version
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: node scripts/release/make-release-notes.mjs "$VERSION" --out /dev/null --body /dev/null
+
+  # ---------------------------------------------------------------------------------------------
+  # dry-run: KHÔNG environment, KHÔNG secret, KHÔNG release (AC-056-43, 47).
+  # Gói cập nhật ký bằng khoá updater DÙNG MỘT LẦN sinh trong job.
+  # ---------------------------------------------------------------------------------------------
+  dry-run:
+    name: dry-run (${{ matrix.platform }})
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.verify.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      FLASHTRANS_CATALOG_PUBKEYS: ${{ vars.FLASHTRANS_CATALOG_PUBKEYS }}
+      FLASHTRANS_CONTENT_PUBKEYS: ${{ vars.FLASHTRANS_CONTENT_PUBKEYS }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Linux system deps (WebKitGTK, AppImage)
+        if: matrix.rt == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf libdbus-1-dev pkg-config libayatana-appindicator3-dev libxdo-dev squashfs-tools
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: Rust target
+        run: rustup target add ${{ matrix.triple }}
+      - name: AC-056-47 one-time updater key pair (never leaves the job)
+        shell: bash
+        run: |
+          pnpm tauri signer generate --ci -w "$RUNNER_TEMP/dry-updater.key" -p ""
+          echo "DRY_PUBKEY=$(cat "$RUNNER_TEMP/dry-updater.key.pub")" >> "$GITHUB_ENV"
+      - name: "Build + package (updater artifacts signed with the one-time key; OS signing: none)"
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY_PATH: ${{ runner.temp }}/dry-updater.key
+        run: |
+          export TAURI_SIGNING_PRIVATE_KEY="$(cat "$TAURI_SIGNING_PRIVATE_KEY_PATH")"
+          export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
+          EXTRA="{\"plugins\":{\"updater\":{\"pubkey\":\"$DRY_PUBKEY\"}}}"
+          if [ "${{ matrix.rt }}" = "macos" ]; then
+            EXTRA="{\"plugins\":{\"updater\":{\"pubkey\":\"$DRY_PUBKEY\"}},\"bundle\":{\"macOS\":{\"signingIdentity\":\"-\",\"hardenedRuntime\":false}}}"
+          fi
+          export TAURI_EXTRA_CONFIG="$EXTRA"
+          bash scripts/release/build-bundle.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.bundles }} true
+      - name: AC-056-20 AC-056-46 inspect bundle (no TEST key), self-check, rename (unsigned names)
+        shell: bash
+        run: bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" true
+      - name: AC-056-47 report (files, sizes, sha256, one-time-key signature check) — NOT A RELEASE
+        shell: bash
+        run: |
+          mkdir -p "dist/${{ matrix.platform }}"
+          node scripts/release/dry-run-report.mjs "$VERSION" "dist/${{ matrix.platform }}" --pubkey "$DRY_PUBKEY" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Remove the one-time key
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/dry-updater.key" "$RUNNER_TEMP/dry-updater.key.pub"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dry-run-${{ matrix.platform }}-dryrun
+          path: client/dist/${{ matrix.platform }}
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------------------------
+  # build (push tag v*): ký gói cập nhật nếu có khoá; thiếu khoá => không có gói cập nhật, build vẫn xanh.
+  # `v*-rc.*` chạy ở environment không bảo vệ `release-rc` (không chờ duyệt); `v*` chờ duyệt environment `release`.
+  # ---------------------------------------------------------------------------------------------
+  build:
+    name: build (${{ matrix.platform }})
+    needs: verify
+    if: github.event_name == 'push'
+    environment: ${{ needs.verify.outputs.is_rc == 'true' && 'release-rc' || 'release' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.verify.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      FLASHTRANS_CATALOG_PUBKEYS: ${{ vars.FLASHTRANS_CATALOG_PUBKEYS }}
+      FLASHTRANS_CONTENT_PUBKEYS: ${{ vars.FLASHTRANS_CONTENT_PUBKEYS }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Linux system deps (WebKitGTK, AppImage)
+        if: matrix.rt == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf libdbus-1-dev pkg-config libayatana-appindicator3-dev libxdo-dev squashfs-tools
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: Rust target
+        run: rustup target add ${{ matrix.triple }}
+      - name: Build + package (updater key present => signed update packages; absent => none)
+        shell: bash
+        env:
+          RELEASE_SIGNING: "1"
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: bash scripts/release/build-signed.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.platform }} "$VERSION"
+      - name: AC-056-20 AC-056-46 inspect bundle (no TEST key), codesign adhoc / lipo / self-check, rename
+        shell: bash
+        run: |
+          UNSIGNED=false
+          if [ -f "$RUNNER_TEMP/unsigned-os" ]; then UNSIGNED=true; fi
+          bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" "$UNSIGNED"
+      # AC-056-74: ed25519 của từng gói với khoá công khai thật trong tauri.conf.json, TRƯỚC khi tạo release.
+      - name: AC-056-74 verify updater signatures with plugins.updater.pubkey of this commit
+        shell: bash
+        run: |
+          for sig in dist/${{ matrix.platform }}/*.sig; do
+            [ -e "$sig" ] || { echo "không có .sig (không có khoá updater): bản này không có gói cập nhật"; break; }
+            node scripts/release/verify-updater-sig.mjs "${sig%.sig}" "$sig" --conf src-tauri/tauri.conf.json
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-${{ matrix.platform }}
+          path: client/dist/${{ matrix.platform }}
+          retention-days: 14
+
+  # ---------------------------------------------------------------------------------------------
+  # release (push tag v*): gom tệp, SHA256SUMS, thân release; tạo release trên tag có sẵn.
+  #   v*       : nháp (draft); prerelease nếu không có gói cập nhật ký.
+  #   v*-rc.*  : công bố thẳng, prerelease, không "latest".
+  # Không sinh / đăng latest.json ở đây (chỉ job publish, AC-056-49). Không đụng release `manifests`.
+  # ---------------------------------------------------------------------------------------------
+  release:
+    name: release (draft, or direct prerelease for rc)
+    needs: [verify, build]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      IS_RC: ${{ needs.verify.outputs.is_rc }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: release-*
+          path: client/collected
+      - name: AC-056-45 gather release set, SHA256SUMS, release body
+        run: |
+          mkdir -p out
+          cp collected/*/* out/
+          rm -f out/signing-status.json
+          UPD=""
+          if ! ls out/*.sig >/dev/null 2>&1; then UPD="--no-updater"; fi
+          echo "NO_UPDATER_FLAG=$UPD" >> "$GITHUB_ENV"
+          node scripts/release/gather-release.mjs "$VERSION" out $UPD --body RELEASE_BODY.md
+      - name: AC-056-48 create the GitHub Release on the existing tag
+        run: |
+          FLAGS=()
+          if [ "$IS_RC" = "true" ]; then
+            # Quyết định đã ghi: rc công bố thẳng, prerelease, không "latest".
+            FLAGS=(--prerelease --latest=false)
+          else
+            FLAGS=(--draft)
+            if [ -n "$NO_UPDATER_FLAG" ]; then FLAGS+=(--prerelease); fi
+          fi
+          gh release create "v$VERSION" out/* --verify-tag "${FLAGS[@]}" --title "FlashTransAI $VERSION" --notes-file RELEASE_BODY.md
+
+  # ---------------------------------------------------------------------------------------------
+  # publish (workflow_dispatch mode=publish, ref = tag v*, environment `release`): lần duyệt thứ 2 = "go" (AC-056-49, 51).
+  # ---------------------------------------------------------------------------------------------
+  publish:
+    name: publish (latest.json + releases.json on manifests)
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'
+    environment: release
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: AC-056-76 tag commit must be on main
+        env:
+          TAG_COMMIT: ${{ github.sha }}
+        run: |
+          git fetch origin main
+          node scripts/release/check-tag-on-main.mjs "$TAG_COMMIT" --main origin/main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - name: AC-056-49 rebuild latest.json from the draft's assets, publish, verify every URL, then upload to manifests
+        env:
+          REPO: ${{ github.repository }}
+        run: node scripts/release/publish.mjs "$VERSION" --repo "$REPO" --conf src-tauri/tauri.conf.json

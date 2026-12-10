@@ -1,0 +1,9 @@
+{"word": "勉強", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "noun", "pos_title": "Danh từ", "forms": [{"form": "勉強", "tags": ["canonical"], "ruby": [["勉", "べん"], ["強", "きょう"]]}, {"form": "benkyō", "tags": ["romanization"]}], "senses": [{"glosses": ["Học, học tập."], "id": "vi-勉強-ja-noun-1"}, {"glosses": ["Bài học, kinh nghiệm."], "id": "vi-勉強-ja-noun-2"}]}
+{"word": "学習", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "noun", "pos_title": "Danh từ", "forms": [{"form": "学習", "tags": ["canonical"], "ruby": [["学", "がく"], ["習", "しゅう"]]}], "senses": [{"glosses": ["Sự học tập."], "id": "vi-学習-ja-noun-1"}]}
+{"word": "学生", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "noun", "pos_title": "Danh từ", "senses": [{"glosses": ["Học sinh, sinh viên."], "id": "vi-学生-ja-noun-1"}]}
+{"word": "本", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "noun", "pos_title": "Danh từ", "forms": [{"form": "本", "tags": ["canonical"], "ruby": [["本", "ほん"]]}], "senses": [{"glosses": ["Sách."], "id": "vi-本-ja-noun-1"}]}
+{"word": "食", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "character", "pos_title": "Kanji", "tags": ["kanji"], "senses": [{"glosses": ["Ăn."], "id": "vi-食-ja-character-1"}]}
+{"word": "thống nhất", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "verb", "pos_title": "Động từ", "senses": [{"glosses": ["Hợp lại thành một khối."], "id": "vi-x-1"}]}
+{"word": "クズ", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "unknown", "redirects": ["屑"], "senses": [{"tags": ["no-gloss"], "id": "vi-クズ-1"}]}
+{"word": "日本", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "name", "pos_title": "Danh từ riêng", "senses": [{"glosses": ["Nhật Bản."], "id": "vi-日本-1"}]}
+{"word": "強", "lang_code": "ja", "lang": "Tiếng Nhật", "pos": "character", "pos_title": "Kanji", "tags": ["kanji"], "senses": [{"glosses": ["Mạnh."], "id": "vi-強-ja-character-1"}]}

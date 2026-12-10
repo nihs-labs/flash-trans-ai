@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["src-tauri", "crates/protocol", "crates/jptext", "crates/contentpack"]
+
+# Release profile (Tauri khuyến nghị cấu hình tối ưu kích thước; server giữ nguyên để không đổi hành vi — SPEC-024 Q8).
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

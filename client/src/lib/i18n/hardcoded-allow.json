@@ -1,0 +1,52 @@
+{
+  "allow": [
+    {
+      "file": "lib/api.ts",
+      "reason": "LANG_NATIVE: each language is named in its own language, the same at every UI language (AC-030-09)"
+    },
+    {
+      "file": "lib/illustrations/KindArt.svelte",
+      "reason": "Decorative illustration: a sample Vietnamese letter drawn inside the picture, not UI text"
+    },
+    {
+      "file": "lib/illustrations/DictEmptyArt.svelte",
+      "reason": "Decorative illustration (empty dictionary page): a sample Vietnamese letter drawn inside the picture, not UI text"
+    },
+    {
+      "file": "translate/prompt.rs",
+      "reason": "Prompt sent to the translation model: text for the model, never shown to the user (SPEC-030 section 2)"
+    },
+    {
+      "file": "translate/context.rs",
+      "reason": "Built-in context presets: instructions written for the model (SPEC-030 AC-030-29)"
+    },
+    {
+      "file": "translate/postprocess.rs",
+      "reason": "Prefixes the model may echo ('Bản dịch:') that are stripped from its output: matching data, not UI text"
+    },
+    {
+      "file": "dictionary/",
+      "reason": "Dictionary data and model prompts (Vietnamese meanings, Han-Viet, AI prompts): content, not UI text (SPEC-030 Q7)"
+    },
+    {
+      "file": "ocr/langdetect.rs",
+      "reason": "Vietnamese diacritics used to detect the language of OCR text: data, not UI text"
+    },
+    {
+      "file": "i18n/mod.rs",
+      "reason": "VIETNAMESE_ONLY_CHARS: the letter set of the scan itself (AC-030-28), data not UI text"
+    },
+    {
+      "file": "lib/dev/",
+      "reason": "SPEC-043: chỉ bản dev, bị loại khỏi bản release lúc build (AC-043-03)"
+    },
+    {
+      "file": "dev_tools/",
+      "reason": "SPEC-043: chỉ bản dev, bị loại khỏi bản release lúc build (AC-043-03)"
+    },
+    {
+      "file": "lib/report/issue-url.ts",
+      "reason": "Fixed truncation note text required verbatim by SPEC-056 AC-063 for the public GitHub issue."
+    }
+  ]
+}

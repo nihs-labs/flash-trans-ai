@@ -1,0 +1,65 @@
+(version 1)
+;; SPEC-027 / ADR-009: macOS Seatbelt profile for llama-server (and sandbox-probe).
+;; Deny by default. Parameters (-D): BIN_DIR, MODEL_DIR, SCRATCH, METAL_CACHE.
+(deny default)
+
+;; Own process only: sandbox-exec replaces itself with the target (the one
+;; allowed exec). No signals to other processes.
+(allow process-exec (literal (param "PROGRAM")))
+(allow signal (target self))
+(allow sysctl-read)
+
+;; Read: system libraries, the binary dir, the model dir.
+(allow file-read*
+  (subpath "/System/Library")
+  (subpath "/System/Volumes/Preboot/Cryptexes")
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath (param "BIN_DIR"))
+  (subpath (param "MODEL_DIR"))
+  (subpath (param "SCRATCH"))
+  (literal "/")
+  (literal "/dev/null")
+  (literal "/dev/random")
+  (literal "/dev/urandom")
+  (literal "/private/etc/localtime")
+  (subpath "/private/var/db/timezone"))
+(allow file-read-metadata)
+(allow file-map-executable
+  (subpath "/System/Library")
+  (subpath "/usr/lib")
+  (subpath (param "BIN_DIR")))
+
+;; Write: only the private scratch dir and /dev/null.
+(allow file-write* (subpath (param "SCRATCH")))
+(allow file-write-data (literal "/dev/null"))
+
+;; Network: listen on loopback only. No outbound, no DNS (the mDNSResponder
+;; socket and com.apple.dnssd.service are not reachable).
+;; LISTEN_PORT is the one port the server may use ("*" only for test helpers
+;; that have no fixed port). Seatbelt cannot tell the bind *address* (0.0.0.0
+;; is accepted by "localhost:<port>" too), only the port.
+(allow network-bind (local ip (string-append "localhost:" (param "LISTEN_PORT"))))
+(allow network-inbound (local ip (string-append "localhost:" (param "LISTEN_PORT"))))
+
+;; Minimal mach services (measured with the real llama-server, SPEC-027 S1).
+(allow mach-lookup
+  (global-name "com.apple.system.logger")
+  (global-name "com.apple.logd")
+  (global-name "com.apple.diagnosticd")
+  (global-name "com.apple.MTLCompilerService"))
+;; SPEC-027 §4.5 / ADR-019 S3: lets Metal find its per-user cache directory.
+(allow mach-lookup (global-name "com.apple.bsd.dirhelper"))
+;; SPEC-027 §4.5: Metal shader cache in the app's own directory only
+;; (<DARWIN_USER_CACHE_DIR>/io.github.nihs-labs.flashtransai.sidecar), never the shared
+;; com.apple.metal cache.
+(allow file-read* file-write* (subpath (param "METAL_CACHE")))
+(allow iokit-open
+  (iokit-user-client-class "AGXDeviceUserClient")
+  (iokit-user-client-class "AGXCommandQueue")
+  (iokit-user-client-class "AGXSharedUserClient")
+  (iokit-user-client-class "IOSurfaceRootUserClient")
+  (iokit-user-client-class "IOAccelDevice2")
+  (iokit-user-client-class "IOAccelSharedUserClient2")
+  (iokit-user-client-class "IOAccelContext2")
+  (iokit-user-client-class "IOAccelSubmitter2"))

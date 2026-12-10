@@ -1,0 +1,42 @@
+{"id":"r01","sentence":"本日の進捗状況を報告致します。","forbid":{"vi":["本日 là trợ từ","trợ từ 本日","particle","ています","致す là tôn kính ngữ","致す là sonkeigo"],"en":["本日 is a particle","particle 本日","ています","致す is honorific","致す is sonkeigo"],"ja":["本日は助詞","助詞の本日","ています","致すは尊敬語"]}}
+{"id":"r02","sentence":"明日は体調不良のためお休みをいただきます。","forbid":{"vi":["明日 là trợ từ","trợ từ 明日","いただく là tôn kính ngữ","いただく là sonkeigo"],"en":["明日 is a particle","particle 明日","いただく is honorific","いただく is sonkeigo"],"ja":["明日は助詞","助詞の明日","いただくは尊敬語"]}}
+{"id":"r03","sentence":"来週の会議の日程を教えてください。","forbid":{"vi":["日程 là trợ từ","trợ từ 日程"],"en":["日程 is a particle","particle 日程"],"ja":["日程は助詞","助詞の日程"]}}
+{"id":"r04","sentence":"資料を確認していただけますか。","forbid":{"vi":["資料 là trợ từ","trợ từ 資料","いただく là tôn kính ngữ","いただく là sonkeigo","いただける là tôn kính ngữ","いただける là sonkeigo"],"en":["資料 is a particle","particle 資料","いただく is honorific","いただく is sonkeigo","いただける is honorific","いただける is sonkeigo"],"ja":["資料は助詞","助詞の資料","いただくは尊敬語","いただけるは尊敬語"]}}
+{"id":"r05","sentence":"先日はありがとうございました。","forbid":{"vi":["先日 là trợ từ","trợ từ 先日"],"en":["先日 is a particle","particle 先日"],"ja":["先日は助詞","助詞の先日"]}}
+{"id":"r06","sentence":"返信が遅くなり申し訳ありません。","forbid":{"vi":["返信 là trợ từ","trợ từ 返信"],"en":["返信 is a particle","particle 返信"],"ja":["返信は助詞","助詞の返信"]}}
+{"id":"r07","sentence":"この件について至急対応をお願いします。","forbid":{"vi":["至急 là trợ từ","trợ từ 至急"],"en":["至急 is a particle","particle 至急"],"ja":["至急は助詞","助詞の至急"]}}
+{"id":"r08","sentence":"午後三時に打ち合わせをしたいです。","forbid":{"vi":["午後 là trợ từ","trợ từ 午後"],"en":["午後 is a particle","particle 午後"],"ja":["午後は助詞","助詞の午後"]}}
+{"id":"r09","sentence":"添付ファイルをご確認ください。","forbid":{"vi":["添付 là trợ từ","trợ từ 添付","ご確認 là khiêm nhường ngữ","ご確認 là kenjougo"],"en":["添付 is a particle","particle 添付","ご確認 is humble","ご確認 is kenjougo"],"ja":["添付は助詞","助詞の添付","ご確認は謙譲語"]}}
+{"id":"r10","sentence":"明日までに提出します。","forbid":{"vi":["明日 là trợ từ","trợ từ 明日"],"en":["明日 is a particle","particle 明日"],"ja":["明日は助詞","助詞の明日"]}}
+{"id":"r11","sentence":"今日は早めに帰ってもいいですか。","forbid":{"vi":["今日 là trợ từ","trợ từ 今日"],"en":["今日 is a particle","particle 今日"],"ja":["今日は助詞","助詞の今日"]}}
+{"id":"r12","sentence":"お忙しいところすみません。","forbid":{"vi":["ところ là trợ từ","trợ từ ところ"],"en":["ところ is a particle","particle ところ"],"ja":["ところは助詞","助詞のところ"]}}
+{"id":"r13","sentence":"来月からプロジェクトを担当します。","forbid":{"vi":["来月 là trợ từ","trợ từ 来月"],"en":["来月 is a particle","particle 来月"],"ja":["来月は助詞","助詞の来月"]}}
+{"id":"r14","sentence":"会議室の予約を取っておきました。","forbid":{"vi":["予約 là trợ từ","trợ từ 予約"],"en":["予約 is a particle","particle 予約"],"ja":["予約は助詞","助詞の予約"]}}
+{"id":"r15","sentence":"見積書を送ってもらえますか。","forbid":{"vi":["見積書 là trợ từ","trợ từ 見積書"],"en":["見積書 is a particle","particle 見積書"],"ja":["見積書は助詞","助詞の見積書"]}}
+{"id":"r16","sentence":"今週の金曜日は空いていますか。","forbid":{"vi":["金曜日 là trợ từ","trợ từ 金曜日"],"en":["金曜日 is a particle","particle 金曜日"],"ja":["金曜日は助詞","助詞の金曜日"]}}
+{"id":"r17","sentence":"昨日の件、どうなりましたか。","forbid":{"vi":["昨日 là trợ từ","trợ từ 昨日"],"en":["昨日 is a particle","particle 昨日"],"ja":["昨日は助詞","助詞の昨日"]}}
+{"id":"r18","sentence":"ご連絡が遅れて申し訳ございません。","forbid":{"vi":["連絡 là trợ từ","trợ từ 連絡"],"en":["連絡 is a particle","particle 連絡"],"ja":["連絡は助詞","助詞の連絡"]}}
+{"id":"r19","sentence":"手伝ってくれてありがとう。","forbid":{"vi":["手伝う là trợ từ","trợ từ 手伝う"],"en":["手伝う is a particle","particle 手伝う"],"ja":["手伝うは助詞","助詞の手伝う"]}}
+{"id":"r20","sentence":"その資料はもう読みました。","forbid":{"vi":["資料 là trợ từ","trợ từ 資料"],"en":["資料 is a particle","particle 資料"],"ja":["資料は助詞","助詞の資料"]}}
+{"id":"r21","sentence":"少し遅れそうです。","forbid":{"vi":["少し là trợ từ","trợ từ 少し"],"en":["少し is a particle","particle 少し"],"ja":["少しは助詞","助詞の少し"]}}
+{"id":"r22","sentence":"来週から休暇を取ります。","forbid":{"vi":["休暇 là trợ từ","trợ từ 休暇"],"en":["休暇 is a particle","particle 休暇"],"ja":["休暇は助詞","助詞の休暇"]}}
+{"id":"r23","sentence":"レビューをお願いしたいのですが。","forbid":{"vi":["レビュー là trợ từ","trợ từ レビュー"],"en":["レビュー is a particle","particle レビュー"],"ja":["レビューは助詞","助詞のレビュー"]}}
+{"id":"r24","sentence":"納期を一週間延ばしてもらえませんか。","forbid":{"vi":["納期 là trợ từ","trợ từ 納期"],"en":["納期 is a particle","particle 納期"],"ja":["納期は助詞","助詞の納期"]}}
+{"id":"r25","sentence":"先ほどのメールは間違いでした。","forbid":{"vi":["メール là trợ từ","trợ từ メール"],"en":["メール is a particle","particle メール"],"ja":["メールは助詞","助詞のメール"]}}
+{"id":"r26","sentence":"今日のランチはどこに行きますか。","forbid":{"vi":["ランチ là trợ từ","trợ từ ランチ"],"en":["ランチ is a particle","particle ランチ"],"ja":["ランチは助詞","助詞のランチ"]}}
+{"id":"r27","sentence":"質問があるのですが、今よろしいですか。","forbid":{"vi":["質問 là trợ từ","trợ từ 質問"],"en":["質問 is a particle","particle 質問"],"ja":["質問は助詞","助詞の質問"]}}
+{"id":"r28","sentence":"担当者に確認してから連絡します。","forbid":{"vi":["担当者 là trợ từ","trợ từ 担当者"],"en":["担当者 is a particle","particle 担当者"],"ja":["担当者は助詞","助詞の担当者"]}}
+{"id":"r29","sentence":"参加できなくなってしまいました。","forbid":{"vi":["参加 là trợ từ","trợ từ 参加"],"en":["参加 is a particle","particle 参加"],"ja":["参加は助詞","助詞の参加"]}}
+{"id":"r30","sentence":"来年度の予算について相談したいです。","forbid":{"vi":["予算 là trợ từ","trợ từ 予算"],"en":["予算 is a particle","particle 予算"],"ja":["予算は助詞","助詞の予算"]}}
+{"id":"r31","sentence":"設計書を修正しましたので確認してください。","forbid":{"vi":["設計書 là trợ từ","trợ từ 設計書"],"en":["設計書 is a particle","particle 設計書"],"ja":["設計書は助詞","助詞の設計書"]}}
+{"id":"r32","sentence":"お先に失礼します。","forbid":{"vi":["失礼 là trợ từ","trợ từ 失礼"],"en":["失礼 is a particle","particle 失礼"],"ja":["失礼は助詞","助詞の失礼"]}}
+{"id":"r33","sentence":"これやっといて。","forbid":{"vi":["やっとく là tôn kính ngữ","やっとく là sonkeigo","やっとく là khiêm nhường ngữ","やっとく là kenjougo"],"en":["やっとく is honorific","やっとく is sonkeigo","やっとく is humble","やっとく is kenjougo"],"ja":["やっとくは尊敬語","やっとくは謙譲語"]}}
+{"id":"r34","sentence":"明日は会社を休むね。","forbid":{"vi":["休む là tôn kính ngữ","休む là sonkeigo","休む là khiêm nhường ngữ","休む là kenjougo"],"en":["休む is honorific","休む is sonkeigo","休む is humble","休む is kenjougo"],"ja":["休むは尊敬語","休むは謙譲語"]}}
+{"id":"r35","sentence":"部長は何時にいらっしゃいますか。","forbid":{"vi":["いらっしゃる là khiêm nhường ngữ","いらっしゃる là kenjougo"],"en":["いらっしゃる is humble","いらっしゃる is kenjougo"],"ja":["いらっしゃるは謙譲語"]}}
+{"id":"r36","sentence":"先生がおっしゃったように進めます。","forbid":{"vi":["おっしゃる là khiêm nhường ngữ","おっしゃる là kenjougo"],"en":["おっしゃる is humble","おっしゃる is kenjougo"],"ja":["おっしゃるは謙譲語"]}}
+{"id":"r37","sentence":"資料を拝見させていただきます。","forbid":{"vi":["拝見 là tôn kính ngữ","拝見 là sonkeigo","いただく là tôn kính ngữ","いただく là sonkeigo"],"en":["拝見 is honorific","拝見 is sonkeigo","いただく is honorific","いただく is sonkeigo"],"ja":["拝見は尊敬語","いただくは尊敬語"]}}
+{"id":"r38","sentence":"社長がおっしゃられた件ですが。","forbid":{"vi":["おっしゃる là khiêm nhường ngữ","おっしゃる là kenjougo"],"en":["おっしゃる is humble","おっしゃる is kenjougo"],"ja":["おっしゃるは謙譲語"]}}
+{"id":"r39","sentence":"何卒よろしくお願い申し上げます。","forbid":{"vi":["申し上げる là tôn kính ngữ","申し上げる là sonkeigo"],"en":["申し上げる is honorific","申し上げる is sonkeigo"],"ja":["申し上げるは尊敬語"]}}
+{"id":"r40","sentence":"少々お待ちください。","forbid":{"vi":["お待ちください là khiêm nhường ngữ","お待ちください là kenjougo"],"en":["お待ちください is humble","お待ちください is kenjougo"],"ja":["お待ちくださいは謙譲語"]}}
+{"id":"r41","sentence":"大変申し訳ございません。","forbid":{"vi":["ございます là tôn kính ngữ","ございます là sonkeigo","ござる là tôn kính ngữ","ござる là sonkeigo"],"en":["ございます is honorific","ございます is sonkeigo","ござる is honorific","ござる is sonkeigo"],"ja":["ございますは尊敬語","ござるは尊敬語"]}}
+{"id":"r42","sentence":"ご都合のよい日時を教えていただけますか。","forbid":{"vi":["いただける là tôn kính ngữ","いただける là sonkeigo"],"en":["いただける is honorific","いただける is sonkeigo"],"ja":["いただけるは尊敬語"]}}

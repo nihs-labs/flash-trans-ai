@@ -1,0 +1,230 @@
+# function<TAB>input<TAB>expected — \t \n \\ là escape. Sinh bởi contract-gen (hành vi hiện tại của flashtrans-jptext).
+to_hiragana	あいうえお	あいうえお
+to_katakana	あいうえお	アイウエオ
+to_hiragana	ひらがな	ひらがな
+to_katakana	ひらがな	ヒラガナ
+to_hiragana	かたかな	かたかな
+to_katakana	かたかな	カタカナ
+to_hiragana	カタカナ	かたかな
+to_katakana	カタカナ	カタカナ
+to_hiragana	ガギグゲゴ	がぎぐげご
+to_katakana	ガギグゲゴ	ガギグゲゴ
+to_hiragana	ぱぴぷぺぽ	ぱぴぷぺぽ
+to_katakana	ぱぴぷぺぽ	パピプペポ
+to_hiragana	ゔ	ゔ
+to_katakana	ゔ	ヴ
+to_hiragana	ヴ	ゔ
+to_katakana	ヴ	ヴ
+to_hiragana	ー	ー
+to_katakana	ー	ー
+to_hiragana	コーヒー	こーひー
+to_katakana	コーヒー	コーヒー
+to_hiragana	ラーメン	らーめん
+to_katakana	ラーメン	ラーメン
+to_hiragana	ｶﾀｶﾅ	ｶﾀｶﾅ
+to_katakana	ｶﾀｶﾅ	ｶﾀｶﾅ
+to_hiragana	ﾊﾝｶｸ	ﾊﾝｶｸ
+to_katakana	ﾊﾝｶｸ	ﾊﾝｶｸ
+to_hiragana	ＡＢＣ	ＡＢＣ
+to_katakana	ＡＢＣ	ＡＢＣ
+to_hiragana	ａｂｃ	ａｂｃ
+to_katakana	ａｂｃ	ａｂｃ
+to_hiragana	１２３	１２３
+to_katakana	１２３	１２３
+to_hiragana	123	123
+to_katakana	123	123
+to_hiragana		
+to_katakana		
+to_hiragana	   	   
+to_katakana	   	   
+to_hiragana	 あ い 	 あ い 
+to_katakana	 あ い 	 ア イ 
+to_hiragana	\tう\n	\tう\n
+to_katakana	\tう\n	\tウ\n
+to_hiragana	勉強	勉強
+to_katakana	勉強	勉強
+to_hiragana	日本語	日本語
+to_katakana	日本語	日本語
+to_hiragana	先生	先生
+to_katakana	先生	先生
+to_hiragana	学生です	学生です
+to_katakana	学生です	学生デス
+to_hiragana	ヶ月	ゖ月
+to_katakana	ヶ月	ヶ月
+to_hiragana	々	々
+to_katakana	々	々
+to_hiragana	𠮷野家	𠮷野家
+to_katakana	𠮷野家	𠮷野家
+to_hiragana	𩸽	𩸽
+to_katakana	𩸽	𩸽
+to_hiragana	😀テスト	😀てすと
+to_katakana	😀テスト	😀テスト
+to_hiragana	あ😀い	あ😀い
+to_katakana	あ😀い	ア😀イ
+to_hiragana	東京タワー	東京たわー
+to_katakana	東京タワー	東京タワー
+to_hiragana	ひらがなとカタカナ	ひらがなとかたかな
+to_katakana	ひらがなとカタカナ	ヒラガナトカタカナ
+to_hiragana	ABC あいう カタカナ	ABC あいう かたかな
+to_katakana	ABC あいう カタカナ	ABC アイウ カタカナ
+to_hiragana	học tiếng Nhật	học tiếng Nhật
+to_katakana	học tiếng Nhật	học tiếng Nhật
+to_hiragana	Tiếng Việt	Tiếng Việt
+to_katakana	Tiếng Việt	Tiếng Việt
+to_hiragana	ĐƯỜNG	ĐƯỜNG
+to_katakana	ĐƯỜNG	ĐƯỜNG
+to_hiragana	đường	đường
+to_katakana	đường	đường
+to_hiragana	Học Tập	Học Tập
+to_katakana	Học Tập	Học Tập
+to_hiragana	hoc tap	hoc tap
+to_katakana	hoc tap	hoc tap
+to_hiragana	Hà   Nội 	Hà   Nội 
+to_katakana	Hà   Nội 	Hà   Nội 
+to_hiragana	Ẩm Thực	Ẩm Thực
+to_katakana	Ẩm Thực	Ẩm Thực
+to_hiragana	tiếng  Anh	tiếng  Anh
+to_katakana	tiếng  Anh	tiếng  Anh
+to_hiragana	English text	English text
+to_katakana	English text	English text
+to_hiragana	Mixed 日本語 và tiếng Việt	Mixed 日本語 và tiếng Việt
+to_katakana	Mixed 日本語 và tiếng Việt	Mixed 日本語 và tiếng Việt
+to_hiragana	ゐゑ	ゐゑ
+to_katakana	ゐゑ	ヰヱ
+to_hiragana	ヰヱ	ゐゑ
+to_katakana	ヰヱ	ヰヱ
+to_hiragana	ァィゥェォ	ぁぃぅぇぉ
+to_katakana	ァィゥェォ	ァィゥェォ
+to_hiragana	ゃゅょ	ゃゅょ
+to_katakana	ゃゅょ	ャュョ
+to_hiragana	ッ	っ
+to_katakana	ッ	ッ
+to_hiragana	っ	っ
+to_katakana	っ	ッ
+to_hiragana	ん	ん
+to_katakana	ん	ン
+to_hiragana	ン	ん
+to_katakana	ン	ン
+to_hiragana	ヷ	ヷ
+to_katakana	ヷ	ヷ
+to_hiragana	ヺ	ヺ
+to_katakana	ヺ	ヺ
+to_hiragana	ガッコウ	がっこう
+to_katakana	ガッコウ	ガッコウ
+to_hiragana	きょうと	きょうと
+to_katakana	きょうと	キョウト
+to_hiragana	オ	お
+to_katakana	オ	オ
+to_hiragana	ぁ	ぁ
+to_katakana	ぁ	ァ
+to_hiragana	ヵ	ゕ
+to_katakana	ヵ	ヵ
+to_hiragana	ヶ	ゖ
+to_katakana	ヶ	ヶ
+to_hiragana	ゕ	ゕ
+to_katakana	ゕ	ヵ
+to_hiragana	ゖ	ゖ
+to_katakana	ゖ	ヶ
+to_hiragana	ｰ	ｰ
+to_katakana	ｰ	ｰ
+to_hiragana	ｰｰ	ｰｰ
+to_katakana	ｰｰ	ｰｰ
+to_hiragana	〜	〜
+to_katakana	〜	〜
+to_hiragana	ー・ー	ー・ー
+to_katakana	ー・ー	ー・ー
+to_hiragana	あア	ああ
+to_katakana	あア	アア
+to_hiragana	アあ	ああ
+to_katakana	アあ	アア
+to_hiragana	全角ＡＢＣ半角ABC	全角ＡＢＣ半角ABC
+to_katakana	全角ＡＢＣ半角ABC	全角ＡＢＣ半角ABC
+to_hiragana	ゝゞ	ゝゞ
+to_katakana	ゝゞ	ゝゞ
+to_hiragana	ヽヾ	ヽヾ
+to_katakana	ヽヾ	ヽヾ
+to_hiragana	・	・
+to_katakana	・	・
+to_hiragana	「」	「」
+to_katakana	「」	「」
+to_hiragana	、。	、。
+to_katakana	、。	、。
+to_hiragana	！？	！？
+to_katakana	！？	！？
+to_hiragana	ｱｲｳｴｵ	ｱｲｳｴｵ
+to_katakana	ｱｲｳｴｵ	ｱｲｳｴｵ
+to_hiragana	ﾟﾞ	ﾟﾞ
+to_katakana	ﾟﾞ	ﾟﾞ
+to_hiragana	ｳﾞ	ｳﾞ
+to_katakana	ｳﾞ	ｳﾞ
+fold_vi	học tập	hoc tap
+fold_vi	Học Tập	hoc tap
+fold_vi	ĐƯỜNG	duong
+fold_vi	Hà   Nội	ha noi
+fold_vi	  tiếng Việt  	tieng viet
+fold_vi	Ẩm thực	am thuc
+fold_vi	ÀÁẢÃẠ	aaaaa
+fold_vi	ơ ư ê ô	o u e o
+fold_vi	Đ	d
+fold_vi		
+fold_vi	 	
+fold_vi	Nhật Bản 日本	nhat ban 日本
+fold_vi	ǹ	n
+fold_vi	ǘ	u
+fold_vi	Việt Nam	viet nam
+fold_vi	SÀI GÒN	sai gon
+fold_vi	tiếng\tAnh	tieng anh
+fold_vi	Ngôn ngữ	ngon ngu
+romaji_to_kana	nihongo	にほんご
+romaji_to_kana	benkyou	べんきょう
+romaji_to_kana	sensei	せんせい
+romaji_to_kana	kyou	きょう
+romaji_to_kana	gakkou	がっこう
+romaji_to_kana	shinbun	しんぶん
+romaji_to_kana	toukyou	とうきょう
+romaji_to_kana	ryokou	りょこう
+romaji_to_kana	ka	か
+romaji_to_kana	kya	きゃ
+romaji_to_kana	tsu	つ
+romaji_to_kana	shi	し
+romaji_to_kana	chi	ち
+romaji_to_kana	fu	ふ
+romaji_to_kana	n	\0none
+romaji_to_kana	nn	\0none
+romaji_to_kana	konnichiha	こんいちは
+romaji_to_kana	arigatou	ありがとう
+romaji_to_kana	KONNICHIWA	こんいちわ
+romaji_to_kana	xyz	\0none
+romaji_to_kana		\0none
+romaji_to_kana	 	\0none
+romaji_to_kana	sou	そう
+romaji_to_kana	kitte	きって
+romaji_to_kana	matte	まって
+romaji_to_kana	sappari	さっぱり
+romaji_to_kana	onna	おんあ
+romaji_to_kana	ou	おう
+romaji_to_kana	oo	おお
+kana_to_romaji	にほんご	nihongo
+kana_to_romaji	べんきょう	benkyou
+kana_to_romaji	せんせい	sensei
+kana_to_romaji	きょう	kyou
+kana_to_romaji	がっこう	gakkou
+kana_to_romaji	しんぶん	shinbun
+kana_to_romaji	とうきょう	toukyou
+kana_to_romaji	りょこう	ryokou
+kana_to_romaji	か	ka
+kana_to_romaji	きゃ	kya
+kana_to_romaji	つ	tsu
+kana_to_romaji	し	shi
+kana_to_romaji	ち	chi
+kana_to_romaji	ふ	fu
+kana_to_romaji	ん	n
+kana_to_romaji	こんにちは	konnichiha
+kana_to_romaji	ありがとう	arigatou
+kana_to_romaji	コーヒー	koohii
+kana_to_romaji	ラーメン	raamen
+kana_to_romaji	きっと	kitto
+kana_to_romaji	まって	matte
+kana_to_romaji	さっぱり	sappari
+kana_to_romaji	おんな	onna
+kana_to_romaji		
