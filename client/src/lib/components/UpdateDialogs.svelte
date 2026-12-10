@@ -2,9 +2,11 @@
   // Release notes dialogs: user-opened ("before"/"all") and the one-time
   // "Đã cập nhật" after an update (AC-013-15/16/18).
   import ReleaseNotesDialog from "./ReleaseNotesDialog.svelte";
+  import { distribution } from "$lib/distribution.svelte";
   import { update } from "$lib/update.svelte";
 
-  const v = $derived(update.view);
+  // SPEC-057 AC-057-14: the Store build shows no release notes or "what is new" dialog.
+  const v = $derived(distribution.isStore ? null : update.view);
 </script>
 
 {#if v && update.dialog}

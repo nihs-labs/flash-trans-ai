@@ -31,6 +31,9 @@ pub struct UpdateConfig {
     pub timeout: Duration,
     /// Static download page (SPEC-016), validated https (AC-013-21).
     pub download_url: Option<String>,
+    /// The Microsoft Store (MSIX) build: only the Store updates the app (SPEC-057). No version check, no stored
+    /// policy is applied, nothing is written to the update state.
+    pub store_managed: bool,
 }
 
 impl UpdateConfig {
@@ -49,6 +52,16 @@ impl UpdateConfig {
         cfg.keys = crate::models::FetcherConfig::build_time_keys();
         let page = format!("{}/releases", release_source::gh());
         cfg.with_download_url(Some(&page))
+            .with_distribution(crate::distribution::distribution())
+    }
+
+    /// SPEC-057 AC-057-11: in the Store build the Store does the updating, so every check is off.
+    pub fn with_distribution(mut self, dist: crate::distribution::Distribution) -> Self {
+        self.store_managed = dist.is_store();
+        if self.store_managed {
+            self.enabled = false;
+        }
+        self
     }
 
     /// Sets the download page; anything but a plain https URL is dropped (AC-013-21).
@@ -81,6 +94,7 @@ impl UpdateConfig {
             enabled: enabled && allowed,
             timeout: Duration::from_secs(5),
             download_url: None,
+            store_managed: false,
         }
     }
 }
@@ -190,6 +204,9 @@ pub enum UpdateError {
     /// in place, so the download page is opened instead (SPEC-022 AC-022-41).
     #[error("installed from a package: update by downloading the new package")]
     PackageManaged,
+    /// The Microsoft Store build: the Store updates it, the app never does (SPEC-057 AC-057-13).
+    #[error("this build is updated by the Microsoft Store")]
+    StoreManaged,
     /// Installed from the per-machine `.msi` (Program Files): the updater would add a second per-user NSIS
     /// install, so the download page is opened instead (SPEC-022 AC-022-62).
     #[error("installed from an msi package: ask the administrator to install the new msi")]
@@ -283,8 +300,14 @@ impl UpdateChecker {
             .ok()
             .and_then(|b| serde_json::from_slice(&b).ok())
             .unwrap_or_default();
+        // AC-057-12: the Store build ignores any policy stored by an NSIS install (shared data folder).
+        if cfg.store_managed {
+            p.policy = None;
+            p.policy_version = None;
+            p.blocked = Vec::new();
+        }
         // AC-056-21: the policy in use is the stored signed envelope, verified again at start-up.
-        if !cfg.keys.is_empty() {
+        if !cfg.keys.is_empty() && !cfg.store_managed {
             match std::fs::read(signed_policy_path(&path))
                 .ok()
                 .and_then(|b| signed::parse_policy(&b, &cfg.keys, None).ok())
@@ -302,6 +325,8 @@ impl UpdateChecker {
             }
         }
         let just_updated_from = match p.last_seen_release.as_deref().map(Version::parse) {
+            // The Store tells its users about new versions itself (no "what is new" dialog here).
+            _ if cfg.store_managed => None,
             Some(Ok(seen)) if compare(&seen, &cfg.current).is_lt() => Some(seen),
             Some(_) => None,
             None => {
@@ -335,6 +360,7 @@ impl UpdateChecker {
                 failures: 0,
             }),
         };
+        // The Store build never writes the update state (AC-057-12).
         me.persist(&me.lock().p);
         let view = me.view();
         me.gate.set_blocked(view.status == Status::Required);
@@ -346,6 +372,9 @@ impl UpdateChecker {
     }
 
     fn persist(&self, p: &Persisted) {
+        if self.cfg.store_managed {
+            return;
+        }
         if let Some(dir) = self.path.parent() {
             let _ = std::fs::create_dir_all(dir);
         }
@@ -387,7 +416,7 @@ impl UpdateChecker {
             just_updated_from: g.just_updated_from.as_ref().map(|v| v.to_string()),
             last_checked_ok_at: g.p.fetched_at,
             server_unreachable: g.failures > 0,
-            download_url: self.cfg.download_url.clone(),
+            download_url: self.download_url().map(str::to_string),
         }
     }
 
@@ -493,7 +522,16 @@ impl UpdateChecker {
 
     /// Validated download page, if this build has one (AC-013-21).
     pub fn download_url(&self) -> Option<&str> {
-        self.cfg.download_url.as_deref()
+        // No "download from the website" in the Store build (AC-057-13).
+        self.cfg
+            .download_url
+            .as_deref()
+            .filter(|_| !self.cfg.store_managed)
+    }
+
+    /// The Store build: the Store updates the app (SPEC-057).
+    pub fn store_managed(&self) -> bool {
+        self.cfg.store_managed
     }
 
     /// "Để sau" for `version` (AC-013-09).
@@ -715,6 +753,81 @@ mod tests {
             cfg.platform = Some(Platform::MacosAarch64);
             UpdateChecker::open(cfg, &self.path, self.sink.clone(), self.gate.clone())
         }
+    }
+
+    impl Env {
+        fn open_store(&self, api: &str, current: &str) -> UpdateChecker {
+            let mut cfg = UpdateConfig::new(api, current, true)
+                .with_distribution(crate::distribution::Distribution::Store);
+            cfg.keys = vec![test_signer().trusted_key()];
+            cfg.platform = Some(Platform::MacosAarch64);
+            UpdateChecker::open(cfg, &self.path, self.sink.clone(), self.gate.clone())
+        }
+    }
+
+    #[tokio::test]
+    async fn ac_057_11_store_build_sends_no_request_in_24_hours() {
+        let srv = Srv::default();
+        *srv.policy.lock().unwrap() = Some(policy_json("9.0.0", Some("9.0.0"), 1));
+        *srv.releases.lock().unwrap() = Some("[]".into());
+        let api = serve(srv.clone()).await;
+        let e = env();
+        let c = Arc::new(e.open_store(&api, "1.0.0"));
+        assert!(c.store_managed());
+        // 24 hours of fake time: the loop checks, then waits `interval()` until the day is over.
+        let waited = Arc::new(Mutex::new(Duration::ZERO));
+        let w = waited.clone();
+        c.clone()
+            .run(move |d| {
+                let w = w.clone();
+                async move {
+                    let mut g = w.lock().unwrap();
+                    *g += d;
+                    *g < Duration::from_secs(24 * 3600)
+                }
+            })
+            .await;
+        assert!(*waited.lock().unwrap() >= Duration::from_secs(24 * 3600));
+        // Release notes (`releases.json`) are not fetched either.
+        let _ = c.releases(None, None).await;
+        assert!(srv.seen.lock().unwrap().is_empty(), "no request at all");
+        // Nothing "available" / "required" reaches the frontend.
+        let views = e.sink.0.lock().unwrap();
+        assert!(!views.is_empty());
+        assert!(views.iter().all(|v| v.status == Status::Unknown));
+        assert!(views.iter().all(|v| v.download_url.is_none()));
+    }
+
+    #[tokio::test]
+    async fn ac_057_12_store_build_ignores_a_stored_required_policy() {
+        let srv = Srv::default();
+        *srv.policy.lock().unwrap() = Some(policy_json("9.0.0", Some("9.0.0"), 1));
+        let api = serve(srv.clone()).await;
+        let e = env();
+        // An NSIS run on the same data folder stored a policy that blocks this version.
+        let direct = e.open(&api, "1.0.0");
+        assert_eq!(direct.check_now().await.status, Status::Required);
+        drop(direct);
+        let before = std::fs::read(&e.path).unwrap();
+        let seen_before = srv.seen.lock().unwrap().len();
+        let store = e.open_store(&api, "1.0.0");
+        let v = store.view();
+        assert_eq!(v.status, Status::Unknown, "not blocked");
+        assert_eq!(e.gate.last(), Some(false), "no feature is gated");
+        let skip = e.sink.0.lock().unwrap().len();
+        assert_eq!(store.check_now().await.status, Status::Unknown);
+        assert!(
+            e.sink.0.lock().unwrap()[skip..]
+                .iter()
+                .all(|v| v.status == Status::Unknown)
+        );
+        assert_eq!(e.gate.last(), Some(false));
+        assert_eq!(
+            std::fs::read(&e.path).unwrap(),
+            before,
+            "state file untouched"
+        );
+        assert_eq!(srv.seen.lock().unwrap().len(), seen_before);
     }
 
     #[test]

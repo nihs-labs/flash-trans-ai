@@ -8,6 +8,7 @@ use tauri::utils::config::BundleType;
 use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_updater::UpdaterExt;
 
+use crate::distribution::{Distribution, distribution};
 use crate::models::ModelStore;
 use crate::net::NetContext;
 use crate::net::updater::{
@@ -48,6 +49,16 @@ impl Gate for AppGate {
 
 type Checker<'a> = State<'a, Arc<UpdateChecker>>;
 
+/// SPEC-057 AC-057-13: in the Store build every IPC that would check for, download or open an update refuses before
+/// any network access, plugin call or browser launch.
+pub(crate) fn store_guard(dist: Distribution) -> Result<(), UpdateError> {
+    if dist.is_store() {
+        Err(UpdateError::StoreManaged)
+    } else {
+        Ok(())
+    }
+}
+
 #[tauri::command]
 pub fn update_status(checker: Checker<'_>) -> UpdateView {
     checker.view()
@@ -55,6 +66,7 @@ pub fn update_status(checker: Checker<'_>) -> UpdateView {
 
 #[tauri::command]
 pub async fn update_check_now(checker: Checker<'_>) -> Result<UpdateView, UpdateError> {
+    store_guard(distribution())?;
     Ok(checker.check_now().await)
 }
 
@@ -81,6 +93,7 @@ pub async fn releases_get(
 /// default browser; the URL never comes from the webview (AC-013-21/22).
 #[tauri::command]
 pub fn update_open_download_page(app: AppHandle, checker: Checker<'_>) -> Result<(), UpdateError> {
+    store_guard(distribution())?;
     use tauri_plugin_opener::OpenerExt;
     let url = checker.download_url().ok_or(UpdateError::NotConfigured)?;
     app.opener()
@@ -141,6 +154,7 @@ pub(crate) fn install_route(
 /// The public key comes from the build environment; dev builds have none.
 #[tauri::command]
 pub async fn update_install(app: AppHandle, checker: Checker<'_>) -> Result<(), UpdateError> {
+    store_guard(distribution())?;
     match install_route(
         std::env::consts::OS,
         std::env::var("APPIMAGE").ok().as_deref(),
@@ -254,6 +268,34 @@ pub async fn update_install(app: AppHandle, checker: Checker<'_>) -> Result<(), 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ac_057_13_store_build_refuses_install_check_and_download_page() {
+        // `update_install`, `update_check_now` and `update_open_download_page` all start with this guard.
+        assert_eq!(
+            store_guard(Distribution::Store),
+            Err(UpdateError::StoreManaged)
+        );
+        assert_eq!(store_guard(Distribution::Direct), Ok(()));
+        let json = serde_json::to_value(UpdateError::StoreManaged).unwrap();
+        assert_eq!(json["code"], "store_managed");
+        // The three commands call the guard first (nothing before it can reach the network).
+        let src = include_str!("update_commands.rs");
+        for name in [
+            "pub async fn update_check_now",
+            "pub fn update_open_download_page",
+            "pub async fn update_install",
+        ] {
+            let body = &src[src.find(name).unwrap()..];
+            let first_call = body.find("store_guard(distribution())?").unwrap();
+            let net = ["check_now().await", "opener()", "updater_builder"]
+                .iter()
+                .filter_map(|n| body.find(n))
+                .min()
+                .unwrap();
+            assert!(first_call < net, "{name}: guard must come first");
+        }
+    }
 
     #[test]
     fn ac_022_41_deb_install_is_not_updated_in_place() {

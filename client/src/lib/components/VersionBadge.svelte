@@ -1,12 +1,16 @@
 <script lang="ts">
   import { t } from "$lib/i18n/index.svelte";
   // Status next to "Phiên bản x.y.z" in the sidebar footer (AC-013-01).
+  import { distribution } from "$lib/distribution.svelte";
   import { update } from "$lib/update.svelte";
 
   const v = $derived(update.view);
 </script>
 
-{#if v?.status === "up_to_date"}
+{#if distribution.isStore}
+  <!-- SPEC-057 AC-057-14: the Store updates this build. -->
+  <span class="store" data-testid="store-managed">{t("store.managed_by_store")}</span>
+{:else if v?.status === "up_to_date"}
   <button class="vb ok" title={t("app_shell.version_history")} onclick={() => (update.dialog = "all")}>
     {t("update_gate.latest")}
   </button>
@@ -30,6 +34,12 @@
     border: 0;
     white-space: nowrap;
     cursor: pointer;
+  }
+  .store {
+    font-size: 10.5px;
+    color: var(--side-ink-strong);
+    opacity: 0.85;
+    white-space: normal;
   }
   .ok {
     background: color-mix(in srgb, var(--teal) 25%, var(--side));

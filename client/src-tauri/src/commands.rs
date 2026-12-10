@@ -46,6 +46,12 @@ pub fn app_info() -> AppInfo {
     }
 }
 
+/// How this copy was installed: `"store"` inside the Microsoft Store package, else `"direct"` (SPEC-057 AC-057-10).
+#[tauri::command]
+pub fn app_distribution() -> crate::distribution::Distribution {
+    crate::distribution::distribution()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

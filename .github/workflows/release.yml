@@ -123,7 +123,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.verify.outputs.matrix) }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       VERSION: ${{ needs.verify.outputs.version }}
       FLASHTRANS_CATALOG_PUBKEYS: ${{ vars.FLASHTRANS_CATALOG_PUBKEYS }}
@@ -159,9 +159,27 @@ jobs:
           fi
           export TAURI_EXTRA_CONFIG="$EXTRA"
           bash scripts/release/build-bundle.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.bundles }} true
-      - name: AC-056-20 AC-056-46 inspect bundle (no TEST key), self-check, rename (unsigned names)
+      # SPEC-057: on Windows this also builds the Store package from the installed NSIS tree and checks it
+      # (AC-057-05..26). MSIX_DRY_RUN=1: an unsigned check package named `-dryrun`, only to look at, never to submit.
+      - name: AC-056-20 AC-056-46 AC-057-27 inspect bundle (no TEST key), self-check, MSIX check, rename (unsigned names)
         shell: bash
+        env:
+          MSIX_DRY_RUN: "1"
         run: bash scripts/release/annotate-run.sh bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" true
+      - name: SPEC-057 AC-057-27 plan of the Store check package (dry-run)
+        id: msix
+        if: matrix.rt == 'windows'
+        shell: bash
+        run: node scripts/release/msix-plan.mjs "$VERSION" --dry-run | tee -a "$GITHUB_OUTPUT"
+      # SPEC-057 AC-057-19: the one-time test certificate and the signed copy never outlive the job.
+      - name: SPEC-057 AC-057-19 remove the MSIX test certificate and test files
+        if: always() && matrix.rt == 'windows'
+        shell: pwsh
+        run: |
+          $id = Get-Content -Raw src-tauri/windows/store/identity.json | ConvertFrom-Json
+          Get-ChildItem Cert:\LocalMachine\TrustedPeople, Cert:\CurrentUser\My -ErrorAction SilentlyContinue |
+            Where-Object { $_.Subject -eq $id.publisher } | Remove-Item -Force -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force "$env:RUNNER_TEMP\msix-test" -ErrorAction SilentlyContinue
       - name: AC-056-47 report (files, sizes, sha256, one-time-key signature check) — NOT A RELEASE
         shell: bash
         run: |
@@ -176,6 +194,13 @@ jobs:
           name: dry-run-${{ matrix.platform }}-dryrun
           path: client/dist/${{ matrix.platform }}
           retention-days: 7
+      # AC-057-27: only the unsigned check package + .sha256 + WACK report (no .pfx, no *-testsigned*).
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: matrix.rt == 'windows' && steps.msix.outputs.upload == 'true'
+        with:
+          name: ${{ steps.msix.outputs.artifact }}
+          path: client/dist-store
+          retention-days: ${{ steps.msix.outputs.retention_days }}
 
   # ---------------------------------------------------------------------------------------------
   # build (push tag v*): ký gói cập nhật nếu có khoá; thiếu khoá => không có gói cập nhật, build vẫn xanh.
@@ -221,6 +246,22 @@ jobs:
           UNSIGNED=false
           if [ -f "$RUNNER_TEMP/unsigned-os" ]; then UNSIGNED=true; fi
           bash scripts/release/annotate-run.sh bash scripts/release/post-build.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.platform }} "$VERSION" "$UNSIGNED"
+      - name: SPEC-057 AC-057-28 AC-057-29 plan of the Microsoft Store package
+        id: msix
+        if: matrix.rt == 'windows'
+        shell: bash
+        run: |
+          node scripts/release/msix-plan.mjs "$VERSION" | tee -a "$GITHUB_OUTPUT"
+          node scripts/release/msix-plan.mjs "$VERSION" | sed -n 's/^summary=//p' >> "$GITHUB_STEP_SUMMARY"
+      # SPEC-057 AC-057-19: the one-time test certificate and the signed copy never outlive the job.
+      - name: SPEC-057 AC-057-19 remove the MSIX test certificate and test files
+        if: always() && matrix.rt == 'windows'
+        shell: pwsh
+        run: |
+          $id = Get-Content -Raw src-tauri/windows/store/identity.json | ConvertFrom-Json
+          Get-ChildItem Cert:\LocalMachine\TrustedPeople, Cert:\CurrentUser\My -ErrorAction SilentlyContinue |
+            Where-Object { $_.Subject -eq $id.publisher } | Remove-Item -Force -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force "$env:RUNNER_TEMP\msix-test" -ErrorAction SilentlyContinue
       # AC-056-74: ed25519 của từng gói với khoá công khai thật trong tauri.conf.json, TRƯỚC khi tạo release.
       - name: AC-056-74 verify updater signatures with plugins.updater.pubkey of this commit
         shell: bash
@@ -234,6 +275,14 @@ jobs:
           name: release-${{ matrix.platform }}
           path: client/dist/${{ matrix.platform }}
           retention-days: 14
+      # AC-057-29: the unsigned Store package is an artifact of the workflow only (not part of the GitHub Release);
+      # a pre-release tag builds a check package but uploads nothing.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: matrix.rt == 'windows' && steps.msix.outputs.upload == 'true'
+        with:
+          name: ${{ steps.msix.outputs.artifact }}
+          path: client/dist-store
+          retention-days: ${{ steps.msix.outputs.retention_days }}
 
   # ---------------------------------------------------------------------------------------------
   # release (push tag v*): gom tệp, SHA256SUMS, thân release; tạo release trên tag có sẵn.

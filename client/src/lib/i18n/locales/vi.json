@@ -973,5 +973,9 @@
   "report.copy": "Chép",
   "report.copied": "Đã chép",
   "report.truncated": "Nội dung dài nên đã được cắt trong liên kết; bản đầy đủ đã chép vào clipboard.",
-  "report.close": "Đóng"
+  "report.close": "Đóng",
+  "store.managed_by_store": "Bản này được cập nhật qua Microsoft Store",
+  "store.autostart_unavailable": "Bản Microsoft Store không hỗ trợ mở cùng Windows.",
+  "store.webview2_missing_title": "FlashTransAI không thể khởi động",
+  "store.webview2_missing": "FlashTransAI cần Microsoft Edge WebView2 Runtime nhưng máy này chưa cài.\n\nHãy cài tại {url} rồi mở lại FlashTransAI."
 }

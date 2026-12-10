@@ -983,5 +983,9 @@
   "report.copy": "Copy",
   "report.copied": "Copied",
   "report.truncated": "The text was long and was cut in the link; the full text was copied to the clipboard.",
-  "report.close": "Close"
+  "report.close": "Close",
+  "store.managed_by_store": "This version is updated through the Microsoft Store",
+  "store.autostart_unavailable": "Opening at startup is not available in the Microsoft Store version.",
+  "store.webview2_missing_title": "FlashTransAI cannot start",
+  "store.webview2_missing": "FlashTransAI needs the Microsoft Edge WebView2 Runtime, which is not installed on this computer.\n\nInstall it from {url} and open FlashTransAI again."
 }

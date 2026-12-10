@@ -7,6 +7,8 @@ src-tauri/binaries/
 src-tauri/tauri.sidecar.conf.json
 /models/
 *.gguf
+# SPEC-057 AC-057-23: 224-byte metadata-only file written by make-tiny-gguf.mjs (no model, no third-party content)
+!tests/fixtures/tiny-vocab.gguf
 *.onnx
 tests/eval/out/
 .env

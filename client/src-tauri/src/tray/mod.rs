@@ -218,6 +218,23 @@ pub enum MenuEntry {
     Separator,
 }
 
+/// SPEC-057 AC-057-16: the Store build has no "open at login" (the registry `Run` key is virtualised inside the
+/// package, so the plugin would do nothing useful). The IPC command and the start-up sync refuse with this code.
+pub const STORE_UNSUPPORTED: &str = "store_unsupported";
+
+pub fn launch_at_login_guard(dist: crate::distribution::Distribution) -> Result<(), &'static str> {
+    if dist.is_store() {
+        Err(STORE_UNSUPPORTED)
+    } else {
+        Ok(())
+    }
+}
+
+/// The menu shows "Update" only while an update is required (SPEC-013); the Store build never reports one.
+pub fn update_required(view: &crate::update::UpdateView) -> bool {
+    view.status == crate::update::Status::Required
+}
+
 /// Everything the menu and the icon depend on.
 #[derive(Debug, Clone)]
 pub struct TraySnapshot {
@@ -1668,6 +1685,108 @@ mod tests {
                     .any(|l| l.contains('猫') || l.contains("Mèo"))
             );
         }
+    }
+
+    struct NoSink;
+    impl crate::update::UpdateSink for NoSink {
+        fn status(&self, _: &crate::update::UpdateView) {}
+    }
+    struct NoGate;
+    impl crate::update::Gate for NoGate {
+        fn set_blocked(&self, _: bool) {}
+    }
+
+    #[test]
+    fn ac_057_14_store_menu_has_no_update_item_and_stays_usable_with_a_required_policy_stored() {
+        use crate::distribution::Distribution;
+        use crate::update::{UpdateChecker, UpdateConfig};
+        use flashtrans_protocol::{Version, VersionPolicy};
+        // A policy stored by an NSIS run that blocks this version (shared data folder).
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("update-state.json");
+        let policy = VersionPolicy {
+            min_supported: Version::parse("9.0.0").unwrap(),
+            ..VersionPolicy::default()
+        };
+        std::fs::write(
+            &path,
+            serde_json::to_vec(&serde_json::json!({ "policy": policy })).unwrap(),
+        )
+        .unwrap();
+        let open = |dist| {
+            UpdateChecker::open(
+                UpdateConfig::new("https://example.invalid", "1.0.0", false)
+                    .with_distribution(dist),
+                &path,
+                Arc::new(NoSink),
+                Arc::new(NoGate),
+            )
+        };
+        let item = |m: &[MenuEntry], a: MenuAction| {
+            m.iter().find_map(|e| match e {
+                MenuEntry::Action {
+                    action, enabled, ..
+                } if *action == a => Some(*enabled),
+                _ => None,
+            })
+        };
+        // Direct build: the stored policy blocks and the menu offers "Update".
+        let mut s = snap(Status::Idle, false);
+        s.update_required = update_required(&open(Distribution::Direct).view());
+        let direct = build_menu(&s, true);
+        assert_eq!(item(&direct, MenuAction::Update), Some(true));
+        assert_eq!(item(&direct, MenuAction::SelectRegion), Some(false));
+        // Store build: no "Update" item, nothing else switched off.
+        s.update_required = update_required(&open(Distribution::Store).view());
+        let store = build_menu(&s, true);
+        assert_eq!(item(&store, MenuAction::Update), None);
+        for a in [
+            MenuAction::OpenMain,
+            MenuAction::SelectRegion,
+            MenuAction::ToggleTranslate,
+            MenuAction::OpenSettings,
+            MenuAction::Quit,
+        ] {
+            assert_eq!(item(&store, a), Some(true), "{a:?} stays on");
+        }
+    }
+
+    #[test]
+    fn ac_057_16_store_build_refuses_launch_at_login_and_the_tray_has_no_such_item() {
+        use crate::distribution::Distribution;
+        assert_eq!(
+            launch_at_login_guard(Distribution::Store),
+            Err("store_unsupported")
+        );
+        assert_eq!(launch_at_login_guard(Distribution::Direct), Ok(()));
+        // The tray never had an "open at login" item.
+        let ids = [
+            MenuAction::OpenMain,
+            MenuAction::SelectRegion,
+            MenuAction::ToggleFrame,
+            MenuAction::ClearRegion,
+            MenuAction::ToggleTranslate,
+            MenuAction::HoldTranslation,
+            MenuAction::ToggleOcrOnly,
+            MenuAction::ShowFloat,
+            MenuAction::CopySource,
+            MenuAction::CopyTranslation,
+            MenuAction::OpenSettings,
+            MenuAction::Update,
+            MenuAction::Quit,
+        ]
+        .map(MenuAction::id);
+        assert!(
+            ids.iter()
+                .all(|i| !i.contains("login") && !i.contains("autostart"))
+        );
+        // The IPC command refuses before it touches the plugin.
+        let src = include_str!("tauri_tray.rs");
+        let f = &src[src.find("pub fn background_set_launch_at_login").unwrap()..];
+        assert!(
+            f.find("launch_at_login_guard").unwrap() < f.find("app.autolaunch()").unwrap(),
+            "guard first"
+        );
     }
 
     #[test]

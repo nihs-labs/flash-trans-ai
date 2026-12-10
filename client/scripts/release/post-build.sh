@@ -57,6 +57,29 @@ sandbox_smoke() {
   ( cd "$ROOT" && CI="${CI:-true}" FLASHTRANS_LLAMA_SERVER="$1" cargo test --release --target "$TRIPLE" -p flashtrans-ai --features test-probe --test sandbox_probe ac_027_20 -- --ignored )
 }
 
+# SPEC-057: gói MSIX (Microsoft Store) đóng từ CHÍNH cây NSIS đã cài ($1) rồi kiểm trên runner Windows (AC-057-05..29).
+# Gói + .sha256 (+ báo cáo WACK) vào ${STORE_DIR:-dist-store}; chứng chỉ thử / bản sao đã ký không bao giờ ở đó.
+# MSIX_DRY_RUN=1 (job dry-run): gói kiểm chưa ký đặt tên -dryrun. MSIX=0 tắt (máy dev không có Windows SDK).
+msix_build_and_check() {
+  local app="$1" plan store file kind mver check=""
+  plan="$(node "$HERE/msix-plan.mjs" "$VERSION" ${MSIX_DRY_RUN:+--dry-run})"
+  file="$(printf '%s\n' "$plan" | sed -n 's/^file=//p')"
+  kind="$(printf '%s\n' "$plan" | sed -n 's/^kind=//p')"
+  mver="$(printf '%s\n' "$plan" | sed -n 's/^msix_version=//p')"
+  printf '%s\n' "$plan" | sed -n 's/^summary=//p' | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  case "$VERSION" in *-*) check="--check" ;; esac
+  store="${STORE_DIR:-$ROOT/dist-store}"; mkdir -p "$store"
+  node "$HERE/make-msix.mjs" --version "$VERSION" $check --nsis-dir "$app" --out "$store/$file" --stage "$UNPACK/msix-stage"
+  node "$HERE/inspect-bundle.mjs" windows-msix "$UNPACK/msix-stage" --installer "$store/$file"
+  ( cd "$store" && sha256sum "$file" > "$file.sha256" )
+  pwsh -NoProfile -File "$HERE/msix-smoke.ps1" \
+    -Msix "$(cygpath -w "$store/$file")" -MsixVersion "$mver" -Version "$VERSION" \
+    -Identity "$(cygpath -w "$ROOT/src-tauri/windows/store/identity.json")" \
+    -NsisDir "$(cygpath -w "$app")" -Fixture "$(cygpath -w "$ROOT/tests/fixtures/tiny-vocab.gguf")" \
+    -ReportDir "$(cygpath -w "$store")"
+  echo "msix: $kind $file ($mver)"
+}
+
 case "$OS" in
   macos)
     APP="$(ls -d "$BUNDLE"/macos/*.app | head -1)"
@@ -111,7 +134,9 @@ case "$OS" in
     SETUP="$(ls "$BUNDLE"/nsis/*-setup.exe | head -1)"
     # NSIS im lặng vào thư mục tạm (cài cho người dùng hiện tại, không cần admin).
     phase "NSIS silent install"
-    "$SETUP" /S "/D=$(cygpath -w "$UNPACK/app")"
+    # MSYS_NO_PATHCONV: Git Bash would turn `/S` and `/D=…` into paths, and the installer would open its window
+    # and wait for a click. The time limit stops a hang instead of burning the whole job.
+    MSYS_NO_PATHCONV=1 timeout 600 "$SETUP" /S "/D=$(cygpath -w "$UNPACK/app")"
     phase "inspect"
     node "$HERE/inspect-bundle.mjs" windows "$UNPACK/app" --installer "$SETUP"
     # AC-056-46: bộ cài NSIS đã cài im lặng; chạy chính app đã cài với --self-check.
@@ -123,6 +148,8 @@ case "$OS" in
     smoke "$UNPACK/app/llama-server.exe"
     phase "sandbox test (cargo test --release)"
     sandbox_smoke "$UNPACK/app/llama-server.exe"
+    phase "MSIX build and check (SPEC-057)"
+    if [ "${MSIX:-1}" = "1" ]; then msix_build_and_check "$UNPACK/app"; fi
     phase "windows checks done"
     ;;
   *) echo "os không hợp lệ: $OS" >&2; exit 2 ;;

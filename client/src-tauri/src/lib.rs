@@ -12,6 +12,7 @@ pub mod copy;
 pub mod dev_tools;
 pub mod dictionary;
 pub mod dictionary_commands;
+pub mod distribution;
 pub mod error;
 pub mod explain_commands;
 pub mod float_window;
@@ -36,6 +37,7 @@ pub mod region_commands;
 pub mod release_source;
 pub mod report;
 pub mod sandbox;
+pub mod self_check;
 pub mod settings;
 pub mod settings_commands;
 pub mod sysnotify;
@@ -67,13 +69,46 @@ pub fn self_check_line() -> String {
 /// Returns `None` when the flag is absent.
 pub fn run_self_check(args: &[String]) -> Option<i32> {
     let i = args.iter().position(|a| a == SELF_CHECK_FLAG)?;
+    // SPEC-057 AC-057-23: `--self-check sidecar <fixture> <result> [--profile <name>]`.
+    if args.get(i + 1).map(String::as_str) == Some(self_check::SIDECAR_ARG) {
+        return Some(self_check::run_sidecar_self_check(&args[i + 2..]));
+    }
     let line = self_check_line();
     println!("{line}");
     let file = args.get(i + 1).filter(|p| !p.starts_with('-'));
     Some(match file {
-        Some(path) if std::fs::write(path, &line).is_err() => 3,
+        // SPEC-057 AC-057-21: the result file also says which distribution this is.
+        Some(path)
+            if std::fs::write(
+                path,
+                self_check::result_text(&line, distribution::distribution()),
+            )
+            .is_err() =>
+        {
+            3
+        }
         _ => 0,
     })
+}
+
+/// Before any window exists (SPEC-057 AC-057-17): the Store build cannot install the WebView2 Runtime itself, so when
+/// it is missing say so with a system message and return the exit code to quit with.
+pub fn startup_preflight() -> Option<i32> {
+    let lang = i18n::ui_language_from_os();
+    distribution::webview2_preflight(
+        distribution::distribution(),
+        distribution::webview2_runtime_present,
+        || {
+            distribution::message_box(
+                &i18n::tr(lang, "store.webview2_missing_title", &[]),
+                &i18n::tr(
+                    lang,
+                    "store.webview2_missing",
+                    &[("url", distribution::WEBVIEW2_DOWNLOAD_URL)],
+                ),
+            )
+        },
+    )
 }
 
 use tauri::Manager;
@@ -754,6 +789,7 @@ pub fn run() {
     }
     let main_handler = typed_handler(tauri::generate_handler![
         commands::app_info,
+        commands::app_distribution,
         report::report_sanitize,
         copy::clipboard_write_text,
         region_commands::toolbar_copy_feedback,

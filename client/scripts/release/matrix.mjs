@@ -29,7 +29,7 @@ export function buildMatrix(platforms, version) {
       `platforms không hợp lệ: "${platforms ?? ""}" (hợp lệ: ${VALID_PLATFORMS.join(", ")}; ghép bằng dấu phẩy)`,
     );
   const groups = parts.includes("all") ? ["macos", "windows", "linux"] : parts;
-  const include = ALL.filter((e) => !e.off && groups.includes(e.group)).map(({ group, off, ...e }) => ({
+  const include = ALL.filter((e) => !e.off && groups.includes(e.group)).map(({ group, off: _off, ...e }) => ({
     ...e,
     bundles: group === "windows" ? windowsBundles(version).bundles : BUNDLES[group],
   }));

@@ -10,26 +10,21 @@ fn main() {
     }
     // SPEC-027 AC-027-16: the elevated helper of the Windows sandbox. It only
     // exempts the sidecar's AppContainer from the loopback block, then exits.
+    // Only the app's own profile; the test profile only in a debug build or on CI.
     #[cfg(windows)]
-    if std::env::args().any(|a| a == flashtrans_ai_lib::sandbox::GRANT_FLAG) {
-        let args: Vec<String> = std::env::args().collect();
-        let profile = args
-            .iter()
-            .position(|a| a == flashtrans_ai_lib::sandbox::PROFILE_FLAG)
-            .and_then(|i| args.get(i + 1))
-            .map(String::as_str)
-            .unwrap_or(flashtrans_ai_lib::sandbox::DEFAULT_PROFILE);
-        // Only the app's own profile; the test profile only in a debug build or on CI.
-        let allowed = profile == flashtrans_ai_lib::sandbox::DEFAULT_PROFILE
-            || (profile == flashtrans_ai_lib::sandbox::TEST_PROFILE
-                && (cfg!(debug_assertions) || std::env::var_os("CI").is_some()));
-        if !allowed {
-            std::process::exit(2);
+    {
+        let all: Vec<String> = std::env::args().collect();
+        if let Some(code) = flashtrans_ai_lib::sandbox::grant_cli(
+            &all,
+            cfg!(debug_assertions),
+            std::env::var_os("CI").is_some(),
+            flashtrans_ai_lib::sandbox::run_grant_helper,
+        ) {
+            std::process::exit(code);
         }
-        let code = match flashtrans_ai_lib::sandbox::run_grant_helper(profile) {
-            Ok(()) => 0,
-            Err(_) => 1,
-        };
+    }
+    // SPEC-057 AC-057-17: the Store build needs the WebView2 Runtime; say so before any window exists.
+    if let Some(code) = flashtrans_ai_lib::startup_preflight() {
         std::process::exit(code);
     }
     flashtrans_ai_lib::run()

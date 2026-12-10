@@ -25,10 +25,117 @@ pub mod windows;
 
 pub mod consent;
 mod plain;
+#[cfg(test)]
+mod store_tests;
 
 pub use plain::PlainBackend;
 #[cfg(windows)]
-pub use windows::{DEFAULT_PROFILE, GRANT_FLAG, PROFILE_FLAG, TEST_PROFILE, run_grant_helper};
+pub use windows::run_grant_helper;
+
+/// AppContainer profile of the app; tests use their own so a test run never
+/// touches the real exemption (SPEC-027 §7).
+pub const DEFAULT_PROFILE: &str = "FlashTransAI.Sidecar";
+pub const TEST_PROFILE: &str = "FlashTransAI.Sidecar.Test";
+/// `--grant-sidecar-loopback --profile <name>`
+pub const PROFILE_FLAG: &str = "--profile";
+/// Command line of the elevated helper (run by `main`).
+pub const GRANT_FLAG: &str = "--grant-sidecar-loopback";
+
+/// Which profile the elevated helper / the sidecar self-check may use: the app's own profile; the test profile only in
+/// a debug build or on CI (SPEC-027 AC-027-16, SPEC-057 AC-057-22). Pure, so it is tested on every OS.
+pub fn profile_allowed(profile: &str, debug_build: bool, ci: bool) -> bool {
+    profile == DEFAULT_PROFILE || (profile == TEST_PROFILE && (debug_build || ci))
+}
+
+/// `--result <file>` of the elevated helper: a packaged app is started by activation, which hands back no exit code
+/// that is always readable, so the helper also writes `ok` / `error: …` (SPEC-057 AC-057-22).
+pub const RESULT_FLAG: &str = "--result";
+
+/// The value after `flag` in `args`, if any.
+pub fn flag_value<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
+    let i = args.iter().position(|a| a == flag)?;
+    args.get(i + 1)
+        .map(String::as_str)
+        .filter(|v| !v.starts_with("--"))
+}
+
+/// The elevated helper `--grant-sidecar-loopback [--profile <name>] [--result <file>]` (SPEC-027 AC-027-16).
+/// `None` when the flag is absent. Exit code: 0 granted, 1 failed, 2 profile not allowed here. `grant` does the
+/// OS work (injected so this is tested on every OS).
+pub fn grant_cli(
+    args: &[String],
+    debug_build: bool,
+    ci: bool,
+    grant: impl FnOnce(&str) -> Result<(), String>,
+) -> Option<i32> {
+    if !args.iter().any(|a| a == GRANT_FLAG) {
+        return None;
+    }
+    let profile = flag_value(args, PROFILE_FLAG).unwrap_or(DEFAULT_PROFILE);
+    let (code, text) = if !profile_allowed(profile, debug_build, ci) {
+        (2, "error: profile not allowed".to_string())
+    } else {
+        match grant(profile) {
+            Ok(()) => (0, "ok".to_string()),
+            Err(e) => (1, format!("error: {e}")),
+        }
+    };
+    if let Some(file) = flag_value(args, RESULT_FLAG) {
+        let _ = std::fs::write(file, &text);
+    }
+    Some(code)
+}
+
+/// What the Windows backend does to the folders of one start (SPEC-057 AC-057-18).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AclAccess {
+    ReadExecute,
+    All,
+}
+
+/// Sets the access the AppContainer needs on the program folder, the model folder and the scratch folder, through
+/// `grant`. In the Store build the program folder is the package folder (owned by TrustedInstaller, readable and
+/// executable by `ALL APPLICATION PACKAGES`), so no ACL is set there; a failure on the program folder of a `Direct`
+/// build stays an error. Pure apart from `grant`.
+pub fn apply_acl_plan(
+    dist: crate::distribution::Distribution,
+    bin: &Path,
+    model: &Path,
+    scratch: &Path,
+    mut grant: impl FnMut(&Path, AclAccess) -> Result<(), String>,
+) -> Result<(), String> {
+    if !dist.is_store() {
+        grant(bin, AclAccess::ReadExecute)?;
+    }
+    grant(model, AclAccess::ReadExecute)?;
+    grant(scratch, AclAccess::All)
+}
+
+/// Is `profile` already exempt from the loopback block? Other OSes have no such block.
+pub fn loopback_exempt(profile: &str) -> bool {
+    #[cfg(windows)]
+    {
+        windows::loopback_exempt_now(profile)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = profile;
+        true
+    }
+}
+
+/// The backend for a named AppContainer profile (Windows); the OS backend elsewhere.
+pub fn backend_for_profile(profile: &str) -> std::sync::Arc<dyn SandboxBackend> {
+    #[cfg(windows)]
+    {
+        std::sync::Arc::new(windows::AppContainerBackend::with_profile(profile))
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = profile;
+        os_backend()
+    }
+}
 
 /// What the sandboxed program may do (AC-027-08..11).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

@@ -315,6 +315,41 @@ async fn ac_017_11_fetches_verifies_caches_and_applies_newer_catalog() {
     }
 }
 
+/// SPEC-057 AC-057-15: the Store build turns the app update check off but the catalog (and content) sync, which only
+/// moves data, works as before: the fetcher takes the same API base from the same config.
+#[tokio::test]
+async fn ac_057_15_store_build_still_syncs_the_catalog() {
+    use flashtrans_ai_lib::distribution::Distribution;
+    use flashtrans_ai_lib::update::UpdateConfig;
+    let e = env().await;
+    let a = data(1, KB);
+    let a_url = e.serve("a.bin", &a);
+    let cfg = UpdateConfig::new(&e.api.base, "1.3.0", true).with_distribution(Distribution::Store);
+    assert!(
+        cfg.store_managed && !cfg.enabled,
+        "the app update check is off"
+    );
+    std::fs::create_dir_all(&e.root).unwrap();
+    // The same construction as `open_model_store` in lib.rs.
+    let mut fc = FetcherConfig::new(
+        &cfg.api_base,
+        keys(),
+        e.root.join("catalog.signed.json"),
+        vec!["127.0.0.1".into()],
+    );
+    fc.net = net();
+    fc.timeout = Duration::from_secs(2);
+    let fetcher = CatalogFetcher::new(fc, 1);
+    assert!(fetcher.enabled());
+    e.api
+        .set(envelope(2, &[model("a", &[("m.bin", vec![a_url], &a)])]));
+    let SyncOutcome::Updated(catalog) = fetcher.sync(true).await else {
+        panic!("the Store build must still receive a newer catalog");
+    };
+    assert_eq!(catalog.version, 2);
+    assert!(e.root.join("catalog.signed.json").is_file(), "cached");
+}
+
 #[tokio::test]
 async fn ac_017_11_server_errors_keep_the_current_catalog() {
     let e = env().await;

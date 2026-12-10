@@ -13,6 +13,7 @@ vi.mock("@tauri-apps/api/event", () => ({
 
 import Page from "./+page.svelte";
 import ThemeSwitch from "$lib/components/ThemeSwitch.svelte";
+import { distribution } from "$lib/distribution.svelte";
 import { settings, type Settings } from "$lib/settings.svelte";
 import { acceleratorFromEvent, formatAccelerator } from "$lib/shortcut-format";
 
@@ -73,6 +74,7 @@ function backend(
     tray?: boolean;
     autostart?: boolean;
     autostartFails?: boolean;
+    distribution?: "store" | "direct";
     power?: { status: string; saver_active: boolean };
     issues?: { action: string; accelerator: string; error: string }[];
   } = {},
@@ -108,6 +110,8 @@ function backend(
       case "overlay_capture_support":
         if (opts.overlayExcluded === undefined) throw new Error(cmd);
         return { excluded: opts.overlayExcluded };
+      case "app_distribution":
+        return opts.distribution ?? "direct";
       case "app_info":
         return {
           name: "FlashTransAI",
@@ -133,6 +137,7 @@ const updates = () => invoke.mock.calls.filter((c) => c[0] === "settings_update"
 
 beforeEach(() => {
   invoke.mockReset();
+  distribution.reset();
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -568,6 +573,20 @@ describe("overlay capture warning (SPEC-007)", () => {
     await waitFor(() =>
       expect(invoke).toHaveBeenCalledWith("background_set_launch_at_login", { enabled: false }),
     );
+  });
+
+  it("AC-057-16: the Microsoft Store build has no 'open at startup' switch and never calls the command", async () => {
+    await renderSettings({ distribution: "store" });
+    await screen.findByTestId("autostart-unavailable");
+    expect(screen.queryByTestId("autostart-state")).toBeNull();
+    expect(screen.queryByRole("group", { name: "Mở FlashTransAI khi khởi động máy" })).toBeNull();
+    expect(invoke).not.toHaveBeenCalledWith("background_set_launch_at_login", expect.anything());
+  });
+
+  it("AC-057-16: the direct build keeps the switch", async () => {
+    await renderSettings({ distribution: "direct" });
+    expect(screen.getByRole("group", { name: "Mở FlashTransAI khi khởi động máy" })).toBeInTheDocument();
+    expect(screen.queryByTestId("autostart-unavailable")).toBeNull();
   });
 
   it("AC-020-09: the switch follows the OS, not the settings file", async () => {

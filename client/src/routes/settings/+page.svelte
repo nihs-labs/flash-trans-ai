@@ -21,6 +21,7 @@
   import { getAppInfo, LANG_LABELS, type AppInfo, type LangCode } from "$lib/api";
   import { backgroundApi, type BackgroundStatus } from "$lib/background";
   import { compute } from "$lib/compute.svelte";
+  import { distribution } from "$lib/distribution.svelte";
   import { overlayApi } from "$lib/overlay.svelte";
   import { power, powerLine } from "$lib/power.svelte";
   import {
@@ -85,6 +86,7 @@
     return () => power.disconnect();
   });
   onMount(async () => {
+    void distribution.load();
     settings.start().catch(() => {});
     const [i, d, o, b] = await Promise.allSettled([
       getAppInfo(),
@@ -734,32 +736,37 @@
             save("background.run_in_background", { background: { run_in_background: v === "on" } })}
         />
       </div>
-      <div class="row">
-        <div>
-          <div class="t">{t("settings.open_flashtransai_at_startup")}</div>
-          <div class="d">
-            {t("settings.opens_hidden_in_the_tray")}
-            <span data-testid="autostart-state">
-              <StableLabel
-                text={bgStatus?.launch_at_login
-                  ? t("settings.registered_with_the_system")
-                  : t("settings.not_registered_with_the_system")}
-                options={[
-                  t("settings.registered_with_the_system"),
-                  t("settings.not_registered_with_the_system"),
-                ]}
-              />
-            </span>
+      {#if distribution.isStore}
+        <!-- SPEC-057 AC-057-16: the Microsoft Store build has no "open at login" switch. -->
+        <p class="d" data-testid="autostart-unavailable">{t("store.autostart_unavailable")}</p>
+      {:else}
+        <div class="row">
+          <div>
+            <div class="t">{t("settings.open_flashtransai_at_startup")}</div>
+            <div class="d">
+              {t("settings.opens_hidden_in_the_tray")}
+              <span data-testid="autostart-state">
+                <StableLabel
+                  text={bgStatus?.launch_at_login
+                    ? t("settings.registered_with_the_system")
+                    : t("settings.not_registered_with_the_system")}
+                  options={[
+                    t("settings.registered_with_the_system"),
+                    t("settings.not_registered_with_the_system"),
+                  ]}
+                />
+              </span>
+            </div>
+            {#if errors[LAUNCH_KEY]}<p class="err" role="alert">{errors[LAUNCH_KEY]}</p>{/if}
           </div>
-          {#if errors[LAUNCH_KEY]}<p class="err" role="alert">{errors[LAUNCH_KEY]}</p>{/if}
+          <Segmented
+            label={t("settings.open_flashtransai_at_startup")}
+            value={bgStatus?.launch_at_login ? "on" : "off"}
+            options={onOff}
+            onchange={(v) => setLaunchAtLogin(v === "on")}
+          />
         </div>
-        <Segmented
-          label={t("settings.open_flashtransai_at_startup")}
-          value={bgStatus?.launch_at_login ? "on" : "off"}
-          options={onOff}
-          onchange={(v) => setLaunchAtLogin(v === "on")}
-        />
-      </div>
+      {/if}
       {#if isMac}
         <div class="row" data-testid="hide-dock-row">
           <div>

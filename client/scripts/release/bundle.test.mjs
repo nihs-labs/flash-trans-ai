@@ -4,6 +4,7 @@ import { buildSidecarConfig } from "../../scripts/sidecar-config.mjs";
 import {
   MAX_INSTALLER_BYTES,
   MAX_WIN_LINUX_BYTES,
+  MAX_APPIMAGE_BYTES,
   checkContents,
   checkDeps,
   checkSizes,
@@ -193,7 +194,9 @@ describe("AC-022-12 installer size", () => {
   });
   it("AC-022-12: over the threshold fails", () => {
     expect(checkSizes({ "big.dmg": MAX_INSTALLER_BYTES + 1 }).problems.join()).toContain("big.dmg");
-    expect(checkSizes({ "big.AppImage": MAX_WIN_LINUX_BYTES + 1 }).problems.join()).toContain("big.AppImage");
+    expect(checkSizes({ "big.AppImage": MAX_APPIMAGE_BYTES + 1 }).problems.join()).toContain("big.AppImage");
+    expect(checkSizes({ "ok.AppImage": 117 * 1024 * 1024 }).problems).toEqual([]);
+    expect(checkSizes({ "big.deb": MAX_WIN_LINUX_BYTES + 1 }).problems.join()).toContain("big.deb");
     expect(checkSizes({ "big-setup.exe": MAX_WIN_LINUX_BYTES + 1 }).problems.join()).toContain(
       "big-setup.exe",
     );

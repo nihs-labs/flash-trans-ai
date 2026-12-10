@@ -19,7 +19,7 @@ use crate::models::{ModelKind, ModelStore};
 use crate::pipeline_commands::Translation;
 use crate::region::RegionController;
 use crate::settings::{SettingsStore, ShortcutAction};
-use crate::update::{Status as UpdateStatus, UpdateChecker};
+use crate::update::UpdateChecker;
 use crate::{model_commands, pipeline_commands, region, settings_commands, update_commands};
 
 pub const TRAY_ID: &str = "main";
@@ -350,7 +350,7 @@ impl TraySource for AppTraySource {
         TraySnapshot {
             pipeline: self.translation.pipeline.state(),
             lang: s.appearance.ui_language,
-            update_required: self.checker.view().status == UpdateStatus::Required,
+            update_required: super::update_required(&self.checker.view()),
             display: s.effective_display(),
             float_window: s.overlay.float_window,
             model: self
@@ -402,7 +402,7 @@ pub fn install(
     app.manage(bg.clone());
 
     let args: Vec<String> = std::env::args().collect();
-    let update_required = checker.view().status == UpdateStatus::Required;
+    let update_required = super::update_required(&checker.view());
     match build_tray(app, bg.clone(), platform) {
         Ok(_) => bg.set_tray_available(true),
         Err(e) => eprintln!("[tray] no tray icon on this system: {e}"),
@@ -456,8 +456,10 @@ pub fn install(
         });
     });
 
-    // AC-020-09: show what the OS says, not only what the file says.
-    if let Ok(os) = app.autolaunch().is_enabled() {
+    // AC-020-09: show what the OS says, not only what the file says. Not in the Store build (AC-057-16).
+    if super::launch_at_login_guard(crate::distribution::distribution()).is_ok()
+        && let Ok(os) = app.autolaunch().is_enabled()
+    {
         let stored = app
             .state::<SettingsStore>()
             .get()
@@ -480,6 +482,9 @@ pub fn install(
 
 /// A reset (or any direct edit) of `background.launch_at_login` reaches the OS.
 fn sync_autostart_to_settings(app: &AppHandle) {
+    if super::launch_at_login_guard(crate::distribution::distribution()).is_err() {
+        return; // AC-057-16: 0 registry writes in the Store build
+    }
     let want = app
         .state::<SettingsStore>()
         .get()
@@ -518,7 +523,8 @@ pub fn background_status(app: AppHandle, bg: State<'_, Arc<Background>>) -> Back
         } else {
             "linux"
         },
-        launch_at_login: app.autolaunch().is_enabled().unwrap_or(false),
+        launch_at_login: super::launch_at_login_guard(crate::distribution::distribution()).is_ok()
+            && app.autolaunch().is_enabled().unwrap_or(false),
     }
 }
 
@@ -529,6 +535,7 @@ pub fn background_set_launch_at_login(
     store: State<'_, SettingsStore>,
     enabled: bool,
 ) -> Result<bool, String> {
+    super::launch_at_login_guard(crate::distribution::distribution()).map_err(str::to_string)?;
     let manager = app.autolaunch();
     let done = if enabled {
         manager.enable()

@@ -1,6 +1,7 @@
 // Version status, release notes and forced update (SPEC-013).
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { distribution } from "./distribution.svelte";
 import { formatDate, getLocale, t } from "./i18n/index.svelte";
 
 export type UpdateStatus = "required" | "available" | "up_to_date" | "unknown";
@@ -88,6 +89,8 @@ export function installErrorMessage(err: unknown): string {
       return t("update.installed_from_a_deb_package");
     case "msi_managed":
       return t("update.installed_from_an_msi_package");
+    case "store_managed":
+      return t("store.managed_by_store");
     case "install":
       return t("update.couldn_t_install_the_update");
     case "no_update":
@@ -106,7 +109,29 @@ export function formatCheckedAt(secs: number | null | undefined): string | null 
 }
 
 class UpdateState {
-  view = $state<UpdateView | null>(null);
+  private raw = $state<UpdateView | null>(null);
+  /**
+   * What the core reported. In the Microsoft Store build the Store does the updating (SPEC-057 AC-057-14), so
+   * whatever arrives (a stale "available" / "required") is shown as "unknown": no banner, badge, gate or dialog.
+   */
+  get view(): UpdateView | null {
+    const v = this.raw;
+    if (!v || !distribution.isStore) return v;
+    return {
+      ...v,
+      status: "unknown",
+      latest: null,
+      min_supported: null,
+      message: null,
+      release_notes: null,
+      just_updated_from: null,
+      server_unreachable: false,
+      download_url: null,
+    };
+  }
+  set view(v: UpdateView | null) {
+    this.raw = v;
+  }
   progress = $state<InstallProgress | null>(null);
   /** Release notes dialog opened by the user ("before" an update, or "all"). */
   dialog = $state<"before" | "all" | null>(null);
@@ -164,6 +189,7 @@ class UpdateState {
   }
 
   private async init() {
+    await distribution.load();
     await listen<UpdateView>("update://status", ({ payload }) => (this.view = payload));
     await listen<InstallProgress>("update://progress", ({ payload }) => (this.progress = payload));
     this.view = await updateApi.status();

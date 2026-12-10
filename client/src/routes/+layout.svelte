@@ -10,6 +10,7 @@
   import UpdateGate from "$lib/components/UpdateGate.svelte";
   import Toaster from "$lib/components/Toaster.svelte";
   import VersionBadge from "$lib/components/VersionBadge.svelte";
+  import { distribution } from "$lib/distribution.svelte";
   import { update } from "$lib/update.svelte";
   import { getAppInfo } from "$lib/api";
   import { settings } from "$lib/settings.svelte";
@@ -67,6 +68,7 @@
     )
       .then((stop) => (stopNav = stop))
       .catch(() => {});
+    void distribution.load();
     update
       .start()
       .catch(() => {})
@@ -90,7 +92,7 @@
   <AppShell
     {version}
     inert={update.view?.status === "required"}
-    onversionclick={() => (update.dialog = "all")}
+    onversionclick={distribution.isStore ? undefined : () => (update.dialog = "all")}
   >
     {#snippet footer()}<VersionBadge />{/snippet}
     {#snippet banner()}<UpdateBanner />{/snippet}

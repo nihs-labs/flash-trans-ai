@@ -18,6 +18,10 @@ export const MAX_MSI_BYTES = 25 * 1024 * 1024;
  * CPU builds (one per instruction set, ~23 MB compressed), so they get their own limit. macOS stays at 25 MiB.
  */
 export const MAX_WIN_LINUX_BYTES = 50 * 1024 * 1024;
+/** AppImage bundles WebKitGTK + GTK (measured 117 MiB on 2026-12-10), so it gets its own limit. */
+export const MAX_APPIMAGE_BYTES = 150 * 1024 * 1024;
+/** SPEC-057 AC-057-07 / NFR-057-02: ngưỡng của gói .msix (cùng ngưỡng bộ cài Windows). */
+export const MSIX_MAX_BYTES = 52_428_800;
 export const FORBIDDEN_EXT = [".gguf", ".onnx", ".safetensors", ".pdb"];
 const DICT_PACK_RE = /(^|[/\\])(dict|dictionary)[^/\\]*\.(tar\.zst|zst|sqlite|db)$/i;
 const BUILD_PATHS = [
@@ -42,10 +46,11 @@ export const MAIN_NAMES = {
   windows: [MAIN_EXE.windows],
   linux: [MAIN_EXE.linux],
   "windows-msi": [MAIN_EXE.windows],
+  "windows-msix": [MAIN_EXE.windows], // SPEC-057 AC-057-06: cây giải nén `makeappx unpack`, cùng luật như `windows`
 };
 /** Tên theo productName: không được có trong cây MSI (AC-022-57, §4.13 — dấu hiệu build đã đặt mainBinaryName). */
 const PRODUCT_EXE = "FlashTransAI.exe";
-const osOf = (os) => (os === "windows-msi" ? "windows" : os);
+const osOf = (os) => (os === "windows-msi" || os === "windows-msix" ? "windows" : os);
 
 /**
  * Pure. `files` = relative paths ("/" separated) of everything in the package.
@@ -203,15 +208,24 @@ export function checkSizes(
   max = MAX_INSTALLER_BYTES,
   maxMsi = MAX_MSI_BYTES,
   maxWinLinux = MAX_WIN_LINUX_BYTES,
+  maxAppImage = MAX_APPIMAGE_BYTES,
+  maxMsix = MSIX_MAX_BYTES,
 ) {
   const lines = Object.entries(sizes).map(([f, b]) => `${f}: ${b} byte`);
-  const limit = (f) => (/\.msi$/i.test(f) ? maxMsi : /\.(exe|AppImage|deb)$/i.test(f) ? maxWinLinux : max);
+  const limit = (f) =>
+    /\.msix$/i.test(f)
+      ? maxMsix
+      : /\.msi$/i.test(f)
+        ? maxMsi
+        : /\.AppImage$/i.test(f)
+          ? maxAppImage
+          : /\.(exe|deb)$/i.test(f)
+            ? maxWinLinux
+            : max;
+  const rule = (f) => (/\.msix$/i.test(f) ? "NFR-057-02" : /\.msi$/i.test(f) ? "NFR-022-07" : "NFR-022-01");
   const problems = Object.entries(sizes)
     .filter(([f, b]) => b > limit(f))
-    .map(
-      ([f, b]) =>
-        `${f}: ${b} byte vượt ngưỡng ${limit(f)} byte (${/\.msi$/i.test(f) ? "NFR-022-07" : "NFR-022-01"})`,
-    );
+    .map(([f, b]) => `${f}: ${b} byte vượt ngưỡng ${limit(f)} byte (${rule(f)})`);
   return { problems, lines };
 }
 
@@ -276,7 +290,9 @@ function toolDeps(os, root, rel) {
 async function main() {
   const [os, dir, ...rest] = process.argv.slice(2);
   if (!MAIN_NAMES[os] || !dir) {
-    console.error("usage: inspect-bundle.mjs <macos|windows|windows-msi|linux> <dir> [--installer <file>…]");
+    console.error(
+      "usage: inspect-bundle.mjs <macos|windows|windows-msi|windows-msix|linux> <dir> [--installer <file>…]",
+    );
     process.exit(2);
   }
   const { readFileSync } = await import("node:fs");

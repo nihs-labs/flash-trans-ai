@@ -50,18 +50,11 @@ use super::consent::{Consent, Elevator};
 use super::{SandboxBackend, SandboxError, SandboxPolicy, SandboxStatus, SpawnSpec, clean_env};
 use crate::translate::llama::ChildProc;
 
-/// AppContainer profile of the app; tests use their own so a test run never
-/// touches the real exemption (SPEC-027 §7).
-pub const DEFAULT_PROFILE: &str = "FlashTransAI.Sidecar";
-pub const TEST_PROFILE: &str = "FlashTransAI.Sidecar.Test";
-/// `--grant-sidecar-loopback --profile <name>`
-pub const PROFILE_FLAG: &str = "--profile";
+pub use super::{DEFAULT_PROFILE, GRANT_FLAG, PROFILE_FLAG, TEST_PROFILE};
 const PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES: usize = 0x0002_0009;
 const STILL_ACTIVE: u32 = 259;
 const GENERIC_READ_EXECUTE: u32 = 0x8000_0000 | 0x2000_0000;
 const GENERIC_ALL: u32 = 0x1000_0000;
-/// Command line of the elevated helper (run by `main`).
-pub const GRANT_FLAG: &str = "--grant-sidecar-loopback";
 
 /// `C:\Windows` from the OS (`GetSystemWindowsDirectoryW`), not from the
 /// environment of the app.
@@ -180,7 +173,7 @@ fn grant(path: &Path, sid: &Sid, access: u32) -> Result<(), String> {
 }
 
 /// Is the AppContainer already exempt from the loopback block?
-fn loopback_exempt_now(profile: &str) -> bool {
+pub fn loopback_exempt_now(profile: &str) -> bool {
     let Ok(sid) = app_container_sid(profile) else {
         return false;
     };
@@ -443,12 +436,21 @@ impl SandboxBackend for AppContainerBackend {
         let sid = app_container_sid(&self.profile).map_err(unavailable)?;
         let (bin, model, scratch) = policy.canonical_dirs();
         std::fs::create_dir_all(&scratch).map_err(|e| SandboxError::Spawn(e.to_string()))?;
-        self.ensure_acl(&sid, &bin, GENERIC_READ_EXECUTE)
-            .map_err(unavailable)?;
-        self.ensure_acl(&sid, &model, GENERIC_READ_EXECUTE)
-            .map_err(unavailable)?;
-        self.ensure_acl(&sid, &scratch, GENERIC_ALL)
-            .map_err(unavailable)?;
+        // SPEC-057 AC-057-18: no ACL change on the package folder of the Store build.
+        super::apply_acl_plan(
+            crate::distribution::distribution(),
+            &bin,
+            &model,
+            &scratch,
+            |path, access| {
+                let mask = match access {
+                    super::AclAccess::ReadExecute => GENERIC_READ_EXECUTE,
+                    super::AclAccess::All => GENERIC_ALL,
+                };
+                self.ensure_acl(&sid, path, mask)
+            },
+        )
+        .map_err(unavailable)?;
 
         let program = std::fs::canonicalize(&spec.program).unwrap_or_else(|_| spec.program.clone());
         let mut cmdline = quote(&program.to_string_lossy());

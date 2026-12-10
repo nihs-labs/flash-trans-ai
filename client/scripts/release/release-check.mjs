@@ -7,6 +7,7 @@ import { checkBuildEnv, checkPublicKeys, effectiveKeyEnv, loadTestKeys } from ".
 import { checkConfigRepo } from "./check-config.mjs";
 import { checkDevToolsRepo } from "./check-dev-tools.mjs";
 import { checkVersionRepo } from "./check-version.mjs";
+import { checkIdentity, loadIdentity } from "./make-msix.mjs";
 import { exitWith, isMain, readJson, repoRoot } from "./common.mjs";
 
 export function runChecks(root = repoRoot, { env = process.env, release = false } = {}) {
@@ -16,6 +17,8 @@ export function runChecks(root = repoRoot, { env = process.env, release = false 
   tag("version", checkVersionRepo(conf.version, root));
   tag("config", checkConfigRepo(root));
   tag("dev_tools", checkDevToolsRepo(root));
+  // SPEC-057 AC-057-09: định danh Store (không đổi nhầm).
+  tag("store", checkIdentity(loadIdentity(root)));
   tag("build_env", checkBuildEnv(env));
   const keys = checkPublicKeys(effectiveKeyEnv(env, root), conf, loadTestKeys(root), {
     allowNoUpdater: env.FLASHTRANS_ALLOW_NO_UPDATER === "1",

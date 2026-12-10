@@ -974,5 +974,9 @@
   "report.copy": "コピー",
   "report.copied": "コピーしました",
   "report.truncated": "内容が長いためリンクでは省略しました。全文はクリップボードにコピーしました。",
-  "report.close": "閉じる"
+  "report.close": "閉じる",
+  "store.managed_by_store": "このバージョンは Microsoft Store 経由で更新されます",
+  "store.autostart_unavailable": "Microsoft Store 版では起動時に開く設定は使えません。",
+  "store.webview2_missing_title": "FlashTransAI を起動できません",
+  "store.webview2_missing": "FlashTransAI には Microsoft Edge WebView2 Runtime が必要ですが、このパソコンにはインストールされていません。\n\n{url} からインストールして、もう一度 FlashTransAI を開いてください。"
 }
