@@ -158,7 +158,7 @@ jobs:
             EXTRA="{\"plugins\":{\"updater\":{\"pubkey\":\"$DRY_PUBKEY\"}},\"bundle\":{\"macOS\":{\"signingIdentity\":\"-\",\"hardenedRuntime\":false}}}"
           fi
           export TAURI_EXTRA_CONFIG="$EXTRA"
-          bash scripts/release/build-bundle.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.bundles }} true
+          bash scripts/release/annotate-run.sh bash scripts/release/build-bundle.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.bundles }} true
       # SPEC-057: on Windows this also builds the Store package from the installed NSIS tree and checks it
       # (AC-057-05..26). MSIX_DRY_RUN=1: an unsigned check package named `-dryrun`, only to look at, never to submit.
       - name: AC-056-20 AC-056-46 AC-057-27 inspect bundle (no TEST key), self-check, MSIX check, rename (unsigned names)
@@ -239,7 +239,7 @@ jobs:
           RELEASE_SIGNING: "1"
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        run: bash scripts/release/build-signed.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.platform }} "$VERSION"
+        run: bash scripts/release/annotate-run.sh bash scripts/release/build-signed.sh ${{ matrix.rt }} ${{ matrix.triple }} ${{ matrix.llama }} ${{ matrix.platform }} "$VERSION"
       - name: AC-056-20 AC-056-46 inspect bundle (no TEST key), codesign adhoc / lipo / self-check, rename
         shell: bash
         run: |

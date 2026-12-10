@@ -184,6 +184,21 @@ describe("AC-022-10 Linux system libraries of the screen-capture stack", () => {
       checkDeps("linux", [{ binary: "usr/bin/flashtrans-ai", libs: ["libfoo.so.1"] }], []).join(),
     ).toContain("libfoo");
   });
+  it("AC-022-10: upper-case names (libX11, libGL, libEGL) and the AppImage excludelist count as system libraries", () => {
+    const libs = [
+      "libX11.so.6",
+      "libX11-xcb.so.1",
+      "libGL.so.1",
+      "libEGL.so.1",
+      "libdrm.so.2",
+      "libexpat.so.1",
+      "libfribidi.so.0",
+      "libgmp.so.10",
+      "libgpg-error.so.0",
+      "libcom_err.so.2",
+    ];
+    expect(checkDeps("linux", [{ binary: "usr/lib/libgtk-3.so.0", libs }], [])).toEqual([]);
+  });
 });
 
 describe("AC-022-12 installer size", () => {
