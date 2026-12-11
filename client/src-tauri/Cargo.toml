@@ -1,6 +1,6 @@
 [package]
 name = "flashtrans-ai"
-version = "0.1.0"
+version = "0.1.0-rc.3"
 description = "Realtime offline screen translator (Vietnamese / English / Japanese)"
 authors = ["FlashTransAI"]
 edition = "2024"
