@@ -110,11 +110,11 @@ describe("SPEC-056 release:check (AC-056-06, 18, 19)", () => {
     expect(
       checkPublicKeys(good, { plugins: { updater: { pubkey: "" } } }, t, { allowNoUpdater: true }),
     ).toEqual([]);
-    // the CLI in release mode: catalog / content keys come from the committed file, so only the updater key is missing
+    // the CLI in release mode on this repo: catalog / content keys come from the committed file and the
+    // updater public key is committed in tauri.conf.json (since v0.1.0), so a release build passes
     const r = run({}, ["--release"]);
-    expect(r.status).not.toBe(0);
-    expect(r.stderr).toContain("plugins.updater.pubkey");
-    expect(r.stderr).not.toContain("FLASHTRANS_CATALOG_PUBKEYS");
+    expect(r.stderr).toBe("");
+    expect(r.status).toBe(0);
     expect(run({ FLASHTRANS_ALLOW_NO_UPDATER: "1" }, ["--release"]).status).toBe(0);
   });
   it("AC-056-18: public keys come from the committed file; an env var only overrides; TEST keys in either are refused", () => {

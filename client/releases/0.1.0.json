@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "channel": "stable",
-  "date": "2026-11-20",
+  "date": "2026-12-11",
   "summary": {
     "vi": "Bản đầu tiên: dịch realtime vi/en/ja từ vùng màn hình, chạy ngay trên máy.",
     "en": "First release: real-time vi/en/ja translation of a screen region, processed on your device.",
