@@ -1,4 +1,5 @@
 // SPEC-043 AC-043-05, AC-043-06: the release has no Develop menu (executable + build config).
+import { VCRT_NOTICE, VCRT_REQUIRED } from "./vcrt.mjs";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,6 +20,7 @@ function fakePackage(exeBytes) {
   writeFileSync(join(dir, "app", "flashtrans-ai.exe"), exeBytes);
   writeFileSync(join(dir, "app", "llama-server.exe"), "x");
   writeFileSync(join(dir, "app", "LICENSE-llama.cpp"), "x");
+  for (const d of [...VCRT_REQUIRED, VCRT_NOTICE]) writeFileSync(join(dir, "app", d), "x");
   return dir;
 }
 const inspect = (dir) =>

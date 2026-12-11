@@ -8,6 +8,7 @@ import { exitWith, isMain } from "./common.mjs";
 import { DEV_EXE_MARKERS, findMarkers } from "./dev-markers.mjs";
 import { RETIRED_EXE_STRINGS } from "./retired-strings.mjs";
 import { loadTestKeys } from "./check-env.mjs";
+import { VCRT_NOTICE, VCRT_REQUIRED } from "./vcrt.mjs";
 
 /** NFR-022-01 (Q6: nâng theo số đo thật nếu vượt). */
 export const MAX_INSTALLER_BYTES = 25 * 1024 * 1024;
@@ -86,6 +87,15 @@ export function checkContents(os, files) {
     problems.push(
       `LICENSE-llama.cpp phải nằm cùng thư mục với ${basename(mains[0])}: đang ở ${licenses.join(", ")}`,
     );
+  // the VC++ runtime ships next to the main executable (clean Windows has no redistributable).
+  if (osOf(os) === "windows" && mains.length) {
+    const here = new Set(
+      list.filter((p) => dirOf(p) === dirOf(mains[0])).map((p) => basename(p).toLowerCase()),
+    );
+    const missing = [...VCRT_REQUIRED, VCRT_NOTICE.toLowerCase()].filter((d) => !here.has(d));
+    if (missing.length)
+      problems.push(`thiếu VC++ runtime cạnh ${basename(mains[0])}: ${missing.join(", ")}`);
+  }
   for (const p of list) {
     // SPEC-027: the sandbox test helper must never ship.
     if (/(^|\/)sandbox-probe(\.exe)?$/.test(p)) problems.push(`gói không được chứa sandbox-probe: ${p}`);
@@ -165,8 +175,9 @@ const MAC_SYSTEM = [/^\/usr\/lib\//, /^\/System\/Library\//];
 const LINUX_SYSTEM =
   /^(libc|libm|libpthread|libdl|librt|libgcc_s|libstdc\+\+|libgomp|ld-linux[\w.-]*|linux-vdso|libutil|libresolv|libX11|libGL|libgtk-3|libgdk-3|libwebkit2gtk-4\.1|libjavascriptcoregtk-4\.1|libsoup-3\.0|libglib-2\.0|libgobject-2\.0|libgio-2\.0|libgdk_pixbuf-2\.0|libcairo|libpango-1\.0|libpangocairo-1\.0|libatk-1\.0|libharfbuzz|libayatana-appindicator3|libayatana-indicator3|libdbusmenu-glib|libdbusmenu-gtk3|libxdo|libssl|libcrypto|libz|libgmodule-2\.0|libfontconfig|libfreetype|libEGL|libgdk_pixbuf|libgbm|libxcb|libwayland-client|libdbus-1|libX11-xcb|libGLX|libGLdispatch|libOpenGL|libglapi|libdrm|libexpat|libfribidi|libgmp|libgpg-error|libcom_err|libasound|libthai|libICE|libSM|libusb-1\.0|libuuid|libwayland-cursor|libwayland-egl|libnss_\w+|libmvec|libanl)[.-]/i;
 // DirectML.dll is part of Windows 10 since 1903 (System32); the prebuilt ONNX Runtime of `ort` imports it.
+// vcruntime140* / msvcp140* are NOT part of Windows (VC++ redistributable): they must be in the package.
 const WIN_SYSTEM =
-  /^(kernel32|user32|advapi32|ws2_32|api-ms-win-[\w-]+|vcruntime[\w]*|msvcp[\w]*|msvcrt|ucrt[\w]*|shell32|ole32|oleaut32|gdi32|comctl32|comdlg32|bcrypt|crypt32|secur32|ntdll|shlwapi|userenv|winmm|dwmapi|imm32|version|setupapi|cfgmgr32|powrprof|propsys|rpcrt4|wintrust|ncrypt|iphlpapi|dbghelp|uxtheme|d3d11|dxgi|dcomp|d3dcompiler_47|wldap32|normaliz|mswsock|netapi32|psapi|winspool\.drv|shcore|combase|avrt|dnsapi|dwrite|d2d1|windowscodecs|mf|mfplat|mfreadwrite|mfuuid|opengl32|glu32|imagehlp|cryptbase|sspicli|userenv|bcryptprimitives|pdh|winhttp|d3d12|directml)\.(dll|drv)$/i;
+  /^(kernel32|user32|advapi32|ws2_32|api-ms-win-[\w-]+|msvcrt|ucrt[\w]*|shell32|ole32|oleaut32|gdi32|comctl32|comdlg32|bcrypt|crypt32|secur32|ntdll|shlwapi|userenv|winmm|dwmapi|imm32|version|setupapi|cfgmgr32|powrprof|propsys|rpcrt4|wintrust|ncrypt|iphlpapi|dbghelp|uxtheme|d3d11|dxgi|dcomp|d3dcompiler_47|wldap32|normaliz|mswsock|netapi32|psapi|winspool\.drv|shcore|combase|avrt|dnsapi|dwrite|d2d1|windowscodecs|mf|mfplat|mfreadwrite|mfuuid|opengl32|glu32|imagehlp|cryptbase|sspicli|userenv|bcryptprimitives|pdh|winhttp|d3d12|directml)\.(dll|drv)$/i;
 
 /**
  * Pure. `deps` = [{ binary, libs: [names/paths], runpath? }] already parsed per binary.

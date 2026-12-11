@@ -16,6 +16,8 @@ if [ "$OS" = "linux" ]; then export APPIMAGE_EXTRACT_AND_RUN=1; fi
 # this variable keeps it (GitHub macOS runners have a GUI session).
 if [ "$OS" = "macos" ]; then export TAURI_BUNDLER_DMG_IGNORE_CI=true; fi
 bash scripts/fetch-llama.sh "$LLAMA"            # sai sha256 → dừng (spec §6.6)
+# app-local VC++ runtime (ONNX Runtime + llama.cpp need it; clean Windows has none).
+if [ "$OS" = "windows" ]; then node scripts/release/vcrt.mjs "$(case "$TRIPLE" in aarch64-*) echo arm64;; *) echo x64;; esac)"; fi
 node scripts/sidecar-config.mjs "$OS" "$TRIPLE"
 # TAURI_EXTRA_CONFIG (tuỳ chọn, JSON): cấu hình thêm, vd. ký ad-hoc macOS hoặc khoá updater tạm của dry-run.
 EXTRA=()

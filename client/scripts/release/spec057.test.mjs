@@ -11,6 +11,7 @@ import {
   truncateSync,
   writeFileSync,
 } from "node:fs";
+import { VCRT_NOTICE, VCRT_REQUIRED } from "./vcrt.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -202,6 +203,8 @@ describe("SPEC-057 §4.1 manifest và gói", () => {
       "flashtrans-ai.exe",
       "llama-server.exe",
       "LICENSE-llama.cpp",
+      ...VCRT_REQUIRED,
+      VCRT_NOTICE,
       "AppxManifest.xml",
       "AppxBlockMap.xml",
       "[Content_Types].xml",

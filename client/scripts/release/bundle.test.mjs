@@ -1,6 +1,7 @@
 // SPEC-022 §4.2 — nội dung gói, phụ thuộc động, kích thước.
 import { describe, expect, it } from "vitest";
 import { buildSidecarConfig } from "../../scripts/sidecar-config.mjs";
+import { VCRT_NOTICE, VCRT_REQUIRED, findCrtDir, pickVcrtDlls } from "./vcrt.mjs";
 import {
   MAX_INSTALLER_BYTES,
   MAX_WIN_LINUX_BYTES,
@@ -31,9 +32,15 @@ describe("AC-022-09 sidecar next to the main executable", () => {
         "usr/lib/FlashTransAI/LICENSE-llama.cpp",
       ]),
     ).toEqual([]);
-    expect(checkContents("windows", ["flashtrans-ai.exe", "llama-server.exe", "LICENSE-llama.cpp"])).toEqual(
-      [],
-    );
+    expect(
+      checkContents("windows", [
+        "flashtrans-ai.exe",
+        "llama-server.exe",
+        "LICENSE-llama.cpp",
+        ...VCRT_REQUIRED,
+        VCRT_NOTICE,
+      ]),
+    ).toEqual([]);
   });
   it("AC-022-09: missing sidecar, sidecar in another folder, missing license fail", () => {
     expect(
@@ -134,7 +141,7 @@ describe("AC-022-10 dynamic dependencies", () => {
             libs: ["KERNEL32.dll", "api-ms-win-crt-runtime-l1-1-0.dll", "VCRUNTIME140.dll", "ggml.dll"],
           },
         ],
-        ["ggml.dll"],
+        ["ggml.dll", "vcruntime140.dll"],
       ),
     ).toEqual([]);
     expect(checkDeps("windows", [{ binary: "a", libs: ["libgomp-1.dll"] }], []).join()).toContain(
@@ -254,5 +261,65 @@ describe("AC-022-12 symlinked libraries are not triplicated", () => {
         { name: "libggml.so.0.9.5", real: "/c" },
       ]),
     ).toEqual(["libggml.so.0"]);
+  });
+});
+
+describe("AC-022-72..75 VC++ runtime ships app-local on Windows", () => {
+  const WIN = ["flashtrans-ai.exe", "llama-server.exe", "LICENSE-llama.cpp"];
+  it("AC-022-74: a Windows package (NSIS, MSI, MSIX tree) without the VC++ runtime next to the exe fails", () => {
+    for (const os of ["windows", "windows-msi", "windows-msix"]) {
+      const msg = checkContents(os, WIN).join();
+      expect(msg, os).toContain("msvcp140_1.dll");
+      expect(msg, os).toContain("vcruntime140.dll");
+      expect(checkContents(os, [...WIN, ...VCRT_REQUIRED, VCRT_NOTICE]), os).toEqual([]);
+      // Q26: the third-party notice must ship too
+      expect(checkContents(os, [...WIN, ...VCRT_REQUIRED]).join(), os).toContain(VCRT_NOTICE.toLowerCase());
+    }
+    // in another folder does not count
+    expect(checkContents("windows", [...WIN, ...VCRT_REQUIRED.map((d) => `x/${d}`)]).join()).toContain(
+      "VC++ runtime",
+    );
+    // macOS / Linux are not affected
+    expect(checkContents("macos", MAC_OK)).toEqual([]);
+  });
+  it("AC-022-75: msvcp140* / vcruntime140* imports are no longer treated as Windows system DLLs", () => {
+    const libs = ["MSVCP140.dll", "MSVCP140_1.dll", "VCRUNTIME140.dll", "api-ms-win-crt-runtime-l1-1-0.dll"];
+    const miss = checkDeps("windows", [{ binary: "flashtrans-ai.exe", libs }], []).join();
+    expect(miss).toContain("MSVCP140_1.dll");
+    expect(miss).not.toContain("api-ms-win-crt");
+    expect(checkDeps("windows", [{ binary: "flashtrans-ai.exe", libs }], [...VCRT_REQUIRED])).toEqual([]);
+  });
+  it("AC-022-73: sidecar config places the runtime DLLs next to the main executable", () => {
+    const res = buildSidecarConfig("windows", ["ggml.dll"], ["vcruntime140.dll", "msvcp140_1.dll"]).bundle
+      .resources;
+    expect(res["binaries/vcrt/msvcp140_1.dll"]).toBe("msvcp140_1.dll");
+    expect(res["binaries/vcrt/vcruntime140.dll"]).toBe("vcruntime140.dll");
+    expect(res[`binaries/vcrt/${VCRT_NOTICE}`]).toBe(VCRT_NOTICE);
+    expect(buildSidecarConfig("macos", [], ["msvcp140.dll"]).bundle.resources).toEqual({
+      "binaries/llama/LICENSE-llama.cpp": "LICENSE-llama.cpp",
+    });
+  });
+  it("AC-022-72: picks the runtime DLLs of a CRT folder and reports missing ones", () => {
+    const all = [
+      ...VCRT_REQUIRED.map((d) => d.toUpperCase()),
+      "msvcp140_atomic_wait.dll",
+      "concrt140.dll",
+      "vccorlib140.dll",
+    ];
+    const r = pickVcrtDlls(all);
+    expect(r.missing).toEqual([]);
+    expect(r.dlls).toContain("msvcp140_atomic_wait.dll");
+    expect(r.dlls).not.toContain("concrt140.dll");
+    expect(pickVcrtDlls(["msvcp140.dll"]).missing).toContain("msvcp140_1.dll");
+  });
+  it("AC-022-72: finds the newest Microsoft.VC14x.CRT folder of the redistributable", () => {
+    const tree = {
+      R: ["14.38.33130", "14.40.33807", "v143"],
+      "R/14.40.33807/x64": ["Microsoft.VC143.CRT", "Microsoft.VC143.OpenMP"],
+      "R/14.38.33130/x64": ["Microsoft.VC143.CRT"],
+    };
+    const list = (d) => tree[d.split("\\").join("/")] ?? [];
+    expect(findCrtDir("R", "x64", list).split("\\").join("/")).toBe("R/14.40.33807/x64/Microsoft.VC143.CRT");
+    expect(findCrtDir("R", "arm64", list)).toBeNull();
   });
 });

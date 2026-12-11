@@ -31,6 +31,7 @@ case "$OS" in
   windows)
     # Ký sidecar + DLL (đầu vào), Tauri ký file chính + bộ cài qua bundle.windows.signCommand (AC-022-18).
     bash scripts/fetch-llama.sh "$LLAMA"
+    node scripts/release/vcrt.mjs "$(case "$TRIPLE" in aarch64-*) echo arm64;; *) echo x64;; esac)" # app-local VC++ runtime
     node scripts/sidecar-config.mjs windows "$TRIPLE"
     EXTRA=()
     if node "$HERE/signing.mjs" --is-signed windows_authenticode; then
