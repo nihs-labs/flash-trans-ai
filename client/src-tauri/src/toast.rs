@@ -232,6 +232,9 @@ pub const START_REFUSAL_REASONS: &[&str] = &[
     "missing_translator_runtime",
     "permission_denied",
     "update_required",
+    "ocr_unreadable_ja",
+    "ocr_unreadable_en",
+    "ocr_unreadable_vi",
 ];
 
 /// The main window was just shown again while the pipeline is still in error:
@@ -435,6 +438,21 @@ mod tests {
             notification_text(UiLang::En, "missing_translate_model"),
             tr(UiLang::En, "error.missing_translate_model", &[])
         );
+    }
+
+    #[test]
+    fn ac_003_12_notification_text_uses_the_error_key_in_every_language() {
+        for reason in [
+            "ocr_unreadable_ja",
+            "ocr_unreadable_en",
+            "ocr_unreadable_vi",
+        ] {
+            for lang in [UiLang::Vi, UiLang::En, UiLang::Ja] {
+                let t = notification_text(lang, reason);
+                assert_eq!(t, tr(lang, &format!("error.{reason}"), &[]));
+                assert!(!t.is_empty());
+            }
+        }
     }
 
     #[test]

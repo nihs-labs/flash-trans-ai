@@ -878,6 +878,20 @@ impl Pipeline {
         true
     }
 
+    /// `translate.source` changed while running or held: the preflight runs again and
+    /// the loop pauses with its reason when refused (SPEC-003 AC-003-19).
+    pub fn source_changed(&self) -> std::result::Result<(), StartError> {
+        let _starting = self.starting.lock().unwrap_or_else(|p| p.into_inner());
+        if !self.is_running() && !self.is_held() {
+            return Ok(());
+        }
+        if let Err(e) = self.deps.env.preflight() {
+            self.stop(PipelineState::with(Status::Paused, e.reason, &e.message));
+            return Err(e);
+        }
+        Ok(())
+    }
+
     /// `translate.ocr_only` was switched while a loop may be running (SPEC-040).
     /// On: the running translation is dropped and the result on screen turns into
     /// the original text (AC-040-06). Off: the original on screen is translated
@@ -4182,6 +4196,45 @@ mod tests {
         settle().await;
         assert_eq!(t.tr.started.load(Ordering::SeqCst), 1, "not again");
         t.p.pause();
+    }
+
+    /// AC-003-19: a new source the OCR cannot read pauses a running loop with the
+    /// reason; a source that is fine leaves it running; idle does nothing.
+    #[tokio::test(start_paused = true)]
+    async fn ac_003_19_source_changed_to_an_unreadable_language_pauses_with_the_reason() {
+        let t = setup(5, Duration::ZERO);
+        assert!(t.p.source_changed().is_ok(), "idle: nothing to do");
+        t.p.start().unwrap();
+        advance(1000).await;
+        settle().await;
+        assert!(t.p.source_changed().is_ok(), "readable: keeps running");
+        assert!(t.p.is_running());
+        *t.env.preflight.lock().unwrap() = Err(StartError {
+            reason: "ocr_unreadable_ja",
+            message: "no OCR engine can read Japanese".into(),
+        });
+        let reads = t.reader.calls.load(Ordering::SeqCst);
+        let err = t.p.source_changed().unwrap_err();
+        assert_eq!(err.reason, "ocr_unreadable_ja");
+        let st = t.p.state();
+        assert_eq!(st.status, Status::Paused);
+        assert_eq!(st.reason.as_deref(), Some("ocr_unreadable_ja"));
+        advance(1000).await;
+        settle().await;
+        assert_eq!(t.reader.calls.load(Ordering::SeqCst), reads, "no more OCR");
+    }
+
+    /// AC-003-19: resume re-runs the preflight, so the same reason refuses it.
+    #[tokio::test(start_paused = true)]
+    async fn ac_003_19_resume_is_refused_with_the_unreadable_reason() {
+        let t = setup(5, Duration::ZERO);
+        *t.env.preflight.lock().unwrap() = Err(StartError {
+            reason: "ocr_unreadable_vi",
+            message: "no OCR engine can read Vietnamese".into(),
+        });
+        let err = t.p.start().unwrap_err();
+        assert_eq!(err.reason, "ocr_unreadable_vi");
+        assert!(!t.p.is_running());
     }
 
     #[tokio::test(start_paused = true)]

@@ -107,6 +107,8 @@ pub fn update_open_download_page(app: AppHandle, checker: Checker<'_>) -> Result
 /// region frame window (review fix).
 #[tauri::command]
 pub fn app_quit(app: AppHandle) {
+    // on Windows, Quit ends the process even if shutdown blocks.
+    crate::exit_guard::arm_quit_watchdog();
     app.exit(0);
 }
 

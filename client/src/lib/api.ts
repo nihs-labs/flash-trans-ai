@@ -1,6 +1,9 @@
 import { invoke } from "@tauri-apps/api/core";
 import { t } from "./i18n/index.svelte";
 
+/** Opens Windows Settings → Language & region (no effect elsewhere; SPEC-003 AC-003-12). */
+export const openWindowsLanguageSettings = () => invoke<void>("ocr_open_language_settings");
+
 export type LangCode = "vi" | "en" | "ja";
 export type OsName = "macos" | "windows" | "linux" | (string & {});
 

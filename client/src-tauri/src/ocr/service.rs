@@ -147,6 +147,14 @@ impl OcrService {
         self.selection(source, dir.as_deref()).warning
     }
 
+    /// Fixed source language that no engine can read here (Windows only, AC-003-12).
+    /// Evaluated on every call, nothing is cached (AC-003-17).
+    pub fn unreadable_source(&self, source: Option<Lang>) -> Option<Lang> {
+        let dir = self.models.active_ocr_dir();
+        let sel = self.selection(source, dir.as_deref());
+        super::select::unreadable_source(self.platform, &sel, source)
+    }
+
     /// The PaddleOCR engine for `dir`, loading it only when the model dir or thread count
     /// changed since the last call (AC-003-09 / AC-003-10).
     fn paddle_engine(&self, dir: &Path) -> Result<Arc<dyn OcrEngine>> {
@@ -641,5 +649,134 @@ mod tests {
             rgba: vec![0; 3],
         };
         assert!(matches!(svc.read(&bad, None), Err(CoreError::Ocr(_))));
+    }
+
+    /// OS engine fake whose installed languages can change at runtime and which
+    /// counts `recognize` calls.
+    struct PackNative {
+        langs: Mutex<Vec<Lang>>,
+        calls: std::sync::atomic::AtomicUsize,
+    }
+    impl PackNative {
+        fn new(langs: &[Lang]) -> Arc<Self> {
+            Arc::new(Self {
+                langs: Mutex::new(langs.to_vec()),
+                calls: std::sync::atomic::AtomicUsize::new(0),
+            })
+        }
+    }
+    impl OcrEngine for Arc<PackNative> {
+        fn name(&self) -> &str {
+            "winrt"
+        }
+        fn recognize(&self, _f: &Frame, _h: Option<Lang>) -> Result<Vec<TextBlock>> {
+            self.calls.fetch_add(1, Ordering::SeqCst);
+            Ok(vec![])
+        }
+        fn supports(&self, lang: Lang) -> bool {
+            self.langs
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .contains(&lang)
+        }
+    }
+
+    fn pack_service(
+        platform: Platform,
+        native: &Arc<PackNative>,
+        model: Option<&str>,
+    ) -> (OcrService, Arc<Models>) {
+        let models = Arc::new(Models::default());
+        models.set(model);
+        let svc = OcrService::with_engines(
+            platform,
+            Some(Arc::new(Arc::clone(native))),
+            models.clone(),
+            counting_loader(Arc::new(Mutex::new(Vec::new()))),
+            0,
+        );
+        (svc, models)
+    }
+
+    #[test]
+    fn ac_003_12_windows_without_pack_or_model_cannot_read_ja_and_en() {
+        let native = PackNative::new(&[Lang::Vi]);
+        let (svc, _) = pack_service(Platform::Windows, &native, None);
+        assert_eq!(svc.unreadable_source(Some(Lang::Ja)), Some(Lang::Ja));
+        assert_eq!(svc.unreadable_source(Some(Lang::En)), Some(Lang::En));
+        assert_eq!(svc.unreadable_source(Some(Lang::Vi)), None);
+        assert_eq!(native.calls.load(Ordering::SeqCst), 0, "no OCR call");
+    }
+
+    #[test]
+    fn ac_003_13_windows_vi_is_unreadable_with_or_without_a_paddle_model() {
+        let native = PackNative::new(&[Lang::Ja, Lang::En]);
+        for model in [None, Some("/m/ocr-a")] {
+            let (svc, _) = pack_service(Platform::Windows, &native, model);
+            assert_eq!(svc.unreadable_source(Some(Lang::Vi)), Some(Lang::Vi));
+        }
+    }
+
+    #[test]
+    fn ac_003_14_windows_with_paddle_model_reads_ja_and_en() {
+        let native = PackNative::new(&[Lang::Vi]);
+        let (svc, _) = pack_service(Platform::Windows, &native, Some("/m/ocr-a"));
+        assert_eq!(svc.unreadable_source(Some(Lang::Ja)), None);
+        assert_eq!(svc.unreadable_source(Some(Lang::En)), None);
+    }
+
+    #[test]
+    fn ac_003_15_linux_vi_is_never_unreadable() {
+        let models = Arc::new(Models::default());
+        models.set(Some("/m/ocr-a"));
+        let svc = linux_service(models, Arc::new(Mutex::new(Vec::new())));
+        assert_eq!(svc.unreadable_source(Some(Lang::Vi)), None);
+        assert!(
+            svc.capability_warning(Some(Lang::Vi)).is_some(),
+            "warning kept"
+        );
+    }
+
+    #[test]
+    fn ac_003_16_auto_source_is_never_unreadable_on_windows() {
+        let native = PackNative::new(&[]);
+        let (svc, _) = pack_service(Platform::Windows, &native, None);
+        assert_eq!(svc.unreadable_source(None), None);
+    }
+
+    #[test]
+    fn ac_003_17_capability_is_checked_again_on_every_call() {
+        let native = PackNative::new(&[Lang::En]);
+        let (svc, models) = pack_service(Platform::Windows, &native, None);
+        assert_eq!(svc.unreadable_source(Some(Lang::Ja)), Some(Lang::Ja));
+        // The user installs the Japanese pack: readable at once, no restart.
+        native
+            .langs
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .push(Lang::Ja);
+        assert_eq!(svc.unreadable_source(Some(Lang::Ja)), None);
+        // Pack removed again, then a PaddleOCR model is downloaded instead.
+        native
+            .langs
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .retain(|l| *l != Lang::Ja);
+        assert_eq!(svc.unreadable_source(Some(Lang::Ja)), Some(Lang::Ja));
+        models.set(Some("/m/ocr-a"));
+        assert_eq!(svc.unreadable_source(Some(Lang::Ja)), None);
+    }
+
+    #[test]
+    fn ac_003_18_macos_never_unreadable_for_any_source() {
+        let native = PackNative::new(&[Lang::En]);
+        let (svc, _) = pack_service(Platform::MacOs, &native, None);
+        for source in [None, Some(Lang::Vi), Some(Lang::En), Some(Lang::Ja)] {
+            assert_eq!(svc.unreadable_source(source), None, "{source:?}");
+        }
+        assert!(
+            svc.capability_warning(Some(Lang::Vi)).is_some(),
+            "warning kept"
+        );
     }
 }

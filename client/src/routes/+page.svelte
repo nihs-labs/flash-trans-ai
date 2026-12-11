@@ -8,7 +8,7 @@
   import HeroRegion from "$lib/illustrations/HeroRegion.svelte";
   import ActiveModelWarning from "$lib/components/ActiveModelWarning.svelte";
   import PinnedRegions from "$lib/components/PinnedRegions.svelte";
-  import { getAppInfo, LANG_NATIVE, type AppInfo } from "$lib/api";
+  import { getAppInfo, LANG_NATIVE, openWindowsLanguageSettings, type AppInfo } from "$lib/api";
   import { modelsApi, type ModelView } from "$lib/models";
   import { REGION_EVENT, regionApi, type RegionState } from "$lib/region-api";
   import { settings, settingsApi, type ShortcutIssue } from "$lib/settings.svelte";
@@ -97,6 +97,20 @@
 
   /** AC-025-21: the buttons of a refused-start toast, from the error code. */
   function startErrorActions(reason: string) {
+    // SPEC-003 AC-003-12 / 13: Windows can't read the source. Vietnamese has no
+    // PaddleOCR fallback, so it only gets the settings button.
+    if (reason.startsWith("ocr_unreadable_")) {
+      return {
+        action: {
+          label: t("home.open_windows_language_settings"),
+          run: () => void openWindowsLanguageSettings().catch(() => {}),
+        },
+        secondaryAction:
+          reason === "ocr_unreadable_vi"
+            ? undefined
+            : { label: t("home.download_a_model"), run: () => goto("/models") },
+      };
+    }
     const action =
       reason === "no_region"
         ? { label: t("home.select_region"), run: () => act(regionApi.start) }

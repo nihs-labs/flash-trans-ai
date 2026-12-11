@@ -705,6 +705,51 @@ describe("translate page toasts (SPEC-025)", () => {
     expect(goto).toHaveBeenCalledWith("/models");
   });
 
+  it("AC-003-12: ocr_unreadable_ja shows the pack message with 'Mở cài đặt ngôn ngữ Windows' and 'Tải model'", async () => {
+    await renderPage({
+      pipeline_start: () => {
+        throw { reason: "ocr_unreadable_ja", message: "no OCR engine can read Japanese" };
+      },
+      ocr_open_language_settings: () => undefined,
+    });
+    await fireEvent.click(screen.getByTestId("toggle-translate"));
+    const t = await screen.findByRole("alert");
+    expect(t).toHaveTextContent("tiếng Nhật");
+    await fireEvent.click(within(t).getByRole("button", { name: "Mở cài đặt ngôn ngữ Windows" }));
+    expect(invoke).toHaveBeenCalledWith("ocr_open_language_settings");
+  });
+
+  it("AC-003-12: ocr_unreadable_en offers 'Tải model' which opens /models", async () => {
+    await renderPage({
+      pipeline_start: () => {
+        throw { reason: "ocr_unreadable_en", message: "no OCR engine can read English" };
+      },
+    });
+    await fireEvent.click(screen.getByTestId("toggle-translate"));
+    const t = await screen.findByRole("alert");
+    await fireEvent.click(within(t).getByRole("button", { name: "Tải model" }));
+    expect(goto).toHaveBeenCalledWith("/models");
+  });
+
+  it("AC-003-13: ocr_unreadable_vi has only the Windows settings button", async () => {
+    await renderPage({
+      pipeline_start: () => {
+        throw { reason: "ocr_unreadable_vi", message: "no OCR engine can read Vietnamese" };
+      },
+    });
+    await fireEvent.click(screen.getByTestId("toggle-translate"));
+    const t = await screen.findByRole("alert");
+    expect(t).toHaveTextContent("PaddleOCR không đọc được dấu tiếng Việt");
+    expect(within(t).getByRole("button", { name: "Mở cài đặt ngôn ngữ Windows" })).toBeInTheDocument();
+    expect(within(t).queryByRole("button", { name: "Tải model" })).toBeNull();
+  });
+
+  it("AC-003-12: the three reasons are start refusals (no 'Dịch đã dừng' toast)", () => {
+    for (const r of ["ocr_unreadable_ja", "ocr_unreadable_en", "ocr_unreadable_vi"]) {
+      expect(START_REFUSAL_REASONS).toContain(r);
+    }
+  });
+
   it("AC-025-22: permission guide stays and one toast appears, however often Thử lại is used", async () => {
     await renderPage({ permission_status: () => "denied" });
     await fireEvent.click(screen.getByTestId("toggle-translate"));

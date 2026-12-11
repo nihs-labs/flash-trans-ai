@@ -338,6 +338,8 @@ pub struct AppEnv {
     pub power: Arc<PowerMonitor>,
     /// The context popup sits over the region: capture waits (SPEC-038 AC-038-27).
     pub popup_overlap: Arc<AtomicBool>,
+    /// Asked on every preflight which fixed source the OCR cannot read (AC-003-17).
+    pub ocr: Arc<OcrService>,
 }
 
 /// With battery saver the capture rate is at most this (AC-021-36).
@@ -413,6 +415,7 @@ impl Env for AppEnv {
                 permission_denied: self.permission.status() == PermissionStatus::Denied,
                 ocr_model_missing: !NATIVE_OCR
                     && self.models.active_installed(ModelKind::Ocr).is_none(),
+                ocr_unreadable: self.ocr.unreadable_source(self.source().lang()),
                 runtime_missing: !self.translator_runtime,
                 translate_model_missing: !ocr_only
                     && self.models.active_installed(ModelKind::Translate).is_none(),
@@ -421,11 +424,26 @@ impl Env for AppEnv {
     }
 }
 
+/// Refusal for a fixed source language the OCR cannot read (SPEC-003 AC-003-12 / 13).
+fn ocr_unreadable_error(lang: Lang) -> StartError {
+    let (reason, message) = match lang {
+        Lang::Ja => ("ocr_unreadable_ja", "no OCR engine can read Japanese"),
+        Lang::En => ("ocr_unreadable_en", "no OCR engine can read English"),
+        Lang::Vi => ("ocr_unreadable_vi", "no OCR engine can read Vietnamese"),
+    };
+    StartError {
+        reason,
+        message: message.into(),
+    }
+}
+
 /// What `preflight` looks at (SPEC-002 AC-002-02, SPEC-040 AC-040-10).
 pub struct PreflightFacts {
     pub blocked: bool,
     pub permission_denied: bool,
     pub ocr_model_missing: bool,
+    /// Windows only: the fixed source language no OCR engine can read (SPEC-003 AC-003-12).
+    pub ocr_unreadable: Option<Lang>,
     pub runtime_missing: bool,
     pub translate_model_missing: bool,
 }
@@ -451,6 +469,9 @@ pub fn preflight_check(ocr_only: bool, f: PreflightFacts) -> std::result::Result
             reason: "missing_ocr_model",
             message: "no OCR model installed".into(),
         });
+    }
+    if let Some(lang) = f.ocr_unreadable {
+        return Err(ocr_unreadable_error(lang));
     }
     if ocr_only {
         return Ok(());
@@ -483,6 +504,9 @@ pub struct Translation {
     pub applied_display: std::sync::Mutex<Option<DisplayMode>>,
     /// `translate.ocr_only` last handled, so only a real switch acts (SPEC-040).
     pub applied_ocr_only: AtomicBool,
+    /// `translate.source` last handled, so a change while running re-checks the OCR
+    /// (SPEC-003 AC-003-19).
+    pub applied_source: std::sync::Mutex<crate::settings::SourceLang>,
     /// The last switch came from the tray or the shortcut: a refusal then shows the
     /// main window like `toggle_translate` does (SPEC-040 AC-040-07, AC-002-22).
     pub ocr_switch_from_keys: AtomicBool,
@@ -513,6 +537,33 @@ impl Translation {
     /// create a window (deadlocks WebView2 inside a sync command).
     pub fn on_settings_changed(&self, app: &AppHandle) {
         let settings = app.state::<SettingsStore>().get();
+        // SPEC-003 AC-003-19: a new fixed source the OCR cannot read pauses the loop.
+        let source_changed = {
+            let mut g = self
+                .applied_source
+                .lock()
+                .unwrap_or_else(|p| p.into_inner());
+            std::mem::replace(&mut *g, settings.translate.source) != settings.translate.source
+        };
+        if source_changed && let Err(e) = self.pipeline.source_changed() {
+            *self
+                .applied_display
+                .lock()
+                .unwrap_or_else(|p| p.into_inner()) = None;
+            let ocr_only_changed = self
+                .applied_ocr_only
+                .swap(settings.translate.ocr_only, Ordering::SeqCst)
+                != settings.translate.ocr_only;
+            if ocr_only_changed {
+                // AC-040-40: the context button still follows the mode.
+                if let Some(svc) = app.try_state::<Arc<ContextService>>() {
+                    svc.announce();
+                }
+            }
+            let from_keys = self.ocr_switch_from_keys.swap(false, Ordering::SeqCst);
+            self.route_failure(app, &e, ocr_only_changed && from_keys);
+            return;
+        }
         // SPEC-040: switching "read text only" while running (AC-040-06, 07, 42).
         if self
             .applied_ocr_only
@@ -893,6 +944,25 @@ pub async fn ocr_capability_warning(
     Ok(t.ocr.capability_warning(source))
 }
 
+/// The page the "Mở cài đặt ngôn ngữ Windows" button opens; only on Windows
+/// (SPEC-003 AC-003-12, Q3).
+pub fn language_settings_uri(windows: bool) -> Option<&'static str> {
+    windows.then_some(crate::ocr::select::WINDOWS_LANGUAGE_SETTINGS_URI)
+}
+
+/// Opens Windows Settings → Language & region; does nothing elsewhere.
+#[tauri::command]
+pub fn ocr_open_language_settings(app: AppHandle) -> std::result::Result<(), String> {
+    use tauri_plugin_opener::OpenerExt;
+    match language_settings_uri(cfg!(windows)) {
+        Some(uri) => app
+            .opener()
+            .open_url(uri, None::<&str>)
+            .map_err(|e| e.to_string()),
+        None => Ok(()),
+    }
+}
+
 #[tauri::command]
 pub fn permission_status(t: T<'_>) -> PermissionStatus {
     t.permission.status()
@@ -1227,6 +1297,7 @@ mod ocr_only_tests {
             blocked: false,
             permission_denied: false,
             ocr_model_missing: false,
+            ocr_unreadable: None,
             runtime_missing: false,
             translate_model_missing: false,
         }
@@ -1266,6 +1337,84 @@ mod ocr_only_tests {
             set(&mut f);
             assert_eq!(reason(true, f), Some(want));
         }
+    }
+
+    /// AC-003-12 / 13: an unreadable fixed source refuses, with the language in the
+    /// reason, also for "read text only".
+    #[test]
+    fn ac_003_12_unreadable_source_refuses_translate_and_ocr_only() {
+        for (lang, want) in [
+            (Lang::Ja, "ocr_unreadable_ja"),
+            (Lang::En, "ocr_unreadable_en"),
+            (Lang::Vi, "ocr_unreadable_vi"),
+        ] {
+            for ocr_only in [false, true] {
+                let mut f = facts();
+                f.ocr_unreadable = Some(lang);
+                assert_eq!(reason(ocr_only, f), Some(want), "ocr_only={ocr_only}");
+            }
+        }
+        assert_eq!(reason(false, facts()), None);
+    }
+
+    #[test]
+    fn ac_003_13_refusal_reasons_are_start_refusal_reasons() {
+        for r in [
+            "ocr_unreadable_ja",
+            "ocr_unreadable_en",
+            "ocr_unreadable_vi",
+        ] {
+            assert!(crate::toast::START_REFUSAL_REASONS.contains(&r), "{r}");
+        }
+    }
+
+    /// AC-003-12: the Windows-only settings page for the button.
+    #[test]
+    fn ac_003_12_language_settings_uri_only_on_windows() {
+        assert_eq!(
+            language_settings_uri(true),
+            Some("ms-settings:regionlanguage")
+        );
+        assert_eq!(language_settings_uri(false), None);
+    }
+
+    /// AC-003-20: the order of the refusals.
+    #[test]
+    fn ac_003_20_preflight_order_puts_unreadable_after_ocr_model_before_translation() {
+        let all = || PreflightFacts {
+            blocked: true,
+            permission_denied: true,
+            ocr_model_missing: true,
+            ocr_unreadable: Some(Lang::Ja),
+            runtime_missing: true,
+            translate_model_missing: true,
+        };
+        let mut f = all();
+        assert_eq!(reason(false, all()), Some("update_required"));
+        f.blocked = false;
+        assert_eq!(reason(false, f), Some("permission_denied"));
+        let mut f = all();
+        f.blocked = false;
+        f.permission_denied = false;
+        assert_eq!(reason(false, f), Some("missing_ocr_model"));
+        let mut f = all();
+        f.blocked = false;
+        f.permission_denied = false;
+        f.ocr_model_missing = false;
+        assert_eq!(reason(false, f), Some("ocr_unreadable_ja"));
+        let mut f = all();
+        f.blocked = false;
+        f.permission_denied = false;
+        f.ocr_model_missing = false;
+        f.ocr_unreadable = None;
+        assert_eq!(reason(false, f), Some("missing_translator_runtime"));
+        let mut f = all();
+        f.blocked = false;
+        f.permission_denied = false;
+        f.ocr_model_missing = false;
+        f.ocr_unreadable = None;
+        f.runtime_missing = false;
+        assert_eq!(reason(false, f), Some("missing_translate_model"));
     }
 
     /// AC-040-46: reading text needs no translation model.

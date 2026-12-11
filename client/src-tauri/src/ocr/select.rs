@@ -52,6 +52,22 @@ pub struct Selection {
     /// Warnings (code + parameters, the UI words them) when the choice cannot
     /// read the source language.
     pub warning: Option<Vec<AppError>>,
+    /// Whether the chosen engine can read the fixed source language (always `true`
+    /// for `auto`). Used on Windows to refuse starting (AC-003-12).
+    pub reads_source: bool,
+}
+
+/// The fixed source language the chosen engine cannot read, only on Windows
+/// (AC-003-12 / 13 / 15 / 16 / 18). `None` for `auto`, Linux and macOS.
+pub fn unreadable_source(
+    platform: Platform,
+    selection: &Selection,
+    source: Option<Lang>,
+) -> Option<Lang> {
+    match source {
+        Some(l) if platform == Platform::Windows && !selection.reads_source => Some(l),
+        _ => None,
+    }
 }
 
 /// `vi,en` — language codes, which the UI turns into names in its language.
@@ -96,6 +112,7 @@ pub fn select_engine(
                 return Selection {
                     engine: EngineChoice::Native,
                     warning: None,
+                    reads_source: true,
                 };
             }
             let paddle_fallback =
@@ -114,6 +131,7 @@ pub fn select_engine(
                     EngineChoice::Native
                 },
                 warning: Some(vec![warning]),
+                reads_source: source.is_none() || paddle_fallback,
             }
         }
         None => {
@@ -131,6 +149,7 @@ pub fn select_engine(
                     EngineChoice::None
                 },
                 warning: (!parts.is_empty()).then_some(parts),
+                reads_source: source.is_none_or(|l| paddle_installed && PADDLE_LANGS.contains(&l)),
             }
         }
     }
@@ -256,5 +275,72 @@ mod tests {
         let w = sel.warning.unwrap_or_default();
         assert_eq!(w[0].params["langs"], "vi");
         assert_eq!(w[0].params["uri"], WINDOWS_LANGUAGE_SETTINGS_URI);
+    }
+
+    #[test]
+    fn ac_003_12_windows_missing_ja_or_en_pack_without_paddle_is_unreadable() {
+        for lang in [Lang::Ja, Lang::En] {
+            let others: Vec<Lang> = Lang::ALL.iter().copied().filter(|l| *l != lang).collect();
+            let native = FakeNative(others);
+            let sel = select_engine(Platform::Windows, Some(&native), false, Some(lang));
+            assert!(!sel.reads_source);
+            assert_eq!(
+                unreadable_source(Platform::Windows, &sel, Some(lang)),
+                Some(lang)
+            );
+        }
+    }
+
+    #[test]
+    fn ac_003_13_windows_missing_vi_pack_is_unreadable_even_with_paddle() {
+        let native = FakeNative(vec![Lang::En, Lang::Ja]);
+        for paddle in [false, true] {
+            let sel = select_engine(Platform::Windows, Some(&native), paddle, Some(Lang::Vi));
+            assert_eq!(
+                unreadable_source(Platform::Windows, &sel, Some(Lang::Vi)),
+                Some(Lang::Vi)
+            );
+        }
+    }
+
+    #[test]
+    fn ac_003_14_windows_paddle_fallback_reads_ja_and_en() {
+        let native = FakeNative(vec![Lang::Vi]);
+        for lang in [Lang::Ja, Lang::En] {
+            let sel = select_engine(Platform::Windows, Some(&native), true, Some(lang));
+            assert!(sel.reads_source);
+            assert_eq!(unreadable_source(Platform::Windows, &sel, Some(lang)), None);
+        }
+    }
+
+    #[test]
+    fn ac_003_15_linux_vi_is_never_refused_only_warned() {
+        let sel = select_engine(Platform::Linux, None, true, Some(Lang::Vi));
+        assert!(!sel.reads_source);
+        assert_eq!(
+            unreadable_source(Platform::Linux, &sel, Some(Lang::Vi)),
+            None
+        );
+        assert_eq!(codes(&sel), [ErrorCode::OcrNoVietnamese]);
+    }
+
+    #[test]
+    fn ac_003_16_auto_source_is_never_unreadable() {
+        let native = FakeNative(vec![]);
+        let sel = select_engine(Platform::Windows, Some(&native), false, None);
+        assert!(sel.reads_source);
+        assert_eq!(unreadable_source(Platform::Windows, &sel, None), None);
+        assert!(codes(&sel).contains(&ErrorCode::OcrWindowsPack));
+    }
+
+    #[test]
+    fn ac_003_18_macos_never_unreadable_and_vi_keeps_warning() {
+        let native = FakeNative(vec![Lang::En, Lang::Ja]);
+        let sel = select_engine(Platform::MacOs, Some(&native), false, Some(Lang::Vi));
+        assert_eq!(
+            unreadable_source(Platform::MacOs, &sel, Some(Lang::Vi)),
+            None
+        );
+        assert_eq!(codes(&sel), [ErrorCode::OcrNoVietnamese]);
     }
 }

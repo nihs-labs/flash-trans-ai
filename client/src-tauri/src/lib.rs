@@ -14,6 +14,7 @@ pub mod dictionary;
 pub mod dictionary_commands;
 pub mod distribution;
 pub mod error;
+pub mod exit_guard;
 pub mod explain_commands;
 pub mod float_window;
 pub mod history;
@@ -496,6 +497,7 @@ fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
             translator_runtime,
             power: power.clone(),
             popup_overlap: popup_overlap.clone(),
+            ocr: ocr.clone(),
         }),
         events: Arc::new(pipeline_commands::TauriPipelineEvents {
             app: handle.clone(),
@@ -597,6 +599,9 @@ fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         snapshot: overlay_snapshot,
         applied_display: std::sync::Mutex::new(None),
         ocr_switch_from_keys: std::sync::atomic::AtomicBool::new(false),
+        applied_source: std::sync::Mutex::new(
+            handle.state::<SettingsStore>().get().translate.source,
+        ),
         applied_ocr_only: std::sync::atomic::AtomicBool::new(
             handle.state::<SettingsStore>().get().translate.ocr_only,
         ),
@@ -858,6 +863,7 @@ pub fn run() {
         pipeline_commands::translate_ram_warning,
         pipeline_commands::power_status,
         pipeline_commands::ocr_capability_warning,
+        pipeline_commands::ocr_open_language_settings,
         pipeline_commands::permission_status,
         pipeline_commands::permission_open_settings,
         pipeline_commands::overlay_capture_support,
@@ -956,6 +962,8 @@ pub fn run() {
                 && bg.should_prevent_exit(code)
             {
                 api.prevent_exit();
+            } else {
+                exit_guard::note_exit_requested(code);
             }
         }
         // Dock icon clicked while the window is hidden (macOS).
@@ -977,6 +985,8 @@ pub fn run() {
             if let Some(h) = app.try_state::<Arc<translate::explainer::ExplainerHost>>() {
                 h.shutdown();
             }
+            // Windows ends the process here, after the cleanup above.
+            exit_guard::finish_exit(app);
         }
         _ => {}
     });

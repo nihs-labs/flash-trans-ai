@@ -216,6 +216,9 @@ export const START_REFUSAL_REASONS: readonly string[] = [
   "missing_translator_runtime",
   "permission_denied",
   "update_required",
+  "ocr_unreadable_ja",
+  "ocr_unreadable_en",
+  "ocr_unreadable_vi",
 ];
 
 /** "0.9 giây" / "từ bộ nhớ đệm" (AC-005-01). */

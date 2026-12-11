@@ -656,6 +656,8 @@ impl Background {
     /// "Thoát FlashTransAI": stop everything, then leave (AC-020-07).
     pub fn quit(&self) {
         self.quitting.store(true, Ordering::SeqCst);
+        // on Windows, Quit ends the process even if shutdown blocks.
+        crate::exit_guard::arm_quit_watchdog();
         // `exit` stops the services itself, off the calling (UI) thread.
         self.ops.exit();
     }

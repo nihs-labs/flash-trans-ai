@@ -58,8 +58,8 @@ fn ac_055_01_catalog_has_no_requires_key() {
 #[test]
 fn ac_055_10_no_license_or_device_commands_in_handler() {
     let cmds = handler_commands(&read("src/lib.rs"));
-    // 122 commands before, the 7 license commands removed, `report_sanitize` added (SPEC-056), `app_distribution` added (SPEC-057).
-    assert_eq!(cmds.len(), 122 - 7 + 1 + 1);
+    // 122 commands before, the 7 license commands removed, `report_sanitize` added (SPEC-056), `app_distribution` added (SPEC-057), `ocr_open_language_settings` added (SPEC-003 §3.1).
+    assert_eq!(cmds.len(), 122 - 7 + 1 + 1 + 1);
     let prefix = ["licen", "se_"].concat();
     for c in &cmds {
         let name = c.rsplit("::").next().expect("name");
