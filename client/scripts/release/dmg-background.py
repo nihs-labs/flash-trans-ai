@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 W, H = 1000, 700  # canvas (larger than the 720x480 window, see above)
 Y = 190          # icon row centre, in window content points
-ARROW = (288, 416)  # arrow x range between the two icons (icon size 128)
+ARROW = (296, 424)  # centred between the icons (gap 32 pt each side, icon size 128)  # arrow x range between the two icons (icon size 128)
 ORANGE = (240, 128, 40)
 
 def draw(scale):

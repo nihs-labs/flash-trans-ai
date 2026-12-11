@@ -98,10 +98,13 @@ case "$OS" in
       hdiutil attach -nobrowse -readonly -noverify -mountpoint "$MNT" "$DMG" >/dev/null
       DMGMAIN="$(find "$MNT"/*.app/Contents/MacOS -maxdepth 1 -type f -name 'flashtrans-ai*' | head -1)"
       [ -n "$DMGMAIN" ] || { echo "✗ không thấy app trong .dmg" >&2; exit 1; }
-      # AC-022-70: the .dmg carries its window layout (background + Finder .DS_Store) and the Applications link.
-      [ -f "$MNT/.background/background.tiff" ] || { echo "✗ .dmg thiếu ảnh nền .background/background.tiff (AC-022-70)" >&2; exit 1; }
-      [ -f "$MNT/.DS_Store" ] || { echo "✗ .dmg thiếu .DS_Store (bố cục cửa sổ chưa được ghi, AC-022-70)" >&2; exit 1; }
+      # AC-022-70: the .dmg Tauri built (unsigned path) carries its window layout (background + Finder .DS_Store) and the
+      # Applications link. The signed path makes its .dmg with hdiutil in sign-macos.sh (no layout yet, spec §4.14 note).
       [ "$(readlink "$MNT/Applications")" = "/Applications" ] || { echo "✗ .dmg thiếu liên kết Applications (AC-022-70)" >&2; exit 1; }
+      if [ "$UNSIGNED" = true ]; then
+        [ -f "$MNT/.background/background.tiff" ] || { echo "✗ .dmg thiếu ảnh nền .background/background.tiff (AC-022-70)" >&2; exit 1; }
+        [ -f "$MNT/.DS_Store" ] || { echo "✗ .dmg thiếu .DS_Store (bố cục cửa sổ chưa được ghi, AC-022-70)" >&2; exit 1; }
+      fi
       selfcheck "$DMGMAIN"
       hdiutil detach "$MNT" >/dev/null; MNT=""
     fi

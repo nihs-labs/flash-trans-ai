@@ -22,4 +22,13 @@ describe("SPEC-022 §4.14 .dmg layout", () => {
     expect(block).toContain('[ "$(readlink "$MNT/Applications")" = "/Applications" ] || {');
     expect(block.match(/AC-022-70\)" >&2; exit 1; }/g)).toHaveLength(3);
   });
+  it("AC-022-70: the layout checks apply only to the unsigned (Tauri-built) .dmg; the signed hdiutil path is not failed", () => {
+    const mount = POST.indexOf('hdiutil attach -nobrowse -readonly -noverify -mountpoint "$MNT"');
+    const block = POST.slice(mount, POST.indexOf('hdiutil detach "$MNT"', mount));
+    const gate = block.indexOf('if [ "$UNSIGNED" = true ]; then');
+    expect(gate).toBeGreaterThan(-1);
+    expect(block.indexOf(".background/background.tiff")).toBeGreaterThan(gate);
+    expect(block.indexOf('"$MNT/.DS_Store"')).toBeGreaterThan(gate);
+    expect(block.indexOf('readlink "$MNT/Applications"')).toBeLessThan(gate); // both paths have the link
+  });
 });
