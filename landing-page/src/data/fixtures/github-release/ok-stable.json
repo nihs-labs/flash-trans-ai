@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "body": {
+    "tag_name": "v1.3.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-10T10:00:00Z",
+    "assets": [
+      {
+        "name": "FlashTransAI_1.3.0_aarch64.dmg",
+        "state": "uploaded",
+        "size": 19541597,
+        "digest": "sha256:510ff8c54c343e5106a1aca9a9203a4948ce4216e5fed17e6dfc7fd526321cc1"
+      },
+      {
+        "name": "FlashTransAI_1.3.0_x64-setup.exe",
+        "state": "uploaded",
+        "size": 24075020,
+        "digest": "sha256:7b8d90e5079dd0a00102245f5ca6b48c8e00cf9c5305186e335a6804a88d2a20"
+      },
+      {
+        "name": "FlashTransAI_1.3.0_amd64.AppImage",
+        "state": "uploaded",
+        "size": 122763768,
+        "digest": "sha256:637bd623c56857f0ee4b7b6dd0c627d632740a9f341b51bf198c6797601eb936"
+      },
+      {
+        "name": "FlashTransAI_1.3.0_amd64.deb",
+        "state": "uploaded",
+        "size": 37958608,
+        "digest": "sha256:6e88567fce546c0a8b84c976c292b027ac70df05babe58f9b79ebc71a16754aa"
+      },
+      {
+        "name": "SHA256SUMS",
+        "state": "uploaded",
+        "size": 429,
+        "digest": "sha256:dc6cb11e8342f14ba11be7491ea8085e1c509d28b065034e362fb58ae63dd6b3"
+      }
+    ]
+  }
+}

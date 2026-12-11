@@ -1,0 +1,6 @@
+{
+  "status": 403,
+  "body": {
+    "message": "API rate limit exceeded"
+  }
+}

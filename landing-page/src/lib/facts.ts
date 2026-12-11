@@ -31,7 +31,7 @@ export function factSentences(lang: Lang, release: ReleaseNote): string[] {
     fill(f.ocrModels, { list: modelFacts.ocr.join(sep) }),
     fill(f.translationModels, { list: modelFacts.translation.join(sep) }),
     fill(f.version, { version: release.version, date: formatDate(release.date, lang) }),
-    fill(f.developer, { developer: product.developer }),
+    f.developer,
     fill(f.updated, { date: formatDate(product.updated, lang) }),
   ];
 }

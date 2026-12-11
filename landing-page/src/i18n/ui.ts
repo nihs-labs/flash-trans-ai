@@ -5,7 +5,17 @@
 import type { Lang } from "./langs";
 
 export type PageKey =
-  "home" | "download" | "whatsNew" | "guides" | "help" | "faq" | "facts" | "privacy" | "terms" | "licenses";
+  | "home"
+  | "download"
+  | "whatsNew"
+  | "guides"
+  | "help"
+  | "faq"
+  | "facts"
+  | "about"
+  | "privacy"
+  | "terms"
+  | "licenses";
 
 /** Page path without language prefix. */
 export const PAGE_PATHS: Record<PageKey, string> = {
@@ -16,6 +26,7 @@ export const PAGE_PATHS: Record<PageKey, string> = {
   help: "/help/",
   faq: "/faq/",
   facts: "/facts/",
+  about: "/about/",
   privacy: "/privacy/",
   terms: "/terms/",
   licenses: "/licenses/",
@@ -41,7 +52,7 @@ const vi = {
     download: {
       title: "Tải FlashTransAI cho macOS, Windows, Linux",
       description:
-        "Tải FlashTransAI miễn phí cho macOS (Apple Silicon, Intel), Windows và Linux. Kèm kích thước, mã SHA-256 để kiểm tra tệp và cấu hình máy cần có.",
+        "Tải FlashTransAI miễn phí cho macOS (Apple Silicon), Windows và Linux. Kèm kích thước, mã SHA-256 để kiểm tra tệp và cấu hình máy cần có.",
       h1: "Tải FlashTransAI",
     },
     whatsNew: {
@@ -67,6 +78,12 @@ const vi = {
       description:
         "Dữ kiện ngắn gọn về FlashTransAI: là gì, hệ điều hành, ngôn ngữ, giá, chạy offline, cấu hình tối thiểu, model AI và nhà phát triển.",
       h1: "FlashTransAI là gì — dữ kiện",
+    },
+    about: {
+      title: "Giới thiệu FlashTransAI — vì sao và nguyên tắc",
+      description:
+        "FlashTransAI là dự án mã nguồn mở của một nhà phát triển độc lập, giúp dân IT đọc và dịch tài liệu tiếng Nhật, tiếng Anh ngay trên máy, chạy offline.",
+      h1: "Giới thiệu",
     },
     privacy: {
       title: "Chính sách quyền riêng tư — FlashTransAI",
@@ -114,6 +131,18 @@ const vi = {
     alsoFor: "Cũng có cho",
     seeAll: "Tất cả bản tải",
     perks: ["Miễn phí", "Không cần GPU", "Từ {ram} GB RAM"],
+    comingSoon: "Sắp phát hành",
+    soonFor: "{os} · Sắp phát hành",
+    preview: "Bản thử nghiệm",
+    allReleases: "Tất cả bản phát hành",
+    sums: "Tệp SHA256SUMS",
+    noMacIntel: "Chưa có bản cho Mac chip Intel.",
+    installGuide: "Hướng dẫn cài đặt",
+    unsigned: {
+      macos:
+        "Bản này chưa được Apple xác thực (notarize). Lần đầu mở: Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Vẫn mở. Nếu không thấy nút này (macOS 15 trở lên), chạy:",
+      windows: "Bản này chưa ký số. Nếu SmartScreen chặn: Thông tin thêm → Vẫn chạy.",
+    },
   },
 
   hero: {
@@ -302,6 +331,7 @@ const vi = {
   download: {
     lead: "Miễn phí, không cần tài khoản. Chọn bản cho máy của bạn — sau khi cài, tải một model gợi ý là dùng được.",
     latest: "Phiên bản {version}, phát hành {date}",
+    version: "Phiên bản {version}",
     yourOs: "Bản cho máy của bạn",
     allBuilds: "Tất cả bản tải",
     head: ["Hệ điều hành", "Kiến trúc", "Tệp", "Kích thước", "SHA-256"],
@@ -393,8 +423,47 @@ const vi = {
       ocrModels: "Model đọc chữ (OCR) của FlashTransAI: {list}.",
       translationModels: "Model dịch của FlashTransAI chạy bằng llama.cpp trên CPU: {list}.",
       version: "Phiên bản mới nhất của FlashTransAI là {version}, phát hành ngày {date}.",
-      developer: "FlashTransAI do nhóm {developer} phát triển.",
+      developer: "FlashTransAI do một nhà phát triển độc lập phát triển, mã nguồn mở theo giấy phép GPL-3.0.",
       updated: "Dữ kiện về FlashTransAI trên trang này được cập nhật ngày {date}.",
+    },
+  },
+
+  about: {
+    /** Date the page text was last reviewed (sitemap lastmod). */
+    updated: "2026-12-11",
+    lead: "Vì sao có FlashTransAI, những nguyên tắc nó theo đuổi và cách liên hệ.",
+    who: "FlashTransAI là dự án cá nhân do một nhà phát triển độc lập xây dựng và duy trì.",
+    whoTitle: "Ai làm ra",
+    why: {
+      title: "Vì sao có FlashTransAI",
+      text: "Nhiều người Việt làm IT phải đọc tài liệu tiếng Nhật, tiếng Anh mỗi ngày — đặc tả, file thiết kế, màn hình hệ thống — mà chữ thường nằm trong ảnh, PDF hay phần mềm không chép ra được. FlashTransAI ra đời để đọc và dịch những vùng chữ đó ngay trên màn hình.",
+    },
+    principles: {
+      title: "Nguyên tắc",
+      offline: {
+        title: "Chạy offline",
+        text: "Theo mặc định, đọc chữ và dịch chạy ngay trên máy bạn; lần đầu cần mạng để tải model.",
+      },
+      cpu: {
+        title: "Chạy bằng CPU",
+        text: "Không cần GPU; máy {ram} GB RAM vẫn dùng được.",
+      },
+      privacy: {
+        title: "Nội dung màn hình ở lại trên máy",
+        text: "Theo mặc định, ảnh chụp, chữ trên màn hình và bản dịch không rời khỏi máy. Khi nào app dùng mạng và gửi gì được nêu trong {privacy}.",
+        link: "Chính sách quyền riêng tư",
+      },
+    },
+    openSource: {
+      title: "Mã nguồn mở",
+      text: "FlashTransAI là phần mềm mã nguồn mở theo giấy phép GPL-3.0. Xem mã nguồn trên {repo}; nội dung giấy phép ở {license}.",
+      repo: "kho GitHub",
+      license: "trang GNU GPL-3.0",
+    },
+    contact: {
+      title: "Liên hệ",
+      text: "Góp ý, báo lỗi hay câu hỏi: mở một issue trên {issues}.",
+      issues: "GitHub issues",
     },
   },
 
@@ -425,7 +494,7 @@ const en: UI = {
     download: {
       title: "Download FlashTransAI for macOS, Windows, Linux",
       description:
-        "Download FlashTransAI for free for macOS (Apple Silicon, Intel), Windows and Linux, with file sizes, SHA-256 checksums and system requirements.",
+        "Download FlashTransAI for free for macOS (Apple Silicon), Windows and Linux, with file sizes, SHA-256 checksums and system requirements.",
       h1: "Download FlashTransAI",
     },
     whatsNew: {
@@ -451,6 +520,12 @@ const en: UI = {
       description:
         "Short facts about FlashTransAI: what it is, supported systems, languages, price, offline use, minimum requirements, AI models and developer.",
       h1: "What is FlashTransAI — facts",
+    },
+    about: {
+      title: "About FlashTransAI — why it exists and its principles",
+      description:
+        "FlashTransAI is an open-source project by an independent developer. It translates Japanese and English IT documents on your screen, offline on your computer.",
+      h1: "About us",
     },
     privacy: {
       title: "Privacy policy — FlashTransAI",
@@ -498,6 +573,18 @@ const en: UI = {
     alsoFor: "Also for",
     seeAll: "All downloads",
     perks: ["Free", "No GPU needed", "From {ram} GB RAM"],
+    comingSoon: "Coming soon",
+    soonFor: "{os} · Coming soon",
+    preview: "Preview build",
+    allReleases: "All releases",
+    sums: "SHA256SUMS file",
+    noMacIntel: "No build for Intel Macs yet.",
+    installGuide: "Install guide",
+    unsigned: {
+      macos:
+        "This build is not notarized by Apple. First time you open it: System Settings › Privacy & Security › Open Anyway. If you do not see that button (macOS 15 and later), run:",
+      windows: "This build is not code-signed. If SmartScreen blocks it: More info → Run anyway.",
+    },
   },
 
   hero: {
@@ -696,6 +783,7 @@ const en: UI = {
   download: {
     lead: "Free, no account needed. Pick the build for your computer — after installing, download a suggested model and you are ready.",
     latest: "Version {version}, released {date}",
+    version: "Version {version}",
     yourOs: "Build for your computer",
     allBuilds: "All downloads",
     head: ["Operating system", "Architecture", "File", "Size", "SHA-256"],
@@ -788,8 +876,48 @@ const en: UI = {
       ocrModels: "FlashTransAI text recognition (OCR) engines: {list}.",
       translationModels: "FlashTransAI translation models run on the CPU with llama.cpp: {list}.",
       version: "The latest FlashTransAI version is {version}, released on {date}.",
-      developer: "FlashTransAI is developed by the {developer} team.",
+      developer:
+        "FlashTransAI is developed by an independent developer and is open source under the GPL-3.0 license.",
       updated: "These FlashTransAI facts were last updated on {date}.",
+    },
+  },
+
+  about: {
+    /** Date the page text was last reviewed (sitemap lastmod). */
+    updated: "2026-12-11",
+    lead: "Why FlashTransAI exists, the principles it follows and how to get in touch.",
+    who: "FlashTransAI is a personal project built and maintained by an independent developer.",
+    whoTitle: "Who makes it",
+    why: {
+      title: "Why FlashTransAI exists",
+      text: "Many IT people read Japanese and English documents every day — specifications, design files, system screens — where the text sits inside images, PDFs or software that does not let you copy it. FlashTransAI exists to read and translate those regions of text right on the screen.",
+    },
+    principles: {
+      title: "Principles",
+      offline: {
+        title: "Runs offline",
+        text: "By default, reading text and translating run right on your computer; the first run needs the network to download a model.",
+      },
+      cpu: {
+        title: "Runs on the CPU",
+        text: "No GPU needed; a computer with {ram} GB of RAM is enough.",
+      },
+      privacy: {
+        title: "Screen content stays on your computer",
+        text: "By default, screenshots, on-screen text and translations do not leave your computer. When the app uses the network and what it sends is described in the {privacy}.",
+        link: "Privacy Policy",
+      },
+    },
+    openSource: {
+      title: "Open source",
+      text: "FlashTransAI is open-source software under the GPL-3.0 license. Read the source code on the {repo}; the license text is on the {license}.",
+      repo: "GitHub repository",
+      license: "GNU GPL-3.0 page",
+    },
+    contact: {
+      title: "Contact",
+      text: "Feedback, bug reports or questions: open an issue on {issues}.",
+      issues: "GitHub issues",
     },
   },
 
@@ -819,7 +947,7 @@ const ja: UI = {
     download: {
       title: "FlashTransAI ダウンロード（macOS・Windows・Linux）",
       description:
-        "FlashTransAI を無料でダウンロード。macOS（Apple Silicon・Intel）、Windows、Linux に対応。ファイルサイズ、SHA-256 チェックサム、必要なスペックも掲載しています。",
+        "FlashTransAI を無料でダウンロード。macOS（Apple Silicon）、Windows、Linux に対応。ファイルサイズ、SHA-256 チェックサム、必要なスペックも掲載しています。",
       h1: "FlashTransAI をダウンロード",
     },
     whatsNew: {
@@ -845,6 +973,12 @@ const ja: UI = {
       description:
         "FlashTransAI の要点を短くまとめたファクト集。製品の概要、対応 OS、言語、価格、オフライン動作、最小スペック、使用する AI モデル、開発者を掲載。",
       h1: "FlashTransAI とは — ファクト",
+    },
+    about: {
+      title: "FlashTransAI について — 目的と原則",
+      description:
+        "FlashTransAI は個人開発者によるオープンソースのプロジェクトです。日本語・英語の IT 資料を、画面上でそのままオフラインで翻訳できます。ソースコードは GPL-3.0 で公開しています。",
+      h1: "FlashTransAI について",
     },
     privacy: {
       title: "プライバシーポリシー — FlashTransAI",
@@ -892,6 +1026,18 @@ const ja: UI = {
     alsoFor: "ほかの OS：",
     seeAll: "すべてのダウンロード",
     perks: ["無料", "GPU 不要", "RAM {ram} GB から"],
+    comingSoon: "近日公開",
+    soonFor: "{os}・近日公開",
+    preview: "プレビュー版",
+    allReleases: "すべてのリリース",
+    sums: "SHA256SUMS ファイル",
+    noMacIntel: "Intel 搭載 Mac 向けのビルドはまだありません。",
+    installGuide: "インストール手順",
+    unsigned: {
+      macos:
+        "このビルドは Apple の公証を受けていません。初回起動時: システム設定 › プライバシーとセキュリティ › このまま開く。このボタンが表示されない場合（macOS 15 以降）は、次を実行します:",
+      windows: "このビルドはコード署名されていません。SmartScreen が止めた場合: 「詳細情報」→「実行」。",
+    },
   },
 
   hero: {
@@ -1077,6 +1223,7 @@ const ja: UI = {
   download: {
     lead: "無料、アカウント不要。お使いのパソコン用のビルドを選んでください。インストール後、おすすめのモデルをダウンロードすればすぐに使えます。",
     latest: "バージョン {version}（{date} リリース）",
+    version: "バージョン {version}",
     yourOs: "お使いのパソコン用",
     allBuilds: "すべてのダウンロード",
     head: ["OS", "アーキテクチャ", "ファイル", "サイズ", "SHA-256"],
@@ -1166,8 +1313,48 @@ const ja: UI = {
       ocrModels: "FlashTransAI の文字認識（OCR）エンジン：{list}。",
       translationModels: "FlashTransAI の翻訳モデルは llama.cpp により CPU で動作します：{list}。",
       version: "FlashTransAI の最新バージョンは {version}（{date} リリース）です。",
-      developer: "FlashTransAI は {developer} チームが開発しています。",
+      developer:
+        "FlashTransAI は個人開発者が開発しているオープンソースソフトウェアです（GPL-3.0 ライセンス）。",
       updated: "この FlashTransAI のファクトの最終更新日は {date} です。",
+    },
+  },
+
+  about: {
+    /** Date the page text was last reviewed (sitemap lastmod). */
+    updated: "2026-12-11",
+    lead: "FlashTransAI を作った理由、大切にしている原則、連絡方法です。",
+    who: "FlashTransAI は、個人開発者が作り、保守している個人プロジェクトです。",
+    whoTitle: "作っている人",
+    why: {
+      title: "FlashTransAI を作った理由",
+      text: "ベトナムの IT エンジニアの多くは、仕様書、設計書、システム画面など、日本語や英語の資料を毎日読みます。ところが文字は画像や PDF、コピーできないソフトの中にあることが少なくありません。FlashTransAI は、そうした画面上の文字をその場で読み取って翻訳するために作られました。",
+    },
+    principles: {
+      title: "原則",
+      offline: {
+        title: "オフラインで動作",
+        text: "既定で、文字の読み取りと翻訳はお使いのパソコン上で動作します。初回はモデルのダウンロードにネットワークが必要です。",
+      },
+      cpu: {
+        title: "CPU で動作",
+        text: "GPU は不要です。RAM {ram} GB のパソコンでも使えます。",
+      },
+      privacy: {
+        title: "画面の内容は端末の中にとどまります",
+        text: "既定で、スクリーンショット、画面上の文字、翻訳結果はパソコンの外に出ません。アプリがネットワークを使う場面と送る内容は{privacy}に記載しています。",
+        link: "プライバシーポリシー",
+      },
+    },
+    openSource: {
+      title: "オープンソース",
+      text: "FlashTransAI は GPL-3.0 ライセンスのオープンソースソフトウェアです。ソースコードは{repo}、ライセンス全文は{license}で読めます。",
+      repo: "GitHub リポジトリ",
+      license: "GNU GPL-3.0 のページ",
+    },
+    contact: {
+      title: "連絡先",
+      text: "ご意見、不具合の報告、ご質問は{issues}からお寄せください。",
+      issues: "GitHub の issue",
     },
   },
 

@@ -1,39 +1,55 @@
 ---
-// Download CTA with OS icon (AC-016-21). Server-rendered for macOS (Apple Silicon) with
-// links to every other OS (works without JS, AC-016-14); the browser then switches the
-// primary button to the visitor's OS and architecture.
+// Download CTA with OS icon (AC-016-21). "hero" / "row": buttons that lead to the Download page
+// (AC-016-82). "page": a main download button plus three OS selector buttons that only switch the
+// main button (AC-016-77..83); the file itself is downloaded from the main button or the table.
 import OsIcon from "./OsIcon.astro";
-import { OS_LIST, OS_NAME, archLabel, builds, primaryBuild, type Os } from "../data/downloads";
+import {
+  OS_LIST,
+  OS_NAME,
+  archLabel,
+  getBuilds,
+  primaryBuild,
+  type Build,
+  type Os,
+  type Resolved,
+} from "../data/downloads";
 import { localePath, type Lang } from "../i18n/langs";
 import { PAGE_PATHS, fill, ui } from "../i18n/ui";
 import { requirements } from "../data/product";
 
 interface Props {
   lang: Lang;
-  /** "hero": pill + "also for" line; "row": three buttons; "page": installer links. */
+  /** "hero": pill + "also for" line; "row": three buttons; "page": main button + OS selector. */
   variant: "hero" | "row" | "page";
   /** Show a secondary link (e.g. "Watch the demo"). */
   secondary?: { href: string; label: string };
+  /** Resolved builds (tests); the build-time release check otherwise. */
+  resolved?: Resolved;
 }
-const { lang, variant, secondary } = Astro.props;
+const { lang, variant, secondary, resolved } = Astro.props;
 const t = ui(lang);
+const { builds } = resolved ?? (await getBuilds());
 const downloadPage = localePath(lang, PAGE_PATHS.download);
 const forOs = (os: Os) => `${t.dl.for} ${OS_NAME[os]}`;
+const osLink = (os: Os) => `${downloadPage}?os=${os}`;
+/** Main-button text: "Download for X", or "X · Coming soon" while the file is not published. */
+const labelOf = (b: Build) =>
+  variant === "page" && !b.published ? fill(t.dl.soonFor, { os: OS_NAME[b.os] }) : forOs(b.os);
 
-// One target per build (macOS has Apple Silicon + Intel; Linux the AppImage first).
+const primaries = OS_LIST.map((os) => primaryBuild(builds, os));
 const targets = builds.map((b) => ({
   os: b.os,
   arch: b.arch,
-  url: b.url,
-  label: forOs(b.os),
+  url: b.href,
+  label: labelOf(b),
   arch_label: archLabel(b),
+  primary: primaries.includes(b),
 }));
-const def = primaryBuild("macos");
+const def = primaryBuild(builds, "macos");
 const page = variant === "page" ? undefined : downloadPage;
-const others = OS_LIST.map((os) => ({ os, build: primaryBuild(os) }));
 ---
 
-<div class={`dl dl-${variant}`} data-dl data-targets={JSON.stringify(targets)}>
+<div class={`dl dl-${variant}`} data-dl data-variant={variant} data-targets={JSON.stringify(targets)}>
   {
     variant === "hero" && (
       <>
@@ -42,19 +58,19 @@ const others = OS_LIST.map((os) => ({ os, build: primaryBuild(os) }));
             {OS_LIST.map((os) => (
               <OsIcon os={os} class={`os ${os === "macos" ? "" : "os-alt"}`} />
             ))}
-            <span data-dl-label>{forOs("macos")}</span>
+            <span data-dl-label>{labelOf(def)}</span>
             <small data-dl-arch>{archLabel(def)}</small>
           </a>
           {secondary && (
-            <a class="pill ghost" href={secondary.href}>
+            <a class="pill ghost" href={secondary.href} data-dl-secondary>
               {secondary.label}
             </a>
           )}
         </div>
         <p class="also">
           {t.dl.alsoFor}
-          {others.map(({ os }) => (
-            <a href={downloadPage} data-dl-os={os} hidden={os === "macos"} aria-label={forOs(os)}>
+          {OS_LIST.map((os) => (
+            <a href={osLink(os)} data-dl-os={os} hidden={os === "macos"} aria-label={forOs(os)}>
               <OsIcon os={os} />
               {OS_NAME[os]}
             </a>
@@ -73,11 +89,11 @@ const others = OS_LIST.map((os) => ({ os, build: primaryBuild(os) }));
           {OS_LIST.map((os) => (
             <OsIcon os={os} class={`os ${os === "macos" ? "" : "os-alt"}`} />
           ))}
-          <span data-dl-label>{forOs("macos")}</span>
+          <span data-dl-label>{labelOf(def)}</span>
           <small data-dl-arch>{archLabel(def)}</small>
         </a>
-        {others.map(({ os }) => (
-          <a class="btn" href={downloadPage} data-dl-os={os} hidden={os === "macos"}>
+        {OS_LIST.map((os) => (
+          <a class="btn" href={osLink(os)} data-dl-os={os} hidden={os === "macos"}>
             <OsIcon os={os} />
             {OS_NAME[os]}
           </a>
@@ -88,20 +104,29 @@ const others = OS_LIST.map((os) => ({ os, build: primaryBuild(os) }));
   {
     variant === "page" && (
       <div class="dl-main">
-        <a class="pill primary" href={def.url} data-dl-primary>
+        <a class="pill primary" id="dl-primary" href={def.href} data-dl-primary>
           {OS_LIST.map((os) => (
             <OsIcon os={os} class={`os ${os === "macos" ? "" : "os-alt"}`} />
           ))}
-          <span data-dl-label>{forOs("macos")}</span>
+          <span data-dl-label>{labelOf(def)}</span>
           <small data-dl-arch>{archLabel(def)}</small>
         </a>
-        {others.map(({ os, build }) => (
-          <a class="btn" href={build.url} data-dl-os={os} hidden={os === "macos"}>
-            <OsIcon os={os} />
-            {OS_NAME[os]}
-            <small>{archLabel(build)}</small>
-          </a>
-        ))}
+        <div class="dl-select" role="group" aria-label={t.download.yourOs}>
+          {primaries.map((b) => (
+            <a
+              class="btn"
+              href={`#dl-${b.os}`}
+              role="button"
+              aria-pressed={b.os === "macos" ? "true" : "false"}
+              aria-controls="dl-primary"
+              data-dl-select={b.os}
+            >
+              <OsIcon os={b.os} />
+              {OS_NAME[b.os]}
+              <small>{archLabel(b)}</small>
+            </a>
+          ))}
+        </div>
       </div>
     )
   }
@@ -110,5 +135,11 @@ const others = OS_LIST.map((os) => ({ os, build: primaryBuild(os) }));
 <style is:global>
   .os-alt {
     display: none;
+  }
+  .dl-select {
+    display: contents;
+  }
+  .dl-select .btn[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--amber);
   }
 </style>

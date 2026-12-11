@@ -1,0 +1,114 @@
+---
+// Download page body: every installer in a table (the only place besides the main button that
+// links the file), links to all releases and SHA256SUMS, and per-OS install notes (AC-016-14,
+// AC-016-54..56, AC-016-86..88, AC-016-95, AC-016-96).
+import OsIcon from "./OsIcon.astro";
+import { OS_LIST, OS_NAME, archLabel, formatSize, getBuilds, type Resolved } from "../data/downloads";
+import { localePath, type Lang } from "../i18n/langs";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  resolved?: Resolved;
+}
+const { lang, resolved: given } = Astro.props;
+const t = ui(lang);
+const { builds, sumsUrl, releasesUrl } = given ?? (await getBuilds());
+const installHelp = (os: string) => `${localePath(lang, "/help/install/")}#${os}`;
+const unsigned = (os: "macos" | "windows") => builds.some((b) => b.os === os && b.unsigned);
+const firstOfOs = new Map(OS_LIST.map((os) => [os, builds.find((b) => b.os === os)]));
+---
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="sec-title">{t.download.allBuilds}</h2>
+    <div class="table-wrap">
+      <table data-builds>
+        <thead>
+          <tr>{t.download.head.map((h) => <th scope="col">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {
+            builds.map((b) => (
+              <tr data-os={b.os} data-arch={b.arch} id={firstOfOs.get(b.os) === b ? `dl-${b.os}` : undefined}>
+                <th scope="row">
+                  <span style="display:inline-flex;gap:8px;align-items:center">
+                    <OsIcon os={b.os} />
+                    {OS_NAME[b.os]}
+                  </span>
+                </th>
+                <td>{archLabel(b)}</td>
+                <td>
+                  {b.published ? (
+                    <a href={b.href} data-file>
+                      {b.file}
+                    </a>
+                  ) : (
+                    <>
+                      <span data-file>{b.placeholder ? "—" : b.file}</span>{" "}
+                      <a href={b.href} data-soon>
+                        {t.dl.comingSoon}
+                      </a>
+                    </>
+                  )}
+                </td>
+                <td data-size>{formatSize(b.size, lang) ?? t.download.pending}</td>
+                <td class="mono" data-sha256>
+                  {b.sha256 ?? t.download.pending}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="dl-links">
+      <a href={releasesUrl} data-all-releases>{t.dl.allReleases}</a>
+      {
+        sumsUrl && (
+          <>
+            {" · "}
+            <a href={sumsUrl} data-sums>
+              {t.dl.sums}
+            </a>
+          </>
+        )
+      }
+    </p>
+
+    <h3 style="margin-top:32px">{t.download.verifyTitle}</h3>
+    <p>{t.download.verifyText}</p>
+    <pre
+      class="cmd"><code>macOS:   shasum -a 256 FlashTransAI_*.dmg
+Windows: certutil -hashfile FlashTransAI_*.exe SHA256
+Linux:   sha256sum FlashTransAI_*.AppImage</code></pre>
+
+    <h2 class="sec-title" style="margin-top:56px">{t.download.install.title}</h2>
+    <div class="grid3">
+      {
+        t.download.install.items.map(([os, text], i) => {
+          const key = OS_LIST[i] ?? "linux";
+          return (
+            <article class="card" data-os-block={key}>
+              <h3>{os}</h3>
+              <p>{text}</p>
+              {key === "macos" && <p data-note="no-mac-intel">{t.dl.noMacIntel}</p>}
+              {key === "macos" && unsigned("macos") && (
+                <p data-unsigned="macos">
+                  {t.dl.unsigned.macos}{" "}
+                  <code>xattr -dr com.apple.quarantine /Applications/FlashTransAI.app</code>{" "}
+                  <a href={installHelp("macos")}>{t.dl.installGuide}</a>
+                </p>
+              )}
+              {key === "windows" && unsigned("windows") && (
+                <p data-unsigned="windows">
+                  {t.dl.unsigned.windows} <a href={installHelp("windows")}>{t.dl.installGuide}</a>
+                </p>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

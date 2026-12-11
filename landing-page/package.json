@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "lint": "prettier --check . && eslint . --max-warnings 0",
     "test": "vitest run",
-    "test:all": "pnpm build && pnpm lint && pnpm test"
+    "test:all": "pnpm build && pnpm lint && pnpm test",
+    "downloads:update": "node scripts/update-downloads.mjs"
   },
   "engines": {
     "node": ">=22.12"

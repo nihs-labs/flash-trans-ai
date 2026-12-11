@@ -36,6 +36,7 @@ export function llmsTxt(release: ReleaseNote, guides: GuideLink[], help: GuideLi
     link("en", "home", en.meta.home.description),
     link("en", "download", en.meta.download.description),
     link("en", "faq", en.meta.faq.description),
+    link("en", "about", en.meta.about.description),
     link("en", "whatsNew", en.meta.whatsNew.description),
     "",
     "## Guides",
@@ -81,6 +82,21 @@ export interface FullTextInput {
   faq: { lang: Lang; question: string; answer: string }[];
   guides: (GuideLink & { answer: string; steps: { name: string; text: string }[]; body: string })[];
   help?: (GuideLink & { body: string })[];
+}
+
+/** Text of the About page in one language (same strings as the page). */
+function aboutText(lang: Lang): string[] {
+  const a = ui(lang).about;
+  const p = a.principles;
+  return [
+    a.who,
+    a.why.text,
+    `- ${p.offline.title}: ${p.offline.text}`,
+    `- ${p.cpu.title}: ${fill(p.cpu.text, { ram: requirements.minimum.ramGb })}`,
+    `- ${p.privacy.title}: ${fill(p.privacy.text, { privacy: p.privacy.link })}`,
+    fill(a.openSource.text, { repo: a.openSource.repo, license: a.openSource.license }),
+    fill(a.contact.text, { issues: a.contact.issues }),
+  ];
 }
 
 /** Home page text of one language. */
@@ -134,6 +150,7 @@ export function llmsFullTxt(input: FullTextInput): string {
         "",
       );
     }
+    parts.push(`## ${t.meta.about.h1}`, "", ...aboutText(lang), "");
     parts.push(`## ${t.meta.help.h1}`, "");
     for (const h of (input.help ?? []).filter((x) => x.lang === lang)) {
       parts.push(

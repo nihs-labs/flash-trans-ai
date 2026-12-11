@@ -1,0 +1,33 @@
+---
+// Top of the Download page: version line (from downloads.json), preview label, main button and
+// OS selector (AC-016-85, AC-016-89).
+import DownloadButtons from "./DownloadButtons.astro";
+import { downloadsData, getBuilds, type DownloadsData, type Resolved } from "../data/downloads";
+import type { Lang } from "../i18n/langs";
+import { fill, formatDate, ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  /** Data and resolved builds are passed in by tests; the committed data and build-time check otherwise. */
+  data?: Pick<DownloadsData, "version" | "releasedAt">;
+  resolved?: Resolved;
+}
+const { lang, data = downloadsData, resolved: given } = Astro.props;
+const t = ui(lang);
+const resolved = given ?? (await getBuilds());
+const line = data.releasedAt
+  ? fill(t.download.latest, { version: data.version, date: formatDate(data.releasedAt, lang) })
+  : fill(t.download.version, { version: data.version });
+---
+
+<p class="updated" data-version-line>
+  {line}
+  {
+    resolved.preview && (
+      <span class="tag" data-preview>
+        {t.dl.preview}
+      </span>
+    )
+  }
+</p>
+<DownloadButtons lang={lang} variant="page" resolved={resolved} />

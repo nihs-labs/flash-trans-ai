@@ -312,7 +312,9 @@ interface Source {
 
 const isP = (path: string) => {
   const s = stripLang(path);
-  return ["/", "/download/", "/guides/", "/faq/", "/facts/"].includes(s) || /^\/guides\/.+\//.test(s);
+  return (
+    ["/", "/download/", "/guides/", "/faq/", "/facts/", "/about/"].includes(s) || /^\/guides\/.+\//.test(s)
+  );
 };
 const PREFIX: Record<Lang, string> = { vi: "", en: "/en", ja: "/ja" };
 
@@ -554,6 +556,18 @@ describe("SPEC-016 §4.4 positioning (dist)", () => {
     expect(v, report(v)).toEqual([]);
   });
 
+  it("AC-016-74: the About page is in the promo set P (all three languages), so the rules above run on it", () => {
+    const ids = pSources().map((s) => s.id);
+    for (const lang of LANGS) expect(ids, lang).toContain(`${PREFIX[lang]}/about/`);
+    // and the text of the About page is part of the text sources (llms-full.txt block of each language)
+    const full = llmsFullParts(readDist("llms-full.txt"));
+    for (const b of full.blocks)
+      expect(
+        b.p.some((l) => l === `## ${UI_STRINGS[b.lang].meta.about.h1}`),
+        b.lang,
+      ).toBe(true);
+  });
+
   it("AC-016-35: no latency figure anywhere on the promo pages", () => {
     const v = scanUnits(pSources(), LATENCY_RE);
     expect(v, report(v)).toEqual([]);
@@ -561,7 +575,7 @@ describe("SPEC-016 §4.4 positioning (dist)", () => {
 
   it("AC-016-36: every source that mentions movies / subtitles / games carries product.latencyNote verbatim", () => {
     const sources = pSources();
-    expect(sources.length).toBeGreaterThanOrEqual(32); // 9 pages × 3 languages + 5 text sources
+    expect(sources.length).toBeGreaterThanOrEqual(35); // 10 pages × 3 languages (with About) + 5 text sources
     const v = missingLatencyNote(sources);
     expect(v, report(v)).toEqual([]);
   });

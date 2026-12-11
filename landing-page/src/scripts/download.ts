@@ -1,12 +1,11 @@
-// Swaps the main download button to the visitor's OS (AC-016-14). Static HTML already
-// links every installer, so nothing breaks without JavaScript.
-import { detectArch, detectOs } from "../lib/os";
+// Download buttons in the browser (AC-016-14, AC-016-77..83).
+// - Download page: three OS selector buttons switch the main button to that OS (no download, no
+//   navigation, the choice lives only in the URL as `?os=`). Without JavaScript the selectors are
+//   anchors to the table rows, which hold the real download links.
+// - Home page buttons: the main button leads to the Download page for the visitor's OS.
+// Nothing is stored or sent: no storage, cookie or network call.
+import { detectOs } from "../lib/os";
 import type { Arch, Os } from "../data/downloads";
-
-interface UAData {
-  platform?: string;
-  getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string }>;
-}
 
 export interface Target {
   os: Os;
@@ -14,54 +13,103 @@ export interface Target {
   url: string;
   label: string;
   arch_label: string;
+  /** Main installer of its OS. */
+  primary?: boolean;
 }
 
-/** Visitor OS + architecture (architecture only when the browser tells us). */
-export async function visitor(nav: Pick<Navigator, "userAgent">): Promise<{ os: Os | null; arch?: Arch }> {
-  const uad = (nav as Navigator & { userAgentData?: UAData }).userAgentData;
-  const os = detectOs(nav.userAgent, uad?.platform ?? "");
-  let arch: Arch | undefined;
-  if (os === "macos" && uad?.getHighEntropyValues) {
-    try {
-      arch = detectArch((await uad.getHighEntropyValues(["architecture"])).architecture);
-    } catch {
-      arch = undefined;
-    }
+const OSES: Os[] = ["macos", "windows", "linux"];
+const isOs = (x: unknown): x is Os => OSES.includes(x as Os);
+
+/** Visitor OS from the User-Agent (no architecture: Safari says Intel on every Mac, AC-016-81). */
+export function visitor(nav: Pick<Navigator, "userAgent">): { os: Os | null } {
+  const uad = (nav as Navigator & { userAgentData?: { platform?: string } }).userAgentData;
+  return { os: detectOs(nav.userAgent, uad?.platform ?? "") };
+}
+
+/** `?os=` of the page when it names a known OS. */
+function osFromSearch(search: string): Os | null {
+  const v = new URLSearchParams(search).get("os");
+  return isOs(v) ? v : null;
+}
+
+const targetFor = (targets: Target[], os: Os): Target | undefined =>
+  targets.find((t) => t.os === os && t.primary) ?? targets.find((t) => t.os === os);
+
+function show(primary: HTMLAnchorElement, target: Target, href: string): void {
+  primary.href = href;
+  primary.dataset.os = target.os;
+  const label = primary.querySelector("[data-dl-label]");
+  if (label) label.textContent = target.label;
+  const arch = primary.querySelector("[data-dl-arch]");
+  if (arch) arch.textContent = target.arch_label;
+  primary.querySelectorAll<SVGElement>("[data-os-icon]").forEach((svg) => {
+    svg.style.display = svg.dataset.osIcon === target.os ? "block" : "none";
+  });
+}
+
+function enhancePage(
+  block: HTMLElement,
+  targets: Target[],
+  os: Os,
+  doc: Document,
+  loc: Pick<Location, "hash">,
+) {
+  const primary = block.querySelector<HTMLAnchorElement>("[data-dl-primary]");
+  const selects = [...block.querySelectorAll<HTMLElement>("[data-dl-select]")];
+  const select = (next: Os) => {
+    const target = targetFor(targets, next);
+    if (!target || !primary) return;
+    show(primary, target, target.url);
+    block.dataset.selected = next;
+    for (const b of selects) b.setAttribute("aria-pressed", String(b.dataset.dlSelect === next));
+  };
+  select(os);
+  const choose = (next: Os) => {
+    select(next);
+    doc.defaultView?.history.replaceState(null, "", `?os=${next}${loc.hash}`);
+  };
+  for (const b of selects) {
+    const next = b.dataset.dlSelect;
+    if (!isOs(next)) continue;
+    b.addEventListener("click", (e) => {
+      e.preventDefault();
+      choose(next);
+    });
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      choose(next);
+    });
   }
-  return { os, arch };
 }
 
-/**
- * Every `[data-dl]` block holds a JSON list of targets in `data-targets`. The primary
- * link `[data-dl-primary]` becomes the visitor's build; `[data-dl-os]` links for that OS
- * are hidden from the "also for" list.
- */
-export async function enhanceDownloads(doc: Document, nav: Pick<Navigator, "userAgent">): Promise<void> {
+function enhanceLink(block: HTMLElement, targets: Target[], os: Os) {
+  const target = targetFor(targets, os);
+  const primary = block.querySelector<HTMLAnchorElement>("[data-dl-primary]");
+  if (!target || !primary) return;
+  block.dataset.detected = os;
+  // The Download page then opens on this OS.
+  show(primary, target, `${primary.dataset.page ?? ""}?os=${os}`);
+  block.querySelectorAll<HTMLElement>("[data-dl-os]").forEach((el) => {
+    el.hidden = el.dataset.dlOs === os;
+  });
+}
+
+/** Every `[data-dl]` block holds its targets as JSON in `data-targets`. */
+export function enhanceDownloads(
+  doc: Document,
+  nav: Pick<Navigator, "userAgent">,
+  loc: Pick<Location, "search" | "hash"> = doc.defaultView?.location ?? { search: "", hash: "" },
+): void {
   const blocks = doc.querySelectorAll<HTMLElement>("[data-dl]");
   if (!blocks.length) return;
-  const { os, arch } = await visitor(nav);
-  if (!os) return;
+  const seen = visitor(nav).os;
   for (const block of blocks) {
     const targets = JSON.parse(block.dataset.targets ?? "[]") as Target[];
-    const pick =
-      targets.find((t) => t.os === os && (!arch || t.arch === arch)) ?? targets.find((t) => t.os === os);
-    if (!pick) continue;
-    block.dataset.detected = os;
-    const primary = block.querySelector<HTMLAnchorElement>("[data-dl-primary]");
-    if (primary) {
-      // Hero buttons lead to the Download page; the Download page links the installer.
-      primary.href = primary.dataset.page || pick.url;
-      primary.dataset.os = os;
-      const label = primary.querySelector("[data-dl-label]");
-      if (label) label.textContent = pick.label;
-      const archEl = primary.querySelector("[data-dl-arch]");
-      if (archEl) archEl.textContent = pick.arch_label;
-      primary.querySelectorAll<SVGElement>("[data-os-icon]").forEach((svg) => {
-        svg.style.display = svg.dataset.osIcon === os ? "block" : "none";
-      });
-    }
-    block.querySelectorAll<HTMLElement>("[data-dl-os]").forEach((el) => {
-      el.hidden = el.dataset.dlOs === os;
-    });
+    const page =
+      (block.dataset.variant ?? (block.querySelector("[data-dl-primary][data-page]") ? "hero" : "page")) ===
+      "page";
+    if (page) enhancePage(block, targets, osFromSearch(loc.search) ?? seen ?? "macos", doc, loc);
+    else if (seen) enhanceLink(block, targets, seen);
   }
 }

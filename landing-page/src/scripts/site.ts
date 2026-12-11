@@ -51,4 +51,4 @@ if (reduce || !("IntersectionObserver" in window)) {
 }
 
 // Download buttons follow the visitor's OS (AC-016-14, AC-016-21).
-void enhanceDownloads(document, navigator);
+enhanceDownloads(document, navigator);

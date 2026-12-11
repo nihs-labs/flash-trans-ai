@@ -1,30 +1,36 @@
 {
-  "$comment": "Installers of the latest release (SPEC-016 AC-016-14). The release script fills size (bytes) and sha256; null = not published yet.",
-  "version": "0.1.0",
-  "baseUrl": "https://dl.flashtrans.app/releases",
+  "$comment": "Installers of the release shown on the Download page. Written by `pnpm downloads:update v<version>`; whether a file is published is re-checked against the GitHub release at build time.",
+  "version": "0.1.0-rc.2",
+  "releasedAt": "2026-12-11",
+  "repo": "https://github.com/nihs-labs/flash-trans-ai",
   "files": [
     {
       "os": "macos",
       "arch": "aarch64",
-      "file": "FlashTransAI_0.1.0_aarch64.dmg",
-      "size": null,
-      "sha256": null
+      "file": "FlashTransAI_0.1.0-rc.2_aarch64-unsigned.dmg",
+      "size": 19541597,
+      "sha256": "510ff8c54c343e5106a1aca9a9203a4948ce4216e5fed17e6dfc7fd526321cc1"
     },
-    { "os": "macos", "arch": "x86_64", "file": "FlashTransAI_0.1.0_x64.dmg", "size": null, "sha256": null },
     {
       "os": "windows",
       "arch": "x86_64",
-      "file": "FlashTransAI_0.1.0_x64-setup.exe",
-      "size": null,
-      "sha256": null
+      "file": "FlashTransAI_0.1.0-rc.2_x64-setup-unsigned.exe",
+      "size": 24075020,
+      "sha256": "7b8d90e5079dd0a00102245f5ca6b48c8e00cf9c5305186e335a6804a88d2a20"
     },
     {
       "os": "linux",
       "arch": "x86_64",
-      "file": "FlashTransAI_0.1.0_amd64.AppImage",
-      "size": null,
-      "sha256": null
+      "file": "FlashTransAI_0.1.0-rc.2_amd64.AppImage",
+      "size": 122763768,
+      "sha256": "637bd623c56857f0ee4b7b6dd0c627d632740a9f341b51bf198c6797601eb936"
     },
-    { "os": "linux", "arch": "x86_64", "file": "FlashTransAI_0.1.0_amd64.deb", "size": null, "sha256": null }
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "file": "FlashTransAI_0.1.0-rc.2_amd64.deb",
+      "size": 37958608,
+      "sha256": "6e88567fce546c0a8b84c976c292b027ac70df05babe58f9b79ebc71a16754aa"
+    }
   ]
 }

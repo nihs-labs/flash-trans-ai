@@ -3,6 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import seo from "../../seo.config";
+import { absolute } from "../lib/seo";
+import { HREFLANG, LANGS, localePath, type Lang } from "../i18n/langs";
+import { PAGE_PATHS, UI_STRINGS } from "../i18n/ui";
+import { product } from "../data/product";
 import { DIST, distFiles, htmlPages, jsonLd, langOf, meta, page, readDist, stripLang } from "./dist";
 
 const pages = htmlPages();
@@ -10,8 +14,8 @@ const site = seo.site.replace(/\/+$/, "");
 
 describe("SPEC-016 technical SEO (dist)", () => {
   it("builds every page in vi / en / ja", () => {
-    // 9 fixed pages + 4 guides + help index + 6 help pages (SPEC-023), × 3 languages
-    expect(pages).toHaveLength(60);
+    // 10 fixed pages (with About, AC-016-60) + 4 guides + help index + 6 help pages (SPEC-023), × 3 languages
+    expect(pages).toHaveLength(63);
     for (const p of pages.filter((x) => langOf(x) === "vi")) {
       expect(pages).toContain(`/en${p}`);
       expect(pages).toContain(`/ja${p}`);
@@ -205,5 +209,58 @@ describe("SPEC-016 technical SEO (dist)", () => {
       }
     }
     expect(broken).toEqual([]);
+  });
+
+  it("AC-016-60: the About page exists in vi / en / ja with its own title, description, h1, canonical, hreflang and OG image", () => {
+    expect(PAGE_PATHS.about).toBe("/about/");
+    expect(pages.filter((p) => stripLang(p) === "/about/")).toEqual(["/about/", "/en/about/", "/ja/about/"]);
+    for (const lang of LANGS) {
+      const m = UI_STRINGS[lang].meta.about;
+      const p = localePath(lang, "/about/");
+      const doc = page(p);
+      expect(doc.querySelectorAll("h1")).toHaveLength(1);
+      expect(doc.querySelector("h1")!.textContent!.trim()).toBe(m.h1);
+      expect(doc.querySelector("title")!.textContent).toBe(m.title);
+      expect([...m.title].length).toBeLessThanOrEqual(60);
+      expect(meta(doc, 'meta[name="description"]')).toBe(m.description);
+      expect([...m.description].length).toBeGreaterThanOrEqual(70);
+      expect([...m.description].length).toBeLessThanOrEqual(160);
+      expect(doc.querySelector('link[rel="canonical"]')!.getAttribute("href")).toBe(absolute(p));
+      expect(doc.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(4);
+      expect(meta(doc, 'meta[property="og:image"]')).toContain(`/og/${lang}/about.png`);
+    }
+  });
+
+  it("AC-016-62: sitemap.xml has the three About URLs with hreflang alternates and lastmod from the page text", () => {
+    const xml = readDist("sitemap.xml");
+    for (const lang of LANGS) {
+      const loc = absolute(localePath(lang, "/about/"));
+      const m = new RegExp(`<url><loc>${loc}</loc><lastmod>([^<]+)</lastmod>(.*?)</url>`).exec(xml);
+      expect(m, loc).not.toBeNull();
+      expect(m![1]).toBe(UI_STRINGS.vi.about.updated);
+      expect(UI_STRINGS.vi.about.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      for (const h of ["vi", "en", "ja", "x-default"]) expect(m![2]).toContain(`hreflang="${h}"`);
+    }
+  });
+
+  it("AC-016-73: the About page has AboutPage JSON-LD pointing at the organization, a 2-step breadcrumb, and every page lists the repository", () => {
+    for (const lang of LANGS as readonly Lang[]) {
+      const p = localePath(lang, "/about/");
+      const nodes = jsonLd(page(p));
+      const about = nodes.find((n) => n["@type"] === "AboutPage")!;
+      expect(about).toBeDefined();
+      expect(about.url).toBe(absolute(p));
+      expect(about.inLanguage).toBe(HREFLANG[lang]);
+      const org = nodes.find((n) => n["@type"] === "Organization")!;
+      expect(about.mainEntity).toEqual({ "@id": org["@id"] });
+      const crumbs = nodes.find((n) => n["@type"] === "BreadcrumbList")!.itemListElement as {
+        name: string;
+      }[];
+      expect(crumbs.map((c) => c.name)).toEqual([UI_STRINGS[lang].nav.home, UI_STRINGS[lang].meta.about.h1]);
+    }
+    for (const p of pages) {
+      const org = jsonLd(page(p)).find((n) => n["@type"] === "Organization")!;
+      expect(org.sameAs, p).toEqual([product.repository]);
+    }
   });
 });

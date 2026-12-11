@@ -1,0 +1,23 @@
+{
+  "status": 200,
+  "body": {
+    "tag_name": "v0.1.0-rc.1",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-10T10:00:00Z",
+    "assets": [
+      {
+        "name": "FlashTransAI_0.1.0-rc.1_x64-setup-unsigned.exe",
+        "state": "uploaded",
+        "size": 24075020,
+        "digest": "sha256:7b8d90e5079dd0a00102245f5ca6b48c8e00cf9c5305186e335a6804a88d2a20"
+      },
+      {
+        "name": "FlashTransAI_0.1.0-rc.1_amd64.AppImage",
+        "state": "uploaded",
+        "size": 122763768,
+        "digest": "sha256:637bd623c56857f0ee4b7b6dd0c627d632740a9f341b51bf198c6797601eb936"
+      }
+    ]
+  }
+}

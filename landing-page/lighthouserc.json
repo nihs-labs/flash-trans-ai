@@ -2,7 +2,15 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/", "/en/", "/ja/", "/download/", "/en/faq/", "/guides/translate-japanese-subtitles-offline/"],
+      "url": [
+        "/",
+        "/en/",
+        "/ja/",
+        "/download/",
+        "/about/",
+        "/en/faq/",
+        "/guides/translate-japanese-subtitles-offline/"
+      ],
       "numberOfRuns": 3,
       "settings": { "formFactor": "mobile", "screenEmulation": { "mobile": true } }
     },

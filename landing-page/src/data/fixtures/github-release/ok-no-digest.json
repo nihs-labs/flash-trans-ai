@@ -1,0 +1,36 @@
+{
+  "status": 200,
+  "body": {
+    "tag_name": "v0.1.0-rc.1",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-10T10:00:00Z",
+    "assets": [
+      {
+        "name": "FlashTransAI_0.1.0-rc.1_aarch64-unsigned.dmg",
+        "state": "uploaded",
+        "size": 19541597
+      },
+      {
+        "name": "FlashTransAI_0.1.0-rc.1_x64-setup-unsigned.exe",
+        "state": "uploaded",
+        "size": 24075020
+      },
+      {
+        "name": "FlashTransAI_0.1.0-rc.1_amd64.AppImage",
+        "state": "uploaded",
+        "size": 122763768
+      },
+      {
+        "name": "FlashTransAI_0.1.0-rc.1_amd64.deb",
+        "state": "uploaded",
+        "size": 37958608
+      },
+      {
+        "name": "SHA256SUMS",
+        "state": "uploaded",
+        "size": 429
+      }
+    ]
+  }
+}

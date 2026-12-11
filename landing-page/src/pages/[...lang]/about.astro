@@ -1,0 +1,96 @@
+---
+// About page (AC-016-60..76): who, why, principles, open source, contact. No personal names.
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { langPaths } from "../../lib/pages";
+import { localePath, type Lang } from "../../i18n/langs";
+import { PAGE_PATHS, fill, formatDate, ui } from "../../i18n/ui";
+import { product, requirements } from "../../data/product";
+import { aboutPage } from "../../lib/jsonld";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui(lang);
+const m = t.meta.about;
+const a = t.about;
+const p = a.principles;
+const GPL_URL = "https://www.gnu.org/licenses/gpl-3.0.html";
+/** Texts with {placeholders} are cut around them so the links can be real elements. */
+const [privacyBefore = "", privacyAfter = ""] = p.privacy.text.split("{privacy}");
+const [ossBefore = "", ossMid = "", ossAfter = ""] = a.openSource.text.split(/\{repo\}|\{license\}/);
+const [contactBefore = "", contactAfter = ""] = a.contact.text.split("{issues}");
+---
+
+<Base
+  lang={lang}
+  path={PAGE_PATHS.about}
+  title={m.title}
+  description={m.description}
+  jsonld={[aboutPage(lang, m.h1)]}
+  crumbs={[{ name: m.h1, path: PAGE_PATHS.about }]}
+>
+  <PageHead
+    lang={lang}
+    h1={m.h1}
+    lead={a.lead}
+    crumbs={[{ name: m.h1 }]}
+    updated={`${t.common.updated}: ${formatDate(a.updated, lang)}`}
+  />
+
+  <section class="block" data-about="who">
+    <div class="wrap prose">
+      <h2>{a.whoTitle}</h2>
+      <p>{a.who}</p>
+    </div>
+  </section>
+
+  <section class="block tight" data-about="why">
+    <div class="wrap prose">
+      <h2>{a.why.title}</h2>
+      <p>{a.why.text}</p>
+      <p>{product.primaryUse[lang]}</p>
+    </div>
+  </section>
+
+  <section class="block tight" data-about="principles">
+    <div class="wrap">
+      <h2 class="sec-title">{p.title}</h2>
+      <ul class="grid3" style="list-style:none;padding:0;margin:0">
+        <li class="card" data-principle="offline">
+          <h3>{p.offline.title}</h3>
+          <p>{p.offline.text}</p>
+        </li>
+        <li class="card" data-principle="cpu">
+          <h3>{p.cpu.title}</h3>
+          <p>{fill(p.cpu.text, { ram: requirements.minimum.ramGb })}</p>
+        </li>
+        <li class="card" data-principle="privacy">
+          <h3>{p.privacy.title}</h3>
+          <p>
+            {privacyBefore}<a href={localePath(lang, PAGE_PATHS.privacy)}>{p.privacy.link}</a>{privacyAfter}
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block tight" data-about="open-source">
+    <div class="wrap prose">
+      <h2>{a.openSource.title}</h2>
+      <p>
+        {ossBefore}<a href={product.repository}>{a.openSource.repo}</a>{ossMid}<a href={GPL_URL}
+          >{a.openSource.license}</a
+        >{ossAfter}
+      </p>
+    </div>
+  </section>
+
+  <section class="block tight" data-about="contact">
+    <div class="wrap prose">
+      <h2>{a.contact.title}</h2>
+      <p>
+        {contactBefore}<a href={`${product.repository}/issues`}>{a.contact.issues}</a>{contactAfter}
+      </p>
+    </div>
+  </section>
+</Base>

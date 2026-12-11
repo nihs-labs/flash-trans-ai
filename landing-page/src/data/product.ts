@@ -4,6 +4,7 @@
 import catalog from "./model-catalog.json";
 import type { Lang } from "../i18n/langs";
 import { shortcut } from "./shortcuts";
+import { repoUrl } from "./downloads";
 
 export type Localized<T = string> = Record<Lang, T>;
 
@@ -76,6 +77,8 @@ export const product = {
     ja: "翻訳は文字が表示されてから少し時間をおいて表示されます。かかる時間はパソコンとモデルによって変わるため、文書、キー入力を待つゲームの会話ウィンドウ、一時停止した動画のように動かない文字に向いています。映画の字幕のように素早く切り替わる文字では、翻訳が表示される前に字幕が変わることがあります。",
   } satisfies Localized,
   developer: "FlashTransAI",
+  /** Public source repository (one declaration, in downloads.json). */
+  repository: repoUrl,
   /** Date the product facts were last reviewed (shown on /facts and in llms.txt). */
   updated: "2026-11-20",
   price: { amount: "0", currency: "USD" },

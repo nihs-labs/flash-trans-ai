@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import { product } from "../data/product";
 import { getReleases } from "../data/releases";
-import { PAGE_PATHS, type PageKey } from "../i18n/ui";
+import { PAGE_PATHS, ui, type PageKey } from "../i18n/ui";
 import { splitId } from "./pages";
 
 export interface SitePage {
@@ -39,6 +39,7 @@ export async function sitePages(): Promise<SitePage[]> {
     { key: "help", path: PAGE_PATHS.help, lastmod: max(...helpDates.values()) },
     { key: "faq", path: PAGE_PATHS.faq, lastmod: max(...faq.map((f) => f.data.updated)) },
     { key: "facts", path: PAGE_PATHS.facts, lastmod: max(product.updated, latest) },
+    { key: "about", path: PAGE_PATHS.about, lastmod: ui("vi").about.updated },
     { key: "privacy", path: PAGE_PATHS.privacy, lastmod: legalDate("privacy") },
     { key: "terms", path: PAGE_PATHS.terms, lastmod: legalDate("terms") },
     { key: "licenses", path: PAGE_PATHS.licenses, lastmod: product.updated },

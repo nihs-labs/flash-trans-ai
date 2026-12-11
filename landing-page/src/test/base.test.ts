@@ -124,6 +124,25 @@ describe("Sub-path: build with LANDING_BASE", () => {
     for (const u of ld) expect(u.startsWith(`${SITE}${BASE}`)).toBe(true);
   });
 
+  it("AC-016-82: with the site base, the 'also for' links and main buttons open the Download page under the base", () => {
+    for (const [file, prefix] of [
+      ["index.html", ""],
+      ["en/index.html", "/en"],
+      ["ja/index.html", "/ja"],
+    ] as const) {
+      const html = read(file);
+      const dl = `${BASE.slice(0, -1)}${prefix}/download/`;
+      const links = [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*data-dl-os="(\w+)"/g)];
+      expect(links.length, file).toBeGreaterThanOrEqual(6);
+      for (const m of links) expect(m[1], file).toBe(`${dl}?os=${m[2]}`);
+      const primaries = [...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*data-dl-primary/g)];
+      expect(primaries.length, file).toBeGreaterThanOrEqual(2);
+      for (const m of primaries) expect(m[1], file).toBe(dl);
+    }
+    // the OS selectors of the Download page itself keep plain in-page anchors
+    expect(read("download/index.html")).toContain('href="#dl-windows"');
+  });
+
   it("Sub-path: sitemap, robots, llms use the base; language switcher and md links too", () => {
     const sm = read("sitemap.xml");
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1] ?? "");

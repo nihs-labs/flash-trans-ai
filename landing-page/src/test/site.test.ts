@@ -2,8 +2,18 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { builds, downloadsVersion, installerUrl, OS_LIST, published, RELEASES_PAGE } from "../data/downloads";
-import { snapshotReleases } from "../data/releases";
+import {
+  OS_LIST,
+  assetUrl,
+  downloadsData,
+  formatSize,
+  isVerified,
+  releasesUrl,
+  resolveBuilds,
+  type DownloadFile,
+} from "../data/downloads";
+import { localePath, type Lang } from "../i18n/langs";
+import { PAGE_PATHS, ui } from "../i18n/ui";
 import { requirements } from "../data/product";
 import { LANG_NAMES } from "../i18n/langs";
 import { ROOT, distFiles, htmlPages, langOf, page, readDist, stripLang, walk } from "./dist";
@@ -24,19 +34,36 @@ function pageScripts(path: string): string[] {
 }
 
 describe("SPEC-016 download, languages, analytics, legal (dist)", () => {
-  it("AC-016-14: installers belong to the latest release shown on the site", () => {
-    expect(downloadsVersion).toBe(snapshotReleases()[0].version);
-    // Published files link to the version-pinned GitHub release asset; unpublished ones to the Releases page.
+  // The committed downloads.json, as the build resolves it without a network check (data verified by `downloads:update`).
+  const D = downloadsData;
+  const { builds } = resolveBuilds(D, { kind: "unknown" }, () => {});
+
+  it("AC-016-14: installers belong to the release in downloads.json: published files pin its tag, others go to Releases", () => {
+    expect(builds.length).toBeGreaterThanOrEqual(OS_LIST.length);
     for (const b of builds)
-      expect(b.url).toBe(
-        published(b) ? `${RELEASES_PAGE}/download/v${downloadsVersion}/${b.file}` : RELEASES_PAGE,
+      expect(b.href, b.file).toBe(
+        b.published ? `${releasesUrl}/download/v${D.version}/${b.file}` : releasesUrl,
       );
   });
 
-  it("Downloads: a published file links to its version-pinned release asset, anything else to the Releases page", () => {
+  it("AC-016-14: a file counts as published without a check only when verified (size and SHA-256), anything else links to Releases", () => {
     const sha = "a".repeat(64);
-    expect(installerUrl({ file: "X_1.2.3_x64-setup.exe", size: 1234, sha256: sha }, "1.2.3")).toBe(
-      `${RELEASES_PAGE}/download/v1.2.3/X_1.2.3_x64-setup.exe`,
+    const file = (f: Partial<DownloadFile>): DownloadFile => ({
+      os: "windows",
+      arch: "x86_64",
+      file: "FlashTransAI_1.2.3_x64-setup.exe",
+      size: null,
+      sha256: null,
+      ...f,
+    });
+    const one = (f: DownloadFile) =>
+      resolveBuilds(
+        { version: "1.2.3", releasedAt: null, repo: D.repo, files: [f] },
+        { kind: "unknown" },
+        () => {},
+      ).builds.find((b) => b.os === "windows" && !b.placeholder)!;
+    expect(one(file({ size: 1234, sha256: sha })).href).toBe(
+      `${releasesUrl}/download/v1.2.3/FlashTransAI_1.2.3_x64-setup.exe`,
     );
     for (const bad of [
       { size: null, sha256: null },
@@ -44,20 +71,23 @@ describe("SPEC-016 download, languages, analytics, legal (dist)", () => {
       { size: 0, sha256: sha },
       { size: 1234, sha256: "abc" },
     ])
-      expect(installerUrl({ file: "X.dmg", ...bad }, "1.2.3")).toBe(RELEASES_PAGE);
+      expect(one(file(bad)).href).toBe(releasesUrl);
+    expect(assetUrl(D, "x")).toBe(`${releasesUrl}/download/v${D.version}/x`);
   });
 
   it("Downloads: no download link points to a host that does not exist (dl.flashtrans.app)", () => {
     for (const f of distFiles().filter((p) => /\.(html|js|txt|json|xml)$/.test(p)))
       expect(readDist(f), f).not.toContain("dl.flashtrans.app");
-    for (const b of builds) expect(b.url.startsWith(RELEASES_PAGE)).toBe(true);
+    for (const b of builds) expect(b.href.startsWith(releasesUrl)).toBe(true);
   });
 
-  it("AC-016-14: Download page lists all 3 OS installers with size and SHA-256, without JavaScript", () => {
+  it("AC-016-14: Download page lists every installer with size and SHA-256 and has the 3 OS selectors, without JavaScript", () => {
     for (const prefix of ["", "/en", "/ja"]) {
       const doc = page(`${prefix}/download/`);
-      const links = [...doc.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"));
-      for (const b of builds) expect(links).toContain(b.url);
+      const table = [...doc.querySelectorAll("table[data-builds] a[href]")].map((a) =>
+        a.getAttribute("href"),
+      );
+      for (const b of builds) expect(table, b.file).toContain(b.href);
       const rows = doc.querySelectorAll("table[data-builds] tbody tr");
       expect(rows).toHaveLength(builds.length);
       expect(new Set([...rows].map((r) => r.getAttribute("data-os")))).toEqual(new Set(OS_LIST));
@@ -65,12 +95,12 @@ describe("SPEC-016 download, languages, analytics, legal (dist)", () => {
         expect(r.querySelector("[data-size]")?.textContent?.trim()).toBeTruthy();
         expect(r.querySelector("[data-sha256]")?.textContent?.trim()).toBeTruthy();
       }
-      // Visible download buttons for every OS in the static HTML (macOS primary + the others).
+      // One main button and three visible OS selectors (they switch the main button, they are not installer links).
       const block = doc.querySelector("[data-dl]")!;
-      const visible = [...block.querySelectorAll("a")].filter((a) => !a.hasAttribute("hidden"));
-      expect(visible.map((a) => a.getAttribute("href"))).toEqual(
-        expect.arrayContaining(OS_LIST.map((os) => builds.find((b) => b.os === os)!.url)),
-      );
+      expect(block.querySelectorAll("[data-dl-primary]")).toHaveLength(1);
+      const selects = [...block.querySelectorAll("[data-dl-select]")];
+      expect(selects.map((a) => a.getAttribute("data-dl-select"))).toEqual(OS_LIST);
+      expect(selects.every((a) => !a.hasAttribute("hidden"))).toBe(true);
     }
   });
 
@@ -157,11 +187,13 @@ describe("SPEC-016 download, languages, analytics, legal (dist)", () => {
       const block = page(p).querySelector("[data-dl]")!;
       const primary = block.querySelector("[data-dl-primary]")!;
       expect(primary.querySelectorAll("svg[data-os-icon]").length).toBe(3);
-      expect(primary.querySelector("[data-dl-arch]")?.textContent).toMatch(/Apple Silicon|Intel|x64/);
-      for (const a of block.querySelectorAll("[data-dl-os]"))
+      expect(primary.querySelector("[data-dl-arch]")?.textContent).toMatch(/Apple Silicon|x64/);
+      for (const a of block.querySelectorAll("[data-dl-os], [data-dl-select]"))
         expect(a.querySelector("svg[data-os-icon]")).not.toBeNull();
       const targets = JSON.parse(block.getAttribute("data-targets")!) as { arch_label: string }[];
-      expect(targets.map((t) => t.arch_label)).toEqual(expect.arrayContaining(["Apple Silicon", "Intel"]));
+      // There is no Intel Mac build (AC-016-88): macOS is Apple Silicon, the others x64.
+      expect(targets.map((t) => t.arch_label)).toContain("Apple Silicon");
+      expect(targets.map((t) => t.arch_label)).not.toContain("Intel");
     }
   });
 });
@@ -304,5 +336,159 @@ describe("SPEC-016 design & motion", () => {
     const total = pageScripts("/").reduce((n, js) => n + gzipSync(js).length, 0);
     expect(total).toBeGreaterThan(0);
     expect(total).toBeLessThanOrEqual(30 * 1024);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// SPEC-016 §4.5 on the built site. `dist/` is built without LANDING_RELEASE_CHECK, so every page
+// shows what downloads.json says (files verified by `downloads:update` link straight to the asset).
+// ---------------------------------------------------------------------------------------------
+describe("SPEC-016 §4.5 download links (dist)", () => {
+  const D = downloadsData;
+  const LANGS3: Lang[] = ["vi", "en", "ja"];
+  const prefixOf = (lang: Lang) => (lang === "vi" ? "" : `/${lang}`);
+  const DL = (lang: Lang) => localePath(lang, PAGE_PATHS.download);
+  const direct = (file: string) => `${releasesUrl}/download/v${D.version}/${file}`;
+  const targetsOf = (doc: Document) =>
+    [...doc.querySelectorAll("[data-dl]")].flatMap(
+      (b) =>
+        JSON.parse(b.getAttribute("data-targets") ?? "[]") as {
+          os: string;
+          url: string;
+          label: string;
+          primary: boolean;
+        }[],
+    );
+
+  it("AC-016-55: each file on the built page is a direct link when verified, 'coming soon' with the Releases page otherwise", () => {
+    for (const lang of LANGS3) {
+      const t = ui(lang);
+      const doc = page(`${prefixOf(lang)}/download/`);
+      for (const f of D.files) {
+        const row = [...doc.querySelectorAll("table[data-builds] tbody tr")].find(
+          (r) => r.querySelector("[data-file]")?.textContent?.trim() === f.file,
+        )!;
+        expect(row, f.file).toBeDefined();
+        const cell = (sel: string) => row.querySelector(sel)?.textContent?.trim();
+        if (isVerified(f)) {
+          expect(row.querySelector("a[data-file]")?.getAttribute("href")).toBe(direct(f.file));
+          expect([cell("[data-size]"), cell("[data-sha256]")]).toEqual([formatSize(f.size, lang), f.sha256]);
+        } else {
+          expect(row.querySelector("a[data-soon]")?.getAttribute("href")).toBe(releasesUrl);
+          expect(cell("a[data-soon]")).toBe(t.dl.comingSoon);
+          expect([cell("[data-size]"), cell("[data-sha256]")]).toEqual([
+            t.download.pending,
+            t.download.pending,
+          ]);
+        }
+      }
+    }
+  });
+
+  it("AC-016-58: every download href on every page is a link the rules allow, and no installer link is a latest/ link", () => {
+    const bad: string[] = [];
+    for (const p of pages) {
+      const lang = langOf(p) as Lang;
+      const doc = page(p);
+      const ids = new Set([...doc.querySelectorAll("[id]")].map((e) => e.getAttribute("id")));
+      const allowed = new Set<string>([releasesUrl]);
+      for (const f of D.files) if (isVerified(f)) allowed.add(direct(f.file));
+      for (const os of OS_LIST) {
+        allowed.add(`${localePath(lang, "/help/install/")}#${os}`);
+        allowed.add(DL(lang));
+        allowed.add(`${DL(lang)}?os=${os}`);
+        if (ids.has(`dl-${os}`)) allowed.add(`#dl-${os}`);
+      }
+      const hrefs = [
+        ...doc.querySelectorAll("[data-dl] a[href]:not([data-dl-secondary]), table[data-builds] a[href]"),
+      ].map((a) => a.getAttribute("href")!);
+      hrefs.push(...targetsOf(doc).map((t) => t.url));
+      for (const h of hrefs) if (!allowed.has(h)) bad.push(`${p}: ${h}`);
+      // (c) any link into /releases/download/ is the direct URL of a verified file; nothing uses /releases/latest/
+      const all = [...doc.querySelectorAll("a[href]")]
+        .map((a) => a.getAttribute("href")!)
+        .concat(targetsOf(doc).map((t) => t.url));
+      for (const h of all) {
+        if (h.includes("/releases/latest/")) bad.push(`${p}: latest link ${h}`);
+        if (h.includes("/releases/download/") && !D.files.some((f) => isVerified(f) && direct(f.file) === h))
+          bad.push(`${p}: ${h}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("AC-016-61: every page has exactly one footer link to the About page", () => {
+    for (const p of pages) {
+      const lang = langOf(p) as Lang;
+      // (on the About page the language switch also points at its own URL, hence the text check)
+      const links = [...page(p).querySelectorAll("footer.site a")].filter(
+        (a) =>
+          a.getAttribute("href") === localePath(lang, PAGE_PATHS.about) &&
+          a.textContent?.trim() === ui(lang).meta.about.h1,
+      );
+      expect(links, p).toHaveLength(1);
+      expect(links[0]!.textContent?.trim(), p).toBe(ui(lang).meta.about.h1);
+    }
+  });
+
+  it("AC-016-77: the OS selectors in the static HTML are visible, pressed-state buttons that point at the table rows", () => {
+    for (const lang of LANGS3) {
+      const doc = page(`${prefixOf(lang)}/download/`);
+      const selects = [...doc.querySelectorAll("a[data-dl-select]")];
+      expect(selects.map((a) => a.getAttribute("data-dl-select"))).toEqual(["macos", "windows", "linux"]);
+      const primaryId = doc.querySelector("[data-dl-primary]")!.getAttribute("id");
+      expect(primaryId).toBeTruthy();
+      for (const a of selects) {
+        const os = a.getAttribute("data-dl-select")!;
+        expect(a.hasAttribute("hidden"), os).toBe(false);
+        expect(a.getAttribute("role")).toBe("button");
+        expect(a.getAttribute("aria-pressed")).toBe(os === "macos" ? "true" : "false");
+        expect(a.getAttribute("aria-controls")).toBe(primaryId);
+        expect(a.querySelector("svg[data-os-icon]")).not.toBeNull();
+        const href = a.getAttribute("href")!;
+        expect(href).toBe(`#dl-${os}`);
+        expect(href).not.toMatch(/github\.com|\/releases|\.(dmg|exe|msi|AppImage|deb)$/);
+        expect(doc.querySelectorAll(`[id="dl-${os}"]`), os).toHaveLength(1);
+        const first = doc.querySelector(`table[data-builds] tbody tr[data-os="${os}"]`)!;
+        expect(first.getAttribute("id")).toBe(`dl-${os}`);
+      }
+    }
+  });
+
+  it("AC-016-82: the home page 'also for' links open the Download page on that OS", () => {
+    for (const lang of LANGS3) {
+      const doc = page(`${prefixOf(lang)}/`);
+      const links = [...doc.querySelectorAll("a[data-dl-os]")];
+      expect(links.length).toBeGreaterThanOrEqual(6); // hero + row
+      for (const a of links)
+        expect(a.getAttribute("href")).toBe(`${DL(lang)}?os=${a.getAttribute("data-dl-os")}`);
+      for (const primary of doc.querySelectorAll("a[data-dl-primary]"))
+        expect(primary.getAttribute("href")).toBe(DL(lang));
+    }
+  });
+
+  it("AC-016-88: no Intel Mac build: one fixed sentence in the macOS block and no x64 .dmg anywhere", () => {
+    for (const lang of LANGS3) {
+      const doc = page(`${prefixOf(lang)}/download/`);
+      const notes = doc.querySelectorAll('[data-note="no-mac-intel"]');
+      expect(notes).toHaveLength(1);
+      expect(notes[0]!.closest('[data-os-block="macos"]')).not.toBeNull();
+      expect(notes[0]!.textContent?.trim()).toBe(ui(lang).dl.noMacIntel);
+      expect(doc.querySelectorAll('table[data-builds] tr[data-arch="x86_64"][data-os="macos"]')).toHaveLength(
+        0,
+      );
+      const html = readDist(`${prefixOf(lang).slice(1)}${prefixOf(lang) ? "/" : ""}download/index.html`);
+      expect(html).not.toContain("_x64.dmg");
+    }
+  });
+});
+
+describe("SPEC-016 §4.5 download data (dist)", () => {
+  it("AC-016-14: the version line on the page is the version of downloads.json", () => {
+    const D = downloadsData;
+    for (const prefix of ["", "/en", "/ja"]) {
+      const line = page(`${prefix}/download/`).querySelector("[data-version-line]")?.textContent ?? "";
+      expect(line).toContain(D.version);
+    }
   });
 });

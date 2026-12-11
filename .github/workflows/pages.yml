@@ -38,7 +38,12 @@ jobs:
           cache: pnpm
           cache-dependency-path: landing-page/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # LANDING_RELEASE_CHECK: ask the GitHub API which installers the release really has
+      # (one request; the Actions token only raises the rate limit).
       - run: pnpm build
+        env:
+          LANDING_RELEASE_CHECK: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: landing-page/dist

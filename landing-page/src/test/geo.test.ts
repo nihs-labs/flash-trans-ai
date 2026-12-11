@@ -5,7 +5,10 @@ import seo from "../../seo.config";
 import { gb, osVersions, product, requirements, schemaRequirements } from "../data/product";
 import { snapshotReleases } from "../data/releases";
 import { robotsTxt } from "../lib/robots";
+import { LANGS, LANG_NAMES, localePath } from "../i18n/langs";
 import { UI_STRINGS } from "../i18n/ui";
+import { absolute } from "../lib/seo";
+import { downloadsData } from "../data/downloads";
 import { ROOT, htmlPages, jsonLd, page, readDist } from "./dist";
 
 const site = seo.site.replace(/\/+$/, "");
@@ -30,6 +33,55 @@ describe("SPEC-016 GEO (dist)", () => {
       expect(links.map((l) => l[2])).toContain(`${site}${path}`);
     }
     expect(txt).toContain(latest.version);
+  });
+
+  it("AC-016-90: on the built Download page the SoftwareApplication version and date are those of downloads.json", () => {
+    for (const prefix of ["", "/en", "/ja"]) {
+      const app = jsonLd(page(`${prefix}/download/`)).find((n) => n["@type"] === "SoftwareApplication")!;
+      expect(app.softwareVersion).toBe(downloadsData.version);
+      if (downloadsData.releasedAt) expect(app.datePublished).toBe(downloadsData.releasedAt);
+      else expect(app).not.toHaveProperty("datePublished");
+    }
+  });
+
+  it("AC-016-63: llms.txt lists the English About page once, llms-full.txt has an About block before Help in every language", () => {
+    const en = UI_STRINGS.en.meta.about;
+    const line = `- [${en.h1}](${absolute(localePath("en", "/about/"))}): ${en.description}`;
+    expect(
+      readDist("llms.txt")
+        .split("\n")
+        .filter((l) => l === line),
+    ).toHaveLength(1);
+    const full = readDist("llms-full.txt");
+    for (const lang of LANGS) {
+      const t = UI_STRINGS[lang];
+      const start = full.indexOf(`# ${LANG_NAMES[lang]} (`);
+      const block = full.slice(
+        start,
+        full.indexOf("\n# ", start + 1) < 0 ? undefined : full.indexOf("\n# ", start + 1),
+      );
+      const aboutAt = block.indexOf(`\n## ${t.meta.about.h1}\n`);
+      const helpAt = block.indexOf(`\n## ${t.meta.help.h1}\n`);
+      expect(aboutAt, lang).toBeGreaterThan(-1);
+      expect(aboutAt, lang).toBeLessThan(helpAt);
+      expect(block.slice(aboutAt, helpAt), lang).toContain(t.about.who);
+    }
+  });
+
+  it("AC-016-76: the developer sentence says independent developer + GPL-3.0, never 'team', on /facts and in llms-full.txt", () => {
+    const full = readDist("llms-full.txt");
+    for (const prefix of ["", "/en", "/ja"]) {
+      const lang = (prefix.slice(1) || "vi") as "vi" | "en" | "ja";
+      const sentence = UI_STRINGS[lang].facts.items.developer;
+      const items = [...page(`${prefix}/facts/`).querySelectorAll("[data-facts] li")].map((li) =>
+        li.textContent!.trim(),
+      );
+      expect(items).toContain(sentence);
+      expect(full).toContain(sentence);
+      expect(sentence).toMatch(/nhà phát triển độc lập|independent developer|個人開発者/iu);
+      expect(sentence).toContain("GPL-3.0");
+      expect(sentence).not.toMatch(/nhóm|team|チーム/iu);
+    }
   });
 
   it("AC-016-09: /llms-full.txt holds the full text of home, FAQ, facts and guides", () => {
