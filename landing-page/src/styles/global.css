@@ -194,6 +194,7 @@ header.nav.solid {
   margin: 0 auto;
 }
 .links a {
+  white-space: nowrap;
   text-decoration: none;
   color: var(--ink-2);
   transition: color 0.2s;
@@ -204,6 +205,7 @@ header.nav.solid {
 }
 .lang {
   display: flex;
+  flex: none;
   gap: 4px;
   padding: 3px;
   border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
@@ -251,6 +253,21 @@ header.nav.solid {
 }
 :root[data-theme="dark"] .theme .i-moon {
   display: block;
+}
+.repo {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  background: color-mix(in srgb, var(--paper) 40%, transparent);
+  color: var(--ink);
+  flex: none;
+  transition: border-color 0.2s;
+}
+.repo:hover {
+  border-color: var(--amber);
 }
 html:not(.js) .theme {
   display: none;
@@ -328,6 +345,11 @@ html:not(.js) .theme {
 .nav-cta {
   padding: 9px 18px;
   font-size: 14.5px;
+  /* Same width in vi / en / ja so the flags and buttons to its left do not move when the language changes. */
+  min-width: 160px;
+  flex: none;
+  justify-content: center;
+  text-align: center;
 }
 .pill .os {
   width: 18px;
@@ -1222,15 +1244,20 @@ pre.cmd {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (max-width: 860px) {
+/* Below 1160px the five menu links no longer fit on one line beside the right-hand group in every
+   language (vi is the widest, ~436px); hide them there (they are in the footer) so the flags and buttons
+   keep the same place in vi / en / ja. */
+@media (max-width: 1160px) {
   .links {
     display: none;
   }
+  .lang {
+    margin-left: auto;
+  }
+}
+@media (max-width: 860px) {
   .nav .wrap {
     gap: 10px;
-  }
-  .nav-cta {
-    margin-left: auto;
   }
   .hero {
     padding: 56px 20px 48px;
@@ -1255,12 +1282,15 @@ pre.cmd {
     grid-template-columns: 96px 1fr;
   }
 }
+/* The top bar with the 160px download button needs ~602px (+ a classic scrollbar): hide the button below 640px. */
+@media (max-width: 640px) {
+  .nav-cta {
+    display: none;
+  }
+}
 @media (max-width: 560px) {
   .grid4 {
     grid-template-columns: 1fr;
-  }
-  .nav-cta {
-    display: none;
   }
   .lang {
     margin-left: auto;
@@ -1303,5 +1333,29 @@ pre.cmd {
   .pill.primary::after,
   .btn.primary::after {
     display: none;
+  }
+}
+/* Very narrow phones: tighten the top bar so brand, flags, GitHub and theme buttons fit on one row. */
+@media (max-width: 440px) {
+  .nav .wrap {
+    gap: 6px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .lang {
+    gap: 2px;
+    padding: 2px;
+  }
+  .lang a {
+    padding: 4px;
+  }
+  .repo,
+  .theme {
+    width: 32px;
+    height: 32px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 8px;
   }
 }

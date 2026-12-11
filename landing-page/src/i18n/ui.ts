@@ -124,6 +124,7 @@ const vi = {
     skip: "Bỏ qua tới nội dung",
     toDark: "Chuyển sang giao diện tối",
     toLight: "Chuyển sang giao diện sáng",
+    source: "Mã nguồn trên GitHub",
   },
 
   dl: {
@@ -566,6 +567,7 @@ const en: UI = {
     skip: "Skip to content",
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
+    source: "Source code on GitHub",
   },
 
   dl: {
@@ -1019,6 +1021,7 @@ const ja: UI = {
     skip: "本文へスキップ",
     toDark: "ダークテーマに切り替え",
     toLight: "ライトテーマに切り替え",
+    source: "GitHub のソースコード",
   },
 
   dl: {

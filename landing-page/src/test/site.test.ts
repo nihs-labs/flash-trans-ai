@@ -431,6 +431,80 @@ describe("SPEC-016 §4.5 download links (dist)", () => {
     }
   });
 
+  it("AC-016-98: every page has one GitHub icon link in the top bar, between the flags and the theme button", () => {
+    const repo = JSON.parse(readFileSync(`${ROOT}/src/data/downloads.json`, "utf8")).repo as string;
+    for (const p of pages) {
+      const lang = langOf(p) as Lang;
+      const doc = page(p);
+      const links = [...doc.querySelectorAll("header.nav a[data-repo-link]")];
+      expect(links, p).toHaveLength(1);
+      const a = links[0]!;
+      expect(a.getAttribute("href"), p).toBe(repo);
+      expect(a.getAttribute("aria-label"), p).toBe(ui(lang).nav.source);
+      expect(a.getAttribute("title"), p).toBe(ui(lang).nav.source);
+      expect(a.hasAttribute("target"), p).toBe(false);
+      expect(a.children.length, p).toBe(1);
+      const svg = a.children[0]!;
+      expect(svg.tagName.toLowerCase(), p).toBe("svg");
+      expect(svg.getAttribute("aria-hidden"), p).toBe("true");
+      expect(svg.innerHTML, p).toContain("currentColor");
+      expect(a.querySelector("img, script, use, image"), p).toBeNull();
+      const kids = [...doc.querySelector("header.nav .wrap")!.children];
+      const iLang = kids.findIndex((e) => e.classList.contains("lang"));
+      const iLink = kids.indexOf(a);
+      const iTheme = kids.findIndex((e) => e.id === "theme-toggle");
+      expect(iLang < iLink && iLink < iTheme, p).toBe(true);
+    }
+  });
+
+  it("AC-016-99: every page has one GitHub text link in the first footer nav", () => {
+    const repo = JSON.parse(readFileSync(`${ROOT}/src/data/downloads.json`, "utf8")).repo as string;
+    for (const p of pages) {
+      const foot = page(p).querySelector("footer.site")!;
+      const links = [...foot.querySelectorAll("a[data-repo-link]")];
+      expect(links, p).toHaveLength(1);
+      expect(links[0]!.textContent?.trim(), p).toBe("GitHub");
+      expect(links[0]!.getAttribute("href"), p).toBe(repo);
+      expect(links[0]!.closest("nav"), p).toBe(foot.querySelector("nav"));
+    }
+  });
+
+  it("AC-016-100: Nav and Footer take the repository URL from product.repository", () => {
+    for (const f of ["Nav.astro", "Footer.astro"]) {
+      const src = readFileSync(`${ROOT}/src/components/${f}`, "utf8");
+      expect(src, f).toContain("href={product.repository}");
+      expect(src, f).not.toMatch(/github\.com/);
+    }
+  });
+
+  it("top bar: the language-dependent menu and download button cannot move the flags and buttons", () => {
+    const css = readFileSync(`${ROOT}/src/styles/global.css`, "utf8");
+    const rule = (sel: string, from = 0) => {
+      const i = css.indexOf(`${sel} {`, from);
+      return i < 0 ? "" : css.slice(i, css.indexOf("}", i));
+    };
+    // The download button has one width in vi / en / ja and never shrinks.
+    expect(rule(".nav-cta")).toMatch(/min-width: 160px/);
+    expect(rule(".nav-cta")).toMatch(/flex: none/);
+    expect(rule(".lang")).toMatch(/flex: none/);
+    // Below 1160px the menu (its width differs per language, vi ~436px) is hidden and the group sits at the right.
+    const mq = css.indexOf("@media (max-width: 1160px)");
+    expect(mq).toBeGreaterThan(-1);
+    expect(rule(".links", mq)).toMatch(/display: none/);
+    expect(rule(".lang", mq)).toMatch(/margin-left: auto/);
+    expect(css.slice(mq, css.indexOf("@media", mq + 1))).toMatch(/\.lang \{[^}]*margin-left: auto/);
+    // The bar with the 160px button needs ~602px: the button is hidden at 640px and below.
+    const mqCta = css.indexOf("@media (max-width: 640px)");
+    expect(mqCta).toBeGreaterThan(-1);
+    expect(css.slice(mqCta, css.indexOf("@media", mqCta + 1))).toMatch(/\.nav-cta \{[^}]*display: none/);
+    // Narrow phones / windows (≤440px, room for a classic scrollbar): compact bar so the theme button fits.
+    const mqTight = css.indexOf("@media (max-width: 440px)");
+    expect(mqTight).toBeGreaterThan(-1);
+    expect(css.slice(mqTight, css.indexOf("@media", mqTight + 1))).toMatch(/\.theme \{[^}]*width: 32px/);
+    // Menu labels never wrap to two lines.
+    expect(rule(".links a")).toMatch(/white-space: nowrap/);
+  });
+
   it("AC-016-77: the OS selectors in the static HTML are visible, pressed-state buttons that point at the table rows", () => {
     for (const lang of LANGS3) {
       const doc = page(`${prefixOf(lang)}/download/`);

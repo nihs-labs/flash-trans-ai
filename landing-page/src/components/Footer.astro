@@ -4,6 +4,7 @@ import Logo from "./Logo.astro";
 import { LANGS, LANG_NAMES, HREFLANG, localePath, type Lang } from "../i18n/langs";
 import { PAGE_PATHS, fill, formatDate, ui } from "../i18n/ui";
 import { latestRelease } from "../data/releases";
+import { product } from "../data/product";
 
 interface Props {
   lang: Lang;
@@ -31,6 +32,7 @@ const L = (p: string) => localePath(lang, p);
       <a href={L(PAGE_PATHS.faq)}>{t.meta.faq.h1}</a>
       <a href={L(PAGE_PATHS.facts)}>{t.meta.facts.h1}</a>
       <a href={L(PAGE_PATHS.about)}>{t.meta.about.h1}</a>
+      <a href={product.repository} data-repo-link>GitHub</a>
       <a href={L(PAGE_PATHS.privacy)}>{t.meta.privacy.h1}</a>
       <a href={L(PAGE_PATHS.terms)}>{t.meta.terms.h1}</a>
       <a href={L(PAGE_PATHS.licenses)}>{t.meta.licenses.h1}</a>
