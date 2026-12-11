@@ -1,5 +1,5 @@
-//! Wire types and version logic shared by the FlashTransAI app and server
-//! (SPEC-012, ADR-004).
+//! Wire types and version logic of the signed catalogs, version policy and release notes
+//! the FlashTransAI app reads from GitHub Releases (SPEC-012, ADR-004).
 //!
 //! This crate must stay free of server/runtime dependencies (no tokio, axum,
 //! sqlx): the desktop app depends on it too (SPEC-013).
