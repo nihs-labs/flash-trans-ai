@@ -12,6 +12,9 @@ unset APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_
 
 # linuxdeploy / appimagetool are AppImages themselves: run them without FUSE (not installed on CI runners).
 if [ "$OS" = "linux" ]; then export APPIMAGE_EXTRACT_AND_RUN=1; fi
+# SPEC-022 AC-022-69: Tauri skips the Finder AppleScript that lays out the .dmg window when CI is set;
+# this variable keeps it (GitHub macOS runners have a GUI session).
+if [ "$OS" = "macos" ]; then export TAURI_BUNDLER_DMG_IGNORE_CI=true; fi
 bash scripts/fetch-llama.sh "$LLAMA"            # sai sha256 → dừng (spec §6.6)
 node scripts/sidecar-config.mjs "$OS" "$TRIPLE"
 # TAURI_EXTRA_CONFIG (tuỳ chọn, JSON): cấu hình thêm, vd. ký ad-hoc macOS hoặc khoá updater tạm của dry-run.

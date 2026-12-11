@@ -1,8 +1,12 @@
 // SPEC-022 §4.1 — phiên bản, cấu hình đóng gói, icon, biến build.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkBuildEnv } from "./check-env.mjs";
 import {
   checkConfig,
+  checkDmgLayout,
+  DMG_LAYOUT,
   WIX_UPGRADE_CODE,
   checkConfigRepo,
   checkIcons,
@@ -40,7 +44,12 @@ const good = () => ({
   base: {
     bundle: {
       createUpdaterArtifacts: true,
-      macOS: { minimumSystemVersion: "12.0", hardenedRuntime: true, entitlements: "entitlements.plist" },
+      macOS: {
+        minimumSystemVersion: "12.0",
+        hardenedRuntime: true,
+        entitlements: "entitlements.plist",
+        dmg: structuredClone(DMG_LAYOUT),
+      },
       windows: {
         nsis: { installMode: "currentUser" },
         webviewInstallMode: { type: "embedBootstrapper" },
@@ -85,6 +94,17 @@ describe("AC-022-03..06 packaging config", () => {
     const bad = "<dict><key>com.apple.security.cs.allow-jit</key><true/></dict>";
     expect(checkConfig(good(), bad).join()).toContain("com.apple.security.cs.allow-jit");
     expect(checkConfig(good(), null).join()).toContain("không tồn tại");
+  });
+  it("AC-022-68: .dmg window layout (background, size, icon positions) is set; the repo's background file exists", () => {
+    const c = good();
+    delete c.base.bundle.macOS.dmg.background;
+    c.base.bundle.macOS.dmg.appPosition = { x: 0, y: 0 };
+    const p = checkConfig(c, PLIST).join("\n");
+    expect(p).toContain("dmg.background");
+    expect(p).toContain("dmg.appPosition");
+    expect(checkDmgLayout(undefined)).toHaveLength(4);
+    expect(checkConfigRepo(repoRoot)).toEqual([]);
+    expect(existsSync(join(repoRoot, "src-tauri", DMG_LAYOUT.background))).toBe(true);
   });
   it("AC-022-05: NSIS currentUser and the chosen WebView2 mode", () => {
     const c = good();

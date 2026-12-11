@@ -123,6 +123,7 @@ export function checkConfig(confs, entitlements) {
     );
   }
   if (mac.hardenedRuntime !== true) problems.push("macOS: hardenedRuntime phải bật");
+  problems.push(...checkDmgLayout(mac.dmg));
   if (!mac.entitlements) problems.push("macOS: thiếu bundle.macOS.entitlements");
   else if (entitlements == null)
     problems.push(`macOS: file entitlements "${mac.entitlements}" không tồn tại`);
@@ -164,6 +165,22 @@ export function checkConfig(confs, entitlements) {
   return problems;
 }
 
+/** SPEC-022 §4.14 AC-022-68: bố cục cửa sổ .dmg (ảnh nền, kích thước, vị trí 2 biểu tượng). Pure. */
+export const DMG_LAYOUT = {
+  background: "dmg/background.tiff",
+  windowSize: { width: 720, height: 480 },
+  appPosition: { x: 200, y: 190 },
+  applicationFolderPosition: { x: 520, y: 190 },
+};
+export function checkDmgLayout(dmg) {
+  const problems = [];
+  for (const [k, want] of Object.entries(DMG_LAYOUT)) {
+    if (JSON.stringify(dmg?.[k]) !== JSON.stringify(want))
+      problems.push(`macOS: bundle.macOS.dmg.${k} phải là ${JSON.stringify(want)} (AC-022-68)`);
+  }
+  return problems;
+}
+
 export function checkConfigRepo(root = repoRoot) {
   const dir = "src-tauri";
   const opt = (f) => (existsSync(join(root, dir, f)) ? readJson(root, `${dir}/${f}`) : null);
@@ -180,6 +197,9 @@ export function checkConfigRepo(root = repoRoot) {
   const iconList = (base.bundle?.icon ?? []).filter((f) => /\.(icns|ico)$/.test(f));
   const icons = {};
   for (const f of iconList) if (existsSync(join(root, dir, f))) icons[f] = readFileSync(join(root, dir, f));
+  const bg = merge(base, confs.macos).bundle?.macOS?.dmg?.background;
+  if (bg && !existsSync(join(root, dir, bg)))
+    problems.push(`macOS: ảnh nền .dmg "${bg}" không tồn tại (AC-022-68)`);
   return [...problems, ...checkIcons(iconList, icons)];
 }
 const merge = (a, b) => mergeConfig(a, b ?? {});
